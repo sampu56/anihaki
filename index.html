@@ -4,8 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="5Pji1s7xwfHZGhw-I6-J1wYR1wDDYAiip7MA4l1wm5I" />
-  <title>AniJoy — Complete 1–90 Watchlist, Seasons, Movies & IMDb Tracker</title>
-  <meta name="description" content="AniJoy — Personal interactive anime watchlist and poster vault containing all 90 anime series, season-by-season and movie artwork, story arcs, plot summaries, episode counts, IMDb ratings, and custom season/movie management." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AniHaki — Complete 1–90 Watchlist, Seasons, Movies & IMDb Tracker</title>
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2309090B'/%3E%3Ccircle cx='60' cy='62' r='36' stroke='%23EF4444' stroke-width='4' fill='%2318181B'/%3E%3Cpolygon points='60,18 93,94 78,94 60,49 42,94 27,94' fill='%2327272A' stroke='%23FF453A' stroke-width='3'/%3E%3Cpolygon points='34,74 63,58 58,66 86,52 57,72 62,64' fill='%23FF3B30'/%3E%3C/svg%3E" />
+  <link id="dynamicManifest" rel="manifest" href="" />
+  <meta name="description" content="AniHaki — Personal interactive anime watchlist and poster vault containing all 90 anime series, season-by-season and movie artwork, story arcs, plot summaries, episode counts, IMDb ratings, and custom season/movie management." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,13 +97,53 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <!-- Brand -->
       <div class="flex items-center gap-3 min-w-0">
-        <button onclick="resetFilters(); window.scrollTo({top: 0, behavior: 'smooth'})" class="w-9 h-9 rounded-xl bg-coral-500 hover:bg-coral-600 flex items-center justify-center text-pearl-100 font-black text-xs tracking-tight shadow-md shadow-coral-500/35 border border-pearl-100/25 shrink-0 hover:scale-105 transition">
-          JOY
+        <button onclick="resetFilters(); window.scrollTo({top: 0, behavior: 'smooth'})" title="AniHaki Home" class="w-10 h-10 rounded-xl bg-gradient-to-br from-neutral-900 via-black to-red-950 flex items-center justify-center shadow-lg shadow-coral-500/35 border border-coral-500/50 shrink-0 hover:scale-105 hover:border-coral-400 transition overflow-hidden p-0.5">
+          <!-- Custom Inline SVG Emblem matching AniHaki Crimson Lightning "A" Crest -->
+          <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="AniHaki Logo">
+            <defs>
+              <radialGradient id="hakiGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FF3B30" stop-opacity="0.55" />
+                <stop offset="70%" stop-color="#B91C1C" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="crestMetal" x1="20" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3F3F46" />
+                <stop offset="50%" stop-color="#18181B" />
+                <stop offset="100%" stop-color="#09090B" />
+              </linearGradient>
+              <linearGradient id="hakiLightning" x1="15" y1="20" x2="105" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF9E80" />
+                <stop offset="45%" stop-color="#FF3B30" />
+                <stop offset="100%" stop-color="#DC2626" />
+              </linearGradient>
+            </defs>
+            <!-- Ambient Crimson Aura -->
+            <circle cx="60" cy="60" r="56" fill="url(#hakiGlow)" />
+            <!-- Outer Crest Ring & Star Shield -->
+            <circle cx="60" cy="62" r="36" stroke="#EF4444" stroke-width="3" fill="url(#crestMetal)" />
+            <polygon points="60,12 75,38 106,36 88,63 102,91 72,88 60,110 48,88 18,91 32,63 14,36 45,38" fill="url(#crestMetal)" stroke="#FF3B30" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- Beveled Sharp "A" Monogram -->
+            <polygon points="60,18 93,94 78,94 60,49 42,94 27,94" fill="#27272A" stroke="#FF453A" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- Diagonal Lightning Slash Crossbar -->
+            <polygon points="34,74 63,58 58,66 86,52 57,72 62,64" fill="url(#hakiLightning)" stroke="#FFE4E6" stroke-width="1" stroke-linejoin="round" />
+            <!-- Crackling Crimson Haki Lightning Arcs -->
+            <polyline points="24,44 37,48 33,57 46,61" stroke="url(#hakiLightning)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="96,43 83,49 87,58 74,63" stroke="url(#hakiLightning)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="38,24 46,35 41,41 51,48" stroke="#FF6B5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="82,25 73,36 78,42 68,49" stroke="#FF6B5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <polyline points="36,96 47,85 54,90 60,81 67,89 74,84 84,96" stroke="url(#hakiLightning)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </button>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight truncate text-black dark:text-pearl-100">AniJoy</h1>
-            <span class="hidden sm:inline-block text-xs text-black/60 dark:text-pearl-100/60 font-medium">• Watchlist Vault</span>
+            <h1 class="font-black tracking-tight uppercase truncate flex items-baseline gap-1.5">
+              <span class="inline-flex items-baseline">
+                <span class="text-lg sm:text-xl leading-none bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(0,0,0,0.85)]">A</span><span class="text-xs sm:text-sm leading-none tracking-wide bg-gradient-to-b from-red-400 via-red-600 to-red-800 bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(239,68,68,0.45)]">NI</span>
+              </span>
+              <span class="inline-flex items-baseline">
+                <span class="text-lg sm:text-xl leading-none bg-gradient-to-b from-white via-zinc-100 to-zinc-400 bg-clip-text text-transparent drop-shadow-[0_1px_1px_rgba(0,0,0,0.85)]">H</span><span class="text-xs sm:text-sm leading-none tracking-wide bg-gradient-to-b from-red-400 via-red-600 to-red-800 bg-clip-text text-transparent drop-shadow-[0_1px_2px_rgba(239,68,68,0.45)]">AKI</span>
+              </span>
+            </h1>
             <span id="posterSyncBadge" class="hidden inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full glass-chip bg-coral-500/15 text-coral-600 dark:text-coral-400 border border-coral-500/40">
               <span class="w-1.5 h-1.5 rounded-full bg-coral-500 animate-ping"></span>
               <span id="posterSyncText">Syncing covers...</span>
@@ -109,6 +154,11 @@
 
       <!-- Compact Header Actions -->
       <div class="flex items-center gap-2 shrink-0">
+        <button onclick="pickRandomAnime()" title="Pick a random anime from current list" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-chip bg-pearl-50/65 dark:bg-white/[0.06] hover:bg-coral-500/20 text-black dark:text-pearl-100 text-xs sm:text-sm font-semibold border border-black/15 dark:border-pearl-100/15 transition">
+          <span>🎲</span>
+          <span class="hidden sm:inline">Random</span>
+        </button>
+
         <button onclick="openAddAnimeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-[0.98] text-pearl-100 text-xs sm:text-sm font-semibold shadow-md shadow-coral-500/30 border border-pearl-100/25 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
           <span>Add Anime</span>
@@ -116,11 +166,15 @@
 
         <!-- Backup & Restore Menu -->
         <div class="relative" id="backupDropdownWrap">
-          <button onclick="toggleBackupMenu()" title="Export & Backup" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-chip bg-pearl-50/65 dark:bg-white/[0.06] hover:bg-pearl-200/75 dark:hover:bg-white/[0.12] text-black dark:text-pearl-100 text-xs sm:text-sm font-medium border border-black/15 dark:border-pearl-100/15 transition">
+          <button onclick="toggleBackupMenu()" title="Cloud Sync, Export & Backup" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-chip bg-pearl-50/65 dark:bg-white/[0.06] hover:bg-pearl-200/75 dark:hover:bg-white/[0.12] text-black dark:text-pearl-100 text-xs sm:text-sm font-medium border border-black/15 dark:border-pearl-100/15 transition">
             <svg class="w-4 h-4 text-coral-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
-            <span class="hidden md:inline">Backup</span>
+            <span class="hidden md:inline">Sync & Backup</span>
           </button>
-          <div id="backupMenu" class="hidden absolute right-0 mt-2 w-52 rounded-2xl glass-panel bg-pearl-50/85 dark:bg-black/75 border border-black/15 dark:border-pearl-100/20 shadow-2xl shadow-black/80 py-1.5 z-50">
+          <div id="backupMenu" class="hidden absolute right-0 mt-2 w-56 rounded-2xl glass-panel bg-pearl-50/85 dark:bg-black/85 border border-black/15 dark:border-pearl-100/20 shadow-2xl shadow-black/80 py-1.5 z-50">
+            <button onclick="openCloudSyncModal()" class="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-black dark:text-pearl-100 hover:bg-coral-500/20 flex items-center gap-2.5 transition">
+              <span class="text-coral-500 font-bold w-8">☁</span> Cloud Sync (Gist)
+            </button>
+            <div class="my-1 border-t border-black/10 dark:border-pearl-100/12"></div>
             <button onclick="exportCSV()" class="w-full text-left px-3.5 py-2 text-xs sm:text-sm text-black dark:text-pearl-100 hover:bg-coral-500/20 flex items-center gap-2.5 transition">
               <span class="text-coral-500 font-bold w-8">CSV</span> Export Spreadsheet
             </button>
@@ -140,12 +194,6 @@
             </button>
           </div>
         </div>
-
-        <!-- Theme Toggle -->
-        <button onclick="toggleTheme()" title="Switch Pearl White / Pure Black Glass Theme" class="p-2 rounded-xl glass-chip bg-pearl-50/65 dark:bg-white/[0.06] hover:bg-pearl-200/75 dark:hover:bg-white/[0.12] text-black dark:text-pearl-100 border border-black/15 dark:border-pearl-100/15 transition">
-          <svg class="w-4 h-4 hidden dark:block text-pearl-100" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
-          <svg class="w-4 h-4 block dark:hidden text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
-        </button>
       </div>
     </div>
   </header>
@@ -219,9 +267,11 @@
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="filterPills">
           <button data-filter="all" onclick="setSmartFilter('all')" class="filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-coral-500 text-pearl-100 border border-coral-400 shadow-sm shadow-coral-500/35 transition">All</button>
+          <button data-filter="watching" onclick="setSmartFilter('watching')" class="filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition">Watching</button>
+          <button data-filter="plantowatch" onclick="setSmartFilter('plantowatch')" class="filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition">Plan to Watch</button>
+          <button data-filter="rewatching" onclick="setSmartFilter('rewatching')" class="filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition">Rewatching</button>
           <button data-filter="movies" onclick="setSmartFilter('movies')" class="filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition">Has Movies</button>
           <button data-filter="multiseason" onclick="setSmartFilter('multiseason')" class="filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition">Multi-Season</button>
-          <button data-filter="rewatching" onclick="setSmartFilter('rewatching')" class="filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition">Rewatching</button>
           <button data-filter="8.5+" onclick="setSmartFilter('8.5+')" class="filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition">8.5+ IMDb</button>
           <button data-filter="custom" onclick="setSmartFilter('custom')" class="filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition">Custom</button>
         </div>
@@ -234,6 +284,21 @@
           <button data-range="31-60" onclick="setRangeFilter('31-60')" class="range-pill px-2.5 py-1 rounded-lg border border-transparent text-black/65 dark:text-pearl-100/65 hover:bg-white/[0.07] hover:border-pearl-100/15 hover:text-black dark:hover:text-pearl-100 transition">#31–60</button>
           <button data-range="61-90" onclick="setRangeFilter('61-90')" class="range-pill px-2.5 py-1 rounded-lg border border-transparent text-black/65 dark:text-pearl-100/65 hover:bg-white/[0.07] hover:border-pearl-100/15 hover:text-black dark:hover:text-pearl-100 transition">#61–90</button>
         </div>
+      </div>
+
+      <!-- Genre Chips Row -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1 border-t border-black/10 dark:border-pearl-100/10" id="genrePills">
+        <span class="text-[11px] font-semibold text-black/50 dark:text-pearl-100/50 mr-1 shrink-0">Genre:</span>
+        <button data-genre="all" onclick="setGenreFilter('all')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold bg-coral-500/20 border border-coral-500/45 text-coral-600 dark:text-coral-400 transition">All Genres</button>
+        <button data-genre="Shonen" onclick="setGenreFilter('Shonen')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition">Shonen</button>
+        <button data-genre="Dark Fantasy" onclick="setGenreFilter('Dark Fantasy')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition">Dark Fantasy</button>
+        <button data-genre="Action" onclick="setGenreFilter('Action')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition">Action</button>
+        <button data-genre="Sci-Fi" onclick="setGenreFilter('Sci-Fi')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition">Sci-Fi</button>
+        <button data-genre="Thriller" onclick="setGenreFilter('Thriller')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition">Thriller</button>
+        <button data-genre="Sports" onclick="setGenreFilter('Sports')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition">Sports</button>
+        <button data-genre="Isekai" onclick="setGenreFilter('Isekai')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition">Isekai</button>
+        <button data-genre="Romance" onclick="setGenreFilter('Romance')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition">Romance</button>
+        <button data-genre="Comedy" onclick="setGenreFilter('Comedy')" class="genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition">Comedy</button>
       </div>
     </section>
 
@@ -257,181 +322,145 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- ANIME DETAIL & SEASON/MOVIE MANAGER MODAL                             -->
+  <!-- DETAIL MODAL: SEASONS, MOVIES, ARCS & PLOT SUMMARIES                  -->
   <!-- ===================================================================== -->
-  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xl flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto" onclick="handleBackdropClick(event, 'detailModal')">
-    <div class="animate-modal w-full max-w-4xl glass-panel bg-pearl-50/85 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/20 rounded-3xl shadow-2xl shadow-black/90 overflow-hidden my-auto max-h-[92vh] flex flex-col">
-
-      <!-- Clean Top Modal Bar with Prev / Next Anime Navigation -->
-      <div class="px-4 sm:px-6 py-3 border-b border-black/10 dark:border-pearl-100/12 flex items-center justify-between bg-pearl-100/75 dark:bg-black/50 backdrop-blur-xl shrink-0">
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="handleBackdropClick(event, 'detailModal')">
+    <div class="animate-modal w-full max-w-4xl glass-panel bg-pearl-50/85 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/20 rounded-3xl shadow-2xl shadow-black/90 overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Top Modal Header -->
+      <div class="px-5 py-3.5 border-b border-black/10 dark:border-pearl-100/12 flex items-center justify-between gap-2 bg-pearl-100/75 dark:bg-black/60 shrink-0">
         <div class="flex items-center gap-2">
-          <div class="inline-flex items-center rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 p-0.5">
-            <button onclick="navigateModalAnime(-1)" title="Previous Anime (Left Arrow)" class="px-2.5 py-1 rounded-lg hover:bg-coral-500/20 text-xs font-bold text-black dark:text-pearl-100 transition">←</button>
-            <span id="modalRankBadge" class="px-2.5 py-1 text-xs font-black text-coral-500">#1</span>
-            <button onclick="navigateModalAnime(1)" title="Next Anime (Right Arrow)" class="px-2.5 py-1 rounded-lg hover:bg-coral-500/20 text-xs font-bold text-black dark:text-pearl-100 transition">→</button>
-          </div>
-          <span class="hidden sm:inline text-xs text-black/60 dark:text-pearl-100/60">Use ← / → keys to browse</span>
+          <button onclick="navigateModalAnime(-1)" title="Previous anime (←)" class="w-8 h-8 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 hover:bg-coral-500 hover:text-pearl-100 flex items-center justify-center text-xs font-bold text-black dark:text-pearl-100 transition">←</button>
+          <button onclick="navigateModalAnime(1)" title="Next anime (→)" class="w-8 h-8 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 hover:bg-coral-500 hover:text-pearl-100 flex items-center justify-center text-xs font-bold text-black dark:text-pearl-100 transition">→</button>
+          <span id="modalRankBadge" class="px-2.5 py-1 rounded-lg bg-coral-500/20 border border-coral-500/45 text-xs font-black text-coral-400">#1</span>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="toggleEditMainAnime()" id="editMainBtn" class="px-3 py-1.5 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] hover:bg-coral-500/20 border border-black/15 dark:border-pearl-100/15 text-black dark:text-pearl-100 text-xs font-semibold transition">
-            Edit Info
-          </button>
-          <button onclick="closeDetailModal()" class="w-8 h-8 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] hover:bg-coral-500 text-black dark:text-pearl-100 hover:text-pearl-100 border border-black/15 dark:border-pearl-100/15 flex items-center justify-center text-sm font-bold transition">✕</button>
+          <button id="resyncArtBtn" onclick="forceResyncCurrentAnimeArt()" class="px-3 py-1.5 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] hover:bg-coral-500/20 border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100 transition"><span>↻ Refresh Art</span></button>
+          <button id="editMainBtn" onclick="toggleEditMainAnime()" class="px-3 py-1.5 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] hover:bg-coral-500/20 border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100 transition">Edit Info</button>
+          <button onclick="deleteCurrentAnime()" title="Delete anime" class="px-2.5 py-1.5 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] hover:bg-coral-500 hover:text-pearl-100 border border-black/15 dark:border-pearl-100/15 text-xs font-bold text-black/75 dark:text-pearl-100/75 transition">🗑</button>
+          <button onclick="closeDetailModal()" class="w-8 h-8 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 hover:bg-coral-500 hover:text-pearl-100 flex items-center justify-center text-sm font-bold text-black dark:text-pearl-100 transition">✕</button>
         </div>
       </div>
 
-      <!-- Scrollable Modal Body -->
-      <div class="p-4 sm:p-6 overflow-y-auto space-y-6 flex-1">
-
-        <!-- Anime Header Info -->
+      <!-- Modal Scroll Body -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
+        <!-- Main Hero Info -->
         <div class="flex flex-col sm:flex-row gap-5">
-          <!-- Poster -->
-          <div class="w-32 sm:w-40 shrink-0 mx-auto sm:mx-0">
-            <div class="aspect-[2/3] rounded-2xl overflow-hidden bg-black border border-black/15 dark:border-pearl-100/20 shadow-xl shadow-black/70 relative">
-              <img id="modalPosterImg" src="" alt="" class="w-full h-full object-cover" />
-              <div id="modalPosterFallback" class="hidden w-full h-full flex flex-col items-center justify-center p-3 text-center bg-gradient-to-br from-neutral-900 via-black to-black">
-                <span class="text-3xl mb-1">🎬</span>
-                <span id="modalFallbackTitle" class="text-xs font-bold text-pearl-100 line-clamp-3"></span>
-              </div>
+          <div class="w-28 sm:w-36 aspect-[2/3] rounded-2xl overflow-hidden bg-black border border-black/15 dark:border-pearl-100/15 shrink-0 mx-auto sm:mx-0 shadow-xl">
+            <img id="modalPosterImg" src="" alt="" class="w-full h-full object-cover hidden" />
+            <div id="modalPosterFallback" class="w-full h-full flex flex-col items-center justify-center p-3 text-center">
+              <span class="text-2xl mb-1">🎬</span>
+              <span id="modalFallbackTitle" class="text-xs font-bold text-pearl-100/80"></span>
             </div>
           </div>
 
-          <!-- Right Metadata -->
-          <div class="flex-1 space-y-3 min-w-0">
-            <!-- View Mode -->
-            <div id="mainInfoView" class="space-y-3">
-              <h2 id="modalTitle" class="text-xl sm:text-2xl font-black tracking-tight leading-tight text-black dark:text-pearl-100">Naruto</h2>
-
-              <!-- Badges -->
-              <div id="modalBadges" class="flex flex-wrap items-center gap-2">
-                <!-- Injected dynamically -->
-              </div>
-
-              <!-- General Personal Notes -->
-              <div class="pt-1">
-                <label class="block text-[11px] font-semibold text-black/60 dark:text-pearl-100/60 mb-1">Personal Notes</label>
-                <textarea
-                  id="modalGeneralNotes"
-                  rows="2"
-                  oninput="saveGeneralNotes()"
-                  placeholder="Add personal notes, favorite arcs, or rewatch reminders..."
-                  class="w-full rounded-xl glass-chip bg-pearl-100/75 dark:bg-white/[0.04] border border-black/15 dark:border-pearl-100/15 px-3.5 py-2 text-xs sm:text-sm text-black dark:text-pearl-100 placeholder-black/45 dark:placeholder-pearl-100/45 focus:outline-none focus:ring-2 focus:ring-coral-500/45 focus:border-coral-500 transition"
-                ></textarea>
-              </div>
+          <div class="flex-1 min-w-0 space-y-3">
+            <div id="mainInfoView" class="space-y-2.5">
+              <h2 id="modalTitle" class="text-xl sm:text-2xl font-black text-black dark:text-pearl-100 leading-tight"></h2>
+              <div id="modalBadges" class="flex flex-wrap items-center gap-1.5"></div>
             </div>
 
-            <!-- Edit Main Anime Info Form (Hidden by default) -->
-            <div id="mainInfoEdit" class="hidden space-y-3 glass-panel bg-pearl-100/75 dark:bg-white/[0.05] p-4 rounded-2xl border border-black/15 dark:border-pearl-100/15">
-              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                <div>
-                  <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Rank #</label>
-                  <input id="editAnimeNumber" type="number" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100" />
-                </div>
+            <div id="mainInfoEdit" class="hidden space-y-3 rounded-2xl glass-chip bg-pearl-100/80 dark:bg-white/[0.05] border border-coral-500/45 p-3.5">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                 <div class="sm:col-span-3">
-                  <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Anime Title</label>
-                  <input id="editAnimeTitle" type="text" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100" />
+                  <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Rank #</label>
+                  <input id="editAnimeNumber" type="number" min="1" class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
+                </div>
+                <div class="sm:col-span-9">
+                  <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Anime Title</label>
+                  <input id="editAnimeTitle" type="text" class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
                 </div>
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Custom Poster URL (Optional)</label>
-                <input id="editAnimePoster" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+                <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Custom Main Poster URL</label>
+                <input id="editAnimePoster" type="url" placeholder="https://..." class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <button onclick="deleteCurrentAnime()" class="px-3 py-1.5 rounded-xl bg-pearl-50/80 dark:bg-white/[0.05] hover:bg-coral-500/20 text-coral-600 dark:text-coral-400 border border-coral-500/40 text-xs font-semibold transition">
-                  Delete Anime
-                </button>
-                <div class="flex items-center gap-2">
-                  <button onclick="toggleEditMainAnime(false)" class="px-3 py-1.5 rounded-xl bg-pearl-200/80 dark:bg-white/[0.08] hover:opacity-90 border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100">Cancel</button>
-                  <button onclick="saveMainAnimeEdit()" class="px-4 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 border border-pearl-100/20 text-pearl-100 text-xs font-semibold">Save</button>
-                </div>
+              <div class="flex justify-end gap-2">
+                <button onclick="toggleEditMainAnime(false)" class="px-3 py-1.5 rounded-xl bg-white/[0.08] border border-pearl-100/15 text-xs font-semibold text-pearl-100">Cancel</button>
+                <button onclick="saveMainAnimeEdit()" class="px-4 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 border border-pearl-100/20 text-xs font-bold text-pearl-100">Save</button>
               </div>
+            </div>
+
+            <!-- Personal Watch Notes -->
+            <div>
+              <label for="modalGeneralNotes" class="block text-[11px] font-bold uppercase tracking-wider text-black/55 dark:text-pearl-100/55 mb-1">Personal Watch Notes</label>
+              <textarea id="modalGeneralNotes" rows="2" oninput="saveGeneralNotes()" placeholder="Favorite moments, watch order notes, dub/sub preference..." class="w-full px-3 py-2 rounded-xl glass-chip bg-pearl-100/75 dark:bg-white/[0.04] border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100 placeholder-pearl-100/40 focus:outline-none focus:border-coral-500"></textarea>
             </div>
           </div>
         </div>
 
-        <!-- Stacked Seasons & Movies Section -->
-        <div class="space-y-4 pt-4 border-t border-black/10 dark:border-pearl-100/12">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h3 class="text-base font-extrabold tracking-tight text-black dark:text-pearl-100">Seasons & Movies</h3>
-              <span id="modalEntriesCountBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full glass-chip bg-coral-500/15 border border-coral-500/40 text-coral-600 dark:text-coral-400">0</span>
-
-              <!-- Quick Filter Tabs Inside Modal -->
-              <div id="modalEntryTabs" class="inline-flex items-center rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.05] p-0.5 ml-1 border border-black/15 dark:border-pearl-100/15">
-                <button data-tab="all" onclick="setModalEntryTab('all')" class="modal-tab px-2.5 py-1 rounded-lg text-[11px] font-bold bg-coral-500 text-pearl-100 border border-coral-400 shadow-sm transition">All</button>
-                <button data-tab="seasons" onclick="setModalEntryTab('seasons')" class="modal-tab px-2.5 py-1 rounded-lg text-[11px] font-semibold text-black/70 dark:text-pearl-100/70 hover:text-black dark:hover:text-pearl-100 transition">Seasons</button>
-                <button data-tab="movies" onclick="setModalEntryTab('movies')" class="modal-tab px-2.5 py-1 rounded-lg text-[11px] font-semibold text-black/70 dark:text-pearl-100/70 hover:text-black dark:hover:text-pearl-100 transition">Movies</button>
-              </div>
-            </div>
-
+        <!-- Seasons & Movies Section Header -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-black/10 dark:border-pearl-100/12">
             <div class="flex items-center gap-2">
-              <button onclick="forceResyncCurrentAnimeArt()" id="resyncArtBtn" title="Re-fetch official posters for each season" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] hover:bg-coral-500/20 border border-black/15 dark:border-pearl-100/15 text-black dark:text-pearl-100 text-xs font-semibold transition">
-                <span>↻ Refresh Art</span>
-              </button>
-              <button onclick="toggleAddEntryForm()" id="toggleAddEntryBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-pearl-100 text-xs font-bold shadow-sm shadow-coral-500/30 border border-pearl-100/25 transition">
-                <span>+ Add Entry</span>
-              </button>
+              <h3 class="text-sm sm:text-base font-extrabold text-black dark:text-pearl-100">Seasons, Movies & Story Arcs</h3>
+              <span id="modalEntriesCountBadge" class="px-2 py-0.5 rounded-full bg-coral-500/20 border border-coral-500/40 text-xs font-extrabold text-coral-400">0</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1 p-1 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/12">
+                <button data-tab="all" onclick="setModalEntryTab('all')" class="modal-tab px-2.5 py-1 rounded-lg text-[11px] font-bold bg-coral-500 text-pearl-100 border border-coral-400 shadow-sm transition">All</button>
+                <button data-tab="seasons" onclick="setModalEntryTab('seasons')" class="modal-tab px-2.5 py-1 rounded-lg text-[11px] font-semibold text-pearl-100/70 transition">Seasons</button>
+                <button data-tab="movies" onclick="setModalEntryTab('movies')" class="modal-tab px-2.5 py-1 rounded-lg text-[11px] font-semibold text-pearl-100/70 transition">Movies</button>
+              </div>
+              <button onclick="toggleAddEntryForm()" class="px-3 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 text-pearl-100 text-xs font-bold border border-pearl-100/20 shadow-sm transition">+ Add Entry</button>
             </div>
           </div>
 
-          <!-- Inline "+ Add Season / Movie" Form -->
-          <div id="addEntryForm" class="hidden rounded-2xl glass-panel bg-pearl-100/75 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 p-4 space-y-3">
+          <!-- Add Entry Form -->
+          <div id="addEntryForm" class="hidden rounded-2xl glass-panel bg-pearl-100/85 dark:bg-white/[0.05] border border-coral-500/50 p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-coral-500">Add Watched Season or Movie</h4>
-              <button onclick="toggleAddEntryForm(false)" class="text-xs text-black/60 dark:text-pearl-100/60 hover:text-coral-500">✕</button>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-coral-400">Add New Season / Movie</span>
+              <button onclick="toggleAddEntryForm(false)" class="text-xs text-pearl-100/60 hover:text-coral-500">✕</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
               <div class="sm:col-span-3">
-                <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Type</label>
-                <select id="newEntryType" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm font-medium text-black dark:text-pearl-100">
-                  <option value="Season" class="bg-pearl-100 dark:bg-black">Season</option>
-                  <option value="Movie" class="bg-pearl-100 dark:bg-black">Movie</option>
-                  <option value="OVA / Special" class="bg-pearl-100 dark:bg-black">OVA / Special</option>
+                <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Type</label>
+                <select id="newEntryType" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100">
+                  <option value="Season" class="bg-black">Season</option>
+                  <option value="Movie" class="bg-black">Movie</option>
+                  <option value="OVA / Special" class="bg-black">OVA / Special</option>
                 </select>
               </div>
               <div class="sm:col-span-5">
-                <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Title / Arc</label>
-                <input id="newEntryTitle" type="text" placeholder="e.g. Season 3 — Shibuya Incident or Season 1" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+                <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Title</label>
+                <input id="newEntryTitle" type="text" placeholder="e.g. Season 2 or Movie 1" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Episodes</label>
-                <input id="newEntryEpisodes" type="text" placeholder="24 eps" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+                <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Episodes</label>
+                <input id="newEntryEpisodes" type="text" placeholder="12 episodes" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">IMDb</label>
-                <input id="newEntryImdb" type="text" placeholder="8.7" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+                <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">IMDb</label>
+                <input id="newEntryImdb" type="text" placeholder="8.5" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
               <div class="sm:col-span-8">
-                <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Poster URL (Optional)</label>
-                <input id="newEntryPoster" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+                <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Custom Poster URL (Optional)</label>
+                <input id="newEntryPoster" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
               </div>
               <div class="sm:col-span-4">
-                <label class="w-full cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-pearl-200/80 dark:bg-white/[0.08] hover:bg-coral-500/20 border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100 transition">
+                <label class="w-full cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/[0.08] hover:bg-coral-500/20 border border-pearl-100/15 text-xs font-semibold text-pearl-100 transition">
                   <span>🖼️ Upload Art</span>
                   <input type="file" accept="image/*" onchange="handleEntryImageUpload(event, 'newEntryPoster')" class="hidden" />
                 </label>
               </div>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Story Arcs Covered (Comma-separated, optional)</label>
-              <input id="newEntryArcs" type="text" placeholder="e.g. Land of Waves, Chunin Exams, Konoha Crush, Search for Tsunade" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+              <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Story Arcs Covered (Comma-separated)</label>
+              <input id="newEntryArcs" type="text" placeholder="e.g. Shibuya Incident (Ep 7–23)" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
             </div>
             <div>
-              <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Plot Summary</label>
-              <textarea id="newEntrySummary" rows="2" placeholder="Brief summary of this season or movie..." class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40"></textarea>
+              <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Plot Summary</label>
+              <textarea id="newEntrySummary" rows="2" placeholder="Brief summary of this season or movie..." class="w-full px-3 py-2 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100"></textarea>
             </div>
             <div class="flex justify-end gap-2">
-              <button onclick="toggleAddEntryForm(false)" class="px-3.5 py-1.5 rounded-xl bg-pearl-200/80 dark:bg-white/[0.08] hover:opacity-90 border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100">Cancel</button>
-              <button onclick="saveNewEntry()" class="px-4 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 border border-pearl-100/20 text-pearl-100 text-xs font-bold">Add Entry</button>
+              <button onclick="toggleAddEntryForm(false)" class="px-3.5 py-1.5 rounded-xl bg-white/[0.08] border border-pearl-100/15 text-xs font-semibold text-pearl-100">Cancel</button>
+              <button onclick="saveNewEntry()" class="px-4 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 border border-pearl-100/20 text-xs font-bold text-pearl-100">Add Entry</button>
             </div>
           </div>
 
-          <!-- Stacked List Container -->
-          <div id="entriesStack" class="space-y-3">
-            <!-- Each season/movie rendered here -->
-          </div>
+          <!-- Entries List Stack -->
+          <div id="entriesStack" class="space-y-3"></div>
         </div>
       </div>
     </div>
@@ -440,60 +469,114 @@
   <!-- ===================================================================== -->
   <!-- ADD NEW ANIME MODAL (91+)                                             -->
   <!-- ===================================================================== -->
-  <div id="addAnimeModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'addAnimeModal')">
-    <div class="animate-modal w-full max-w-lg glass-panel bg-pearl-50/85 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/20 rounded-3xl shadow-2xl shadow-black/90 overflow-hidden my-auto">
-      <div class="px-5 py-4 border-b border-black/10 dark:border-pearl-100/12 flex items-center justify-between bg-pearl-100/75 dark:bg-black/50">
-        <h3 class="text-base font-extrabold text-black dark:text-pearl-100">Add New Watched Anime</h3>
+  <div id="addAnimeModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'addAnimeModal')">
+    <div class="animate-modal w-full max-w-lg glass-panel bg-pearl-50/85 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/20 rounded-3xl shadow-2xl shadow-black/90 overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-black/10 dark:border-pearl-100/12 flex items-center justify-between bg-pearl-100/75 dark:bg-black/60">
+        <h3 class="text-base font-extrabold text-black dark:text-pearl-100">Add New Anime to AniHaki</h3>
         <button onclick="closeAddAnimeModal()" class="w-8 h-8 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 hover:bg-coral-500 hover:text-pearl-100 flex items-center justify-center text-sm font-bold text-black dark:text-pearl-100 transition">✕</button>
       </div>
       <div class="p-5 space-y-3.5">
-        <div class="grid grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Number #</label>
-            <input id="addAnimeNum" type="number" class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-sm font-bold text-black dark:text-pearl-100" />
-          </div>
+        <div class="grid grid-cols-12 gap-3">
           <div class="col-span-3">
-            <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Anime Name *</label>
-            <input id="addAnimeName" type="text" placeholder="e.g. Steins;Gate" class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+            <label class="block text-xs font-semibold text-pearl-100/65 mb-1">Rank #</label>
+            <input id="addAnimeNum" type="number" min="1" class="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
+          </div>
+          <div class="col-span-9">
+            <label class="block text-xs font-semibold text-pearl-100/65 mb-1">Anime Name</label>
+            <input id="addAnimeName" type="text" placeholder="e.g. Steins;Gate" class="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
           </div>
         </div>
-
-        <div class="grid grid-cols-3 gap-3">
+        <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">First Entry Type</label>
-            <select id="addAnimeFirstType" class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100">
-              <option value="Season" class="bg-pearl-100 dark:bg-black">Season</option>
-              <option value="Movie" class="bg-pearl-100 dark:bg-black">Movie</option>
+            <label class="block text-xs font-semibold text-pearl-100/65 mb-1">First Entry Type</label>
+            <select id="addAnimeFirstType" class="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-pearl-100/15 text-xs sm:text-sm text-pearl-100">
+              <option value="Season" class="bg-black">Season</option>
+              <option value="Movie" class="bg-black">Movie</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Episodes</label>
-            <input id="addAnimeFirstEps" type="text" placeholder="e.g. 24 episodes" class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+            <label class="block text-xs font-semibold text-pearl-100/65 mb-1">Episodes</label>
+            <input id="addAnimeFirstEps" type="text" placeholder="24 episodes" class="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">IMDb Rating</label>
-            <input id="addAnimeFirstImdb" type="text" placeholder="e.g. 8.8" class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+            <label class="block text-xs font-semibold text-pearl-100/65 mb-1">IMDb Rating</label>
+            <input id="addAnimeFirstImdb" type="text" placeholder="8.8" class="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
           </div>
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Season Title (Use "Season 1" if unnamed)</label>
-          <input id="addAnimeFirstTitle" type="text" placeholder="e.g. Season 1 or Season 1 — Alpha Worldline" class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+          <label class="block text-xs font-semibold text-pearl-100/65 mb-1">First Season / Movie Title</label>
+          <input id="addAnimeFirstTitle" type="text" value="Season 1" class="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Season Summary</label>
-          <textarea id="addAnimeFirstSummary" rows="2" placeholder="Short summary of what happens in this season..." class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40"></textarea>
+          <label class="block text-xs font-semibold text-pearl-100/65 mb-1">Custom Poster URL (Optional — auto-fetches if empty)</label>
+          <input id="addAnimePoster" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
         </div>
-
         <div>
-          <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Poster URL (Optional — auto-fetched if empty)</label>
-          <input id="addAnimePoster" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-sm text-black dark:text-pearl-100 placeholder-black/40 dark:placeholder-pearl-100/40" />
+          <label class="block text-xs font-semibold text-pearl-100/65 mb-1">Plot Summary (Optional)</label>
+          <textarea id="addAnimeFirstSummary" rows="2" placeholder="Short summary..." class="w-full px-3 py-2 rounded-xl bg-white/[0.05] border border-pearl-100/15 text-xs sm:text-sm text-pearl-100"></textarea>
         </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button onclick="closeAddAnimeModal()" class="px-3.5 py-2 rounded-xl bg-white/[0.08] border border-pearl-100/15 text-xs font-semibold text-pearl-100">Cancel</button>
+          <button onclick="createNewAnime()" class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-pearl-100 text-xs font-bold border border-pearl-100/20 shadow-md shadow-coral-500/30">Add Anime</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="closeAddAnimeModal()" class="px-4 py-2 rounded-xl bg-pearl-200/80 dark:bg-white/[0.08] hover:opacity-90 border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100">Cancel</button>
-          <button onclick="createNewAnime()" class="px-5 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-pearl-100 text-xs font-bold border border-pearl-100/20 shadow-md shadow-coral-500/30">Add to Vault</button>
+  <!-- ===================================================================== -->
+  <!-- COVER PICKER MODAL (SEARCH OR PASTE OFFICIAL SEASON POSTER)           -->
+  <!-- ===================================================================== -->
+  <div id="coverPickerModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'coverPickerModal')">
+    <div class="animate-modal w-full max-w-2xl glass-panel bg-pearl-50/85 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/20 rounded-3xl shadow-2xl shadow-black/90 overflow-hidden my-auto max-h-[88vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-black/10 dark:border-pearl-100/12 flex items-center justify-between bg-pearl-100/75 dark:bg-black/60 shrink-0">
+        <div>
+          <h3 class="text-base font-extrabold text-black dark:text-pearl-100">Choose Official Season / Movie Cover</h3>
+          <p id="coverPickerSubtitle" class="text-[11px] text-black/60 dark:text-pearl-100/60">Select from AniList / MAL results or paste a direct image URL</p>
+        </div>
+        <button onclick="closeCoverPickerModal()" class="w-8 h-8 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 hover:bg-coral-500 hover:text-pearl-100 flex items-center justify-center text-sm font-bold text-black dark:text-pearl-100 transition">✕</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto flex-1">
+        <div class="flex gap-2">
+          <input id="coverPickerQuery" type="text" onkeydown="if(event.key==='Enter') searchCoverPickerCandidates()" placeholder="Search season or movie title..." class="flex-1 px-3.5 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100" />
+          <button onclick="searchCoverPickerCandidates()" class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-pearl-100 text-xs font-bold border border-pearl-100/20">Search</button>
+        </div>
+        <div class="flex gap-2">
+          <input id="coverPickerCustomUrl" type="url" placeholder="Or paste custom poster URL (https://...)" class="flex-1 px-3.5 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100" />
+          <button onclick="applyCoverPickerCustomUrl()" class="px-4 py-2 rounded-xl glass-chip bg-white/[0.08] hover:bg-coral-500/25 border border-pearl-100/15 text-pearl-100 text-xs font-bold">Apply URL</button>
+        </div>
+        <div id="coverPickerResults" class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+          <!-- Poster options injected dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CLOUD SYNC (GITHUB GIST) MODAL                                        -->
+  <!-- ===================================================================== -->
+  <div id="cloudSyncModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'cloudSyncModal')">
+    <div class="animate-modal w-full max-w-md glass-panel bg-pearl-50/85 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/20 rounded-3xl shadow-2xl shadow-black/90 overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-black/10 dark:border-pearl-100/12 flex items-center justify-between bg-pearl-100/75 dark:bg-black/60">
+        <h3 class="text-base font-extrabold text-black dark:text-pearl-100">☁ Cross-Device GitHub Gist Sync</h3>
+        <button onclick="closeCloudSyncModal()" class="w-8 h-8 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 hover:bg-coral-500 hover:text-pearl-100 flex items-center justify-center text-sm font-bold text-black dark:text-pearl-100 transition">✕</button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <p class="text-xs text-black/70 dark:text-pearl-100/70 leading-relaxed">
+          Sync your entire 1–90 AniHaki watchlist, watched episodes, arc checkmarks, and custom posters across desktop & mobile using a private GitHub Gist.
+        </p>
+        <div>
+          <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">GitHub Personal Access Token (<code>gist</code> scope)</label>
+          <input id="gistTokenInput" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Gist ID (Auto-created on first Push, or paste existing ID)</label>
+          <input id="gistIdInput" type="text" placeholder="Leave blank to create a new private Gist" class="w-full px-3 py-2 rounded-xl bg-pearl-100/80 dark:bg-white/[0.05] border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100" />
+        </div>
+        <div id="cloudSyncStatusText" class="text-[11px] text-coral-400 font-medium"></div>
+        <div class="flex flex-wrap justify-end gap-2 pt-2">
+          <button onclick="saveCloudSyncSettings()" class="px-3.5 py-2 rounded-xl glass-chip bg-white/[0.08] hover:bg-white/[0.14] border border-pearl-100/15 text-xs font-semibold text-pearl-100">Save Keys</button>
+          <button onclick="pullFromGitHubGist()" class="px-4 py-2 rounded-xl glass-chip bg-coral-500/20 hover:bg-coral-500/30 border border-coral-500/45 text-xs font-bold text-coral-300">↓ Pull Cloud</button>
+          <button onclick="pushToGitHubGist()" class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-pearl-100 text-xs font-bold border border-pearl-100/20 shadow-md shadow-coral-500/30">↑ Push Cloud</button>
         </div>
       </div>
     </div>
@@ -529,16 +612,18 @@
     const SEASON_NAME_SYNC_KEY = 'anijoy_season_names_v2';
     const POSTER_CACHE_KEY = 'anijoy_poster_cache_v3';
     const ENTRY_ART_CACHE_KEY = 'anijoy_entry_art_cache_v3';
-    const THEME_KEY = 'ani56_gomu_theme_v1';
+    const CLOUD_SYNC_KEY = 'anihaki_gist_sync_v1';
 
     let animeList = [];
     let posterCache = {};
     let entryArtCache = {};
     let currentFilter = 'all';
     let currentRange = 'all';
+    let currentGenre = 'all';
     let currentModalEntryTab = 'all';
     let activeAnimeId = null;
     let editingEntryIndex = null;
+    let coverPickerTargetIdx = null;
     let expandedArcKeys = new Set();
     let isSyncingPosters = false;
 
@@ -552,361 +637,118 @@
     }
 
     function syncBodyScrollLock() {
-      const anyOpen = ['detailModal', 'addAnimeModal', 'confirmDialog'].some(
+      const anyOpen = ['detailModal', 'addAnimeModal', 'confirmDialog', 'coverPickerModal', 'cloudSyncModal'].some(
         id => !document.getElementById(id)?.classList.contains('hidden')
       );
       document.body.classList.toggle('overflow-hidden', anyOpen);
     }
 
-    // =========================================================================
-    // PRE-POPULATED STORY ARCS DATABASE FOR MULTI-ARC SEASONS
-    // =========================================================================
+    // Verified official AniList Media IDs for accurate per-season & movie key visuals
+    const VERIFIED_ANILIST_ENTRY_IDS = {
+      'anime-1:0': 20, 'anime-1:1': 442, 'anime-1:2': 936, 'anime-1:3': 2144,
+      'anime-2:0': 1735, 'anime-2:1': 2472, 'anime-2:2': 4437, 'anime-2:3': 6325,
+      'anime-2:4': 8246, 'anime-2:5': 10589, 'anime-2:6': 13667, 'anime-2:7': 16870,
+      'anime-3:0': 21220, 'anime-3:1': 97938,
+      'anime-4:0': 1535, 'anime-4:1': 2994, 'anime-4:2': 4565,
+      'anime-5:0': 101348, 'anime-5:1': 136430,
+      'anime-6:0': 113415, 'anime-6:1': 131573, 'anime-6:2': 145064, 'anime-6:3': 172463,
+      'anime-7:0': 127230, 'anime-7:1': 171627,
+      'anime-8:0': 101922, 'anime-8:1': 112151, 'anime-8:2': 142329, 'anime-8:3': 145139, 'anime-8:4': 166240, 'anime-8:5': 178788,
+      'anime-9:0': 140960, 'anime-9:1': 158927, 'anime-9:2': 158928, 'anime-9:3': 177937,
+      'anime-10:0': 21087, 'anime-10:1': 97668, 'anime-10:2': 153800,
+      'anime-11:0': 16498, 'anime-11:1': 20691, 'anime-11:2': 20692, 'anime-11:3': 20958, 'anime-11:4': 100465, 'anime-11:5': 99147, 'anime-11:6': 110277, 'anime-11:7': 180573,
+      'anime-12:0': 120120, 'anime-12:1': 142853, 'anime-12:2': 163329,
+      'anime-14:0': 5114, 'anime-14:1': 9135,
+      'anime-16:0': 97940, 'anime-16:1': 131680, 'anime-16:2': 196272,
+      'anime-17:0': 20464, 'anime-17:3': 20992, 'anime-17:4': 21698, 'anime-17:6': 106625, 'anime-17:7': 153800,
+      'anime-20:0': 128893, 'anime-20:1': 166613,
+      'anime-21:0': 150672, 'anime-21:1': 166531, 'anime-21:2': 182587,
+      'anime-22:0': 137822, 'anime-22:1': 163147, 'anime-22:2': 163146,
+      'anime-24:0': 11061, 'anime-24:1': 13271, 'anime-24:2': 19951,
+      'anime-25:0': 21, 'anime-25:10': 4155, 'anime-25:12': 12859, 'anime-25:13': 21335, 'anime-25:14': 105143, 'anime-25:15': 141902,
+      'anime-28:0': 21459, 'anime-28:1': 100723, 'anime-28:2': 104276, 'anime-28:3': 117193, 'anime-28:4': 161928, 'anime-28:5': 139630, 'anime-28:6': 178788,
+      'anime-30:0': 269, 'anime-30:5': 116674, 'anime-30:6': 159322, 'anime-30:7': 169755,
+      'anime-33:0': 151807, 'anime-33:1': 176496,
+      'anime-38:0': 20605, 'anime-38:1': 20850, 'anime-38:2': 100240, 'anime-38:3': 102351,
+      'anime-40:0': 130298, 'anime-40:1': 161964, 'anime-40:2': 171625,
+      'anime-44:0': 98659, 'anime-44:1': 145545, 'anime-44:2': 146066, 'anime-44:3': 180778,
+      'anime-46:0': 21827, 'anime-46:1': 109190, 'anime-46:2': 103047,
+      'anime-50:0': 223, 'anime-50:5': 813, 'anime-50:7': 14837, 'anime-50:8': 20799, 'anime-50:9': 225, 'anime-50:11': 21175, 'anime-50:12': 101302, 'anime-50:13': 134036, 'anime-50:14': 170083,
+      'anime-51:0': 153288, 'anime-51:2': 178754,
+      'anime-58:0': 171018, 'anime-58:2': 185660,
+      'anime-60:0': 11771, 'anime-60:1': 16894, 'anime-60:2': 20725, 'anime-60:4': 21377,
+      'anime-65:0': 105310, 'anime-65:1': 114236, 'anime-65:2': 149118,
+      'anime-68:0': 107912, 'anime-68:1': 112625, 'anime-68:2': 128547, 'anime-68:3': 142177,
+      'anime-76:0': 154587, 'anime-76:1': 182255,
+      'anime-78:0': 20755, 'anime-78:1': 21170,
+      'anime-79:0': 105333, 'anime-79:1': 113936, 'anime-79:2': 131518, 'anime-79:3': 171419,
+      'anime-82:0': 124080, 'anime-82:1': 163132,
+      'anime-83:0': 21507, 'anime-83:1': 101338, 'anime-83:2': 140439,
+      'anime-84:0': 108465, 'anime-84:1': 146065, 'anime-84:2': 178442
+    };
+
+    const ANIME_GENRE_MAP = {
+      'anime-1': ['Shonen', 'Action'], 'anime-2': ['Shonen', 'Action'], 'anime-3': ['Shonen', 'Action'],
+      'anime-4': ['Thriller', 'Dark Fantasy'], 'anime-5': ['Action', 'Dark Fantasy'], 'anime-6': ['Shonen', 'Dark Fantasy', 'Action'],
+      'anime-7': ['Shonen', 'Dark Fantasy', 'Action'], 'anime-8': ['Shonen', 'Dark Fantasy', 'Action'], 'anime-9': ['Comedy', 'Action'],
+      'anime-10': ['Action', 'Comedy', 'Sci-Fi'], 'anime-11': ['Dark Fantasy', 'Action', 'Thriller'], 'anime-12': ['Shonen', 'Action', 'Thriller'],
+      'anime-13': ['Shonen', 'Dark Fantasy', 'Action'], 'anime-14': ['Shonen', 'Dark Fantasy', 'Action'], 'anime-15': ['Comedy', 'Action'],
+      'anime-16': ['Shonen', 'Action'], 'anime-17': ['Shonen', 'Sports'], 'anime-18': ['Dark Fantasy', 'Action'],
+      'anime-19': ['Romance', 'Comedy'], 'anime-20': ['Shonen', 'Dark Fantasy', 'Action'], 'anime-21': ['Thriller'],
+      'anime-22': ['Shonen', 'Sports'], 'anime-23': ['Sci-Fi', 'Dark Fantasy', 'Thriller'], 'anime-24': ['Shonen', 'Action'],
+      'anime-25': ['Shonen', 'Action', 'Comedy'], 'anime-26': ['Romance', 'Dark Fantasy'], 'anime-27': ['Comedy', 'Action'],
+      'anime-28': ['Shonen', 'Action'], 'anime-29': ['Sci-Fi', 'Romance', 'Action'], 'anime-30': ['Shonen', 'Action'],
+      'anime-31': ['Dark Fantasy', 'Action'], 'anime-32': ['Sci-Fi', 'Action'], 'anime-33': ['Action', 'Dark Fantasy'],
+      'anime-34': ['Comedy', 'Action'], 'anime-35': ['Action'], 'anime-36': ['Action', 'Comedy'],
+      'anime-37': ['Shonen', 'Comedy', 'Action'], 'anime-38': ['Dark Fantasy', 'Action', 'Thriller'], 'anime-39': ['Shonen', 'Action'],
+      'anime-40': ['Isekai', 'Action', 'Comedy'], 'anime-41': ['Comedy', 'Action'], 'anime-42': ['Dark Fantasy', 'Action'],
+      'anime-43': ['Romance', 'Comedy'], 'anime-44': ['Thriller'], 'anime-45': ['Dark Fantasy', 'Action'],
+      'anime-46': ['Romance'], 'anime-47': ['Romance'], 'anime-48': ['Sci-Fi', 'Action'],
+      'anime-49': ['Sci-Fi', 'Action'], 'anime-50': ['Shonen', 'Action'], 'anime-51': ['Shonen', 'Sci-Fi', 'Action'],
+      'anime-52': ['Action', 'Sci-Fi'], 'anime-53': ['Action', 'Comedy'], 'anime-54': ['Shonen', 'Action'],
+      'anime-55': ['Thriller'], 'anime-56': ['Action'], 'anime-57': ['Dark Fantasy', 'Thriller'],
+      'anime-58': ['Shonen', 'Sci-Fi', 'Comedy', 'Action'], 'anime-59': ['Thriller'], 'anime-60': ['Shonen', 'Sports'],
+      'anime-61': ['Thriller'], 'anime-62': ['Shonen', 'Action', 'Comedy'], 'anime-63': ['Action', 'Comedy'],
+      'anime-64': ['Action', 'Comedy'], 'anime-65': ['Shonen', 'Action', 'Sci-Fi'], 'anime-66': ['Action', 'Dark Fantasy'],
+      'anime-67': ['Sci-Fi', 'Action', 'Thriller'], 'anime-68': ['Action', 'Comedy'], 'anime-69': ['Shonen', 'Action'],
+      'anime-70': ['Isekai', 'Action', 'Comedy'], 'anime-71': ['Isekai', 'Action'], 'anime-72': ['Dark Fantasy', 'Thriller'],
+      'anime-73': ['Sports'], 'anime-74': ['Action', 'Sci-Fi'], 'anime-75': ['Sci-Fi', 'Action', 'Thriller'],
+      'anime-76': ['Dark Fantasy', 'Action'], 'anime-77': ['Thriller', 'Sci-Fi'], 'anime-78': ['Shonen', 'Comedy', 'Action'],
+      'anime-79': ['Shonen', 'Sci-Fi', 'Comedy'], 'anime-80': ['Action'], 'anime-81': ['Shonen', 'Dark Fantasy', 'Action'],
+      'anime-82': ['Romance', 'Comedy'], 'anime-83': ['Action', 'Comedy'], 'anime-84': ['Isekai', 'Action'],
+      'anime-85': ['Action'], 'anime-86': ['Shonen', 'Dark Fantasy', 'Action'], 'anime-87': ['Comedy'],
+      'anime-88': ['Dark Fantasy', 'Action'], 'anime-89': ['Dark Fantasy'], 'anime-90': ['Sports']
+    };
+
     const PRELOADED_SEASON_ARCS = {
-      'anime-1:0': [
-        'Prologue — Land of Waves (Ep 1–19)',
-        'Chunin Exams (Ep 20–67)',
-        'Konoha Crush (Ep 68–80)',
-        'Search for Tsunade (Ep 81–100)',
-        'Land of Tea Escort Mission (Ep 101–106)',
-        'Sasuke Recovery Mission (Ep 107–135)',
-        'Post-Sasuke Recovery / Pre-Shippuden Missions (Ep 136–220)'
-      ],
-      'anime-2:0': [
-        'Kazekage Rescue Mission (Ep 1–32)',
-        'Tenchi Bridge Reconnaissance Mission (Ep 33–53)',
-        'Twelve Guardian Ninja (Ep 54–71)',
-        'Akatsuki Suppression Mission (Ep 72–88)',
-        'Three-Tails\' Appearance (Ep 89–112)',
-        'Itachi Pursuit Mission (Ep 113–126)',
-        'Tale of Jiraiya the Gallant (Ep 127–133)',
-        'Fated Battle Between Brothers (Ep 134–143)',
-        'Six-Tails Unleashed (Ep 144–151)',
-        'Pain\'s Assault (Ep 152–175)',
-        'Past Arc: The Locus of Konoha (Ep 176–196)',
-        'Five Kage Summit (Ep 197–214)',
-        'Fourth Shinobi World War: Countdown (Ep 215–260)',
-        'Fourth Shinobi World War: Confrontation (Ep 261–321)',
-        'Fourth Shinobi World War: Climax (Ep 322–375)',
-        'Birth of the Ten-Tails\' Jinchuriki (Ep 378–426)',
-        'Kaguya Otsutsuki Strikes (Ep 451–479)',
-        'Naruto & Sasuke Final Battle / Epilogue (Ep 474–500)'
-      ],
-      'anime-3:1': [
-        'Academy Entrance (Ep 1–15)',
-        'Sarada Uchiha (Ep 19–24)',
-        'School Field Trip (Ep 25–32)',
-        'Graduation Exams (Ep 34–38)',
-        'Genin Mission (Ep 40–42)',
-        'Byakuya Gang (Ep 43–47)',
-        'Versus Momoshiki (Ep 51–66)',
-        'Mitsuki\'s Disappearance (Ep 71–92)',
-        'Parent and Child Day (Ep 93–95)',
-        'Jugo (Ep 98–103)',
-        'Steam Ninja Scrolls (Ep 106–111)',
-        'One-Tail Escort (Ep 120–126)',
-        'Time Slip (Ep 128–136)',
-        'Mujina Bandits (Ep 141–151)',
-        'Kara Actuation (Ep 157–176)',
-        'Ao (Ep 178–187)',
-        'Kawaki (Ep 188–220)',
-        'Chunin Re-Examination (Ep 221–227)',
-        'Great Sea Battle of Kirigakure (Ep 231–255)',
-        'Kawaki & Himawari Academy (Ep 261–273)',
-        'Labyrinth Game (Ep 274–281)',
-        'Sasuke Retsuden (Ep 282–286)',
-        'Code\'s Assault (Ep 287–293)'
-      ],
-      'anime-4:0': [
-        'Kira vs. L Investigation (Ep 1–16)',
-        'Yotsuba Group (Ep 17–25)',
-        'Near & Mello (Ep 26–37)'
-      ],
-      'anime-5:0': [
-        'Childhood / Thors\' Voyage (Ep 1–4)',
-        'War in England (Ep 5–24)'
-      ],
-      'anime-5:1': [
-        'Slave / Ketil\'s Farm (Ep 1–24)'
-      ],
-      'anime-6:0': [
-        'Cursed Child (Ep 1–4)',
-        'Fearsome Womb (Ep 5–8)',
-        'Vs. Mahito (Ep 9–13)',
-        'Kyoto Goodwill Event (Ep 14–21)',
-        'Death Painting (Ep 22–24)'
-      ],
-      'anime-6:2': [
-        'Hidden Inventory / Premature Death (Ep 1–5)',
-        'Shibuya Incident (Ep 6–23)'
-      ],
-      'anime-6:3': [
-        'Itadori\'s Extermination (Ep 1–3)',
-        'Perfect Preparation (Ep 4–7)',
-        'Culling Game Colonies (Ep 8–12)'
-      ],
-      'anime-7:0': [
-        'Public Safety Introduction (Ep 1–4)',
-        'Bat Devil & Eternity Devil (Ep 5–7)',
-        'Katana Man (Ep 8–12)'
-      ],
-      'anime-8:0': [
-        'Final Selection (Ep 1–5)',
-        'Kidnapper\'s Bog & Asakusa (Ep 6–10)',
-        'Tsuzumi Mansion (Ep 11–14)',
-        'Mount Natagumo (Ep 15–21)',
-        'Rehabilitation Training (Ep 22–26)'
-      ],
-      'anime-8:2': [
-        'Mugen Train (Ep 1–7)',
-        'Entertainment District (Ep 8–18)'
-      ],
-      'anime-8:3': [
-        'Swordsmith Village (Ep 1–11)'
-      ],
-      'anime-8:4': [
-        'Hashira Training (Ep 1–8)'
-      ],
-      'anime-11:0': [
-        'The Fall of Shiganshina (Ep 1–2)',
-        '104th Training Corps (Ep 3–4)',
-        'Battle of Trost District (Ep 5–13)',
-        'Eve of the Counterattack (Ep 14–16)',
-        '57th Exterior Scouting Mission / Female Titan (Ep 17–22)',
-        'Assault on Stohess District (Ep 23–25)'
-      ],
-      'anime-11:3': [
-        'Clash of the Titans (Ep 1–12)'
-      ],
-      'anime-11:5': [
-        'Royal Government / Uprising (Ep 1–12)',
-        'Return to Shiganshina (Ep 13–22)'
-      ],
-      'anime-11:6': [
-        'Marley (Ep 1–8)',
-        'War for Paradis (Ep 9–28)',
-        'The Rumbling / Battle of Heaven and Earth (Specials 1–2)'
-      ],
-      'anime-12:0': [
-        'Toman Introduction (Ep 1–4)',
-        'Moebius (Ep 5–12)',
-        'Valhalla / Bloody Halloween (Ep 13–24)'
-      ],
-      'anime-12:1': [
-        'Black Dragon / Christmas Showdown (Ep 1–13)'
-      ],
-      'anime-12:2': [
-        'Tenjiku / Kanto Incident (Ep 1–13)'
-      ],
-      'anime-14:0': [
-        'Liore & State Alchemist Exam (Ep 1–6)',
-        'Scar & Fifth Laboratory (Ep 7–14)',
-        'Rush Valley & Dublith (Ep 15–21)',
-        'Ishval Civil War & Briggs Mountains (Ep 22–38)',
-        'The Promised Day (Ep 39–64)'
-      ],
-      'anime-16:0': [
-        'Magic Knights Entrance (Ep 1–13)',
-        'Dungeon Exploration (Ep 14–19)',
-        'Royal Capital Assault (Ep 20–27)',
-        'Eye of the Midnight Sun Encounter (Ep 28–39)',
-        'Seabed Temple (Ep 40–50)',
-        'Witches\' Forest (Ep 51–65)',
-        'Royal Knights Selection Exam (Ep 71–84)',
-        'Elf Reincarnation (Ep 85–129)',
-        'Heart Kingdom Joint Struggle (Ep 130–157)',
-        'Spade Kingdom Raid Prelude (Ep 158–170)'
-      ],
-      'anime-17:0': [
-        'Karasuno Revival (Ep 1–7)',
-        'Golden Week & Nekoma Practice Match (Ep 8–14)',
-        'Inter-High Preliminaries (Ep 15–25)'
-      ],
-      'anime-17:3': [
-        'Tokyo Expedition Training Camp (Ep 1–11)',
-        'Spring High Preliminaries (Ep 12–25)'
-      ],
-      'anime-17:4': [
-        'Spring High Final: Karasuno vs. Shiratorizawa (Ep 1–10)'
-      ],
-      'anime-17:6': [
-        'All-Japan Youth Intensive Training Camp (Ep 1–8)',
-        'Spring High Nationals: Tsubakihara & Inarizaki (Ep 9–25)'
-      ],
-      'anime-24:0': [
-        'Hunter Exam (Ep 1–21)',
-        'Zoldyck Family (Ep 22–26)',
-        'Heavens Arena (Ep 27–36)',
-        'Yorknew City / Phantom Troupe (Ep 37–58)',
-        'Greed Island (Ep 59–75)',
-        'Chimera Ant (Ep 76–136)',
-        '13th Hunter Chairman Election (Ep 137–148)'
-      ],
-      'anime-25:0': [
-        'Romance Dawn (Ep 1–3)',
-        'Orange Town (Ep 4–8)',
-        'Syrup Village (Ep 9–18)',
-        'Baratie (Ep 19–30)',
-        'Arlong Park (Ep 31–44)',
-        'Loguetown (Ep 45–53)',
-        'Reverse Mountain & Whisky Peak (Ep 61–67)',
-        'Little Garden (Ep 70–77)',
-        'Drum Island (Ep 78–91)',
-        'Alabasta (Ep 92–130)',
-        'Jaya (Ep 144–152)',
-        'Skypiea (Ep 153–195)',
-        'Long Ring Long Land (Ep 207–219)',
-        'Water 7 (Ep 229–263)',
-        'Enies Lobby (Ep 264–312)',
-        'Post-Enies Lobby (Ep 313–325)',
-        'Thriller Bark (Ep 337–381)',
-        'Sabaody Archipelago (Ep 385–405)',
-        'Amazon Lily (Ep 408–417)',
-        'Impel Down (Ep 422–452)',
-        'Marineford (Ep 457–489)',
-        'Post-War (Ep 490–516)',
-        'Return to Sabaody (Ep 517–522)',
-        'Fish-Man Island (Ep 523–574)',
-        'Punk Hazard (Ep 579–625)',
-        'Dressrosa (Ep 629–746)',
-        'Zou (Ep 751–779)',
-        'Whole Cake Island (Ep 783–877)',
-        'Levely (Ep 878–889)',
-        'Wano Country (Ep 890–1085)',
-        'Egghead & Elbaf (Ep 1086–1180)'
-      ],
-      'anime-28:0': [
-        'Entrance Exam & Battle Trial (Ep 1–8)',
-        'U.S.J. Incident (Ep 9–13)',
-        'U.A. Sports Festival (Ep 14–26)',
-        'Vs. Hero Killer Stain (Ep 27–33)',
-        'Final Exams (Ep 34–38)',
-        'Forest Training Camp (Ep 39–45)',
-        'Hideout Raid / Kamino (Ep 46–50)',
-        'Provisional Hero License Exam (Ep 51–63)',
-        'Shie Hassaikai / Overhaul (Ep 64–79)',
-        'U.A. School Festival (Ep 80–86)',
-        'Pro Hero (Ep 87–88)',
-        'Joint Training (Ep 89–100)',
-        'Endeavor Agency (Ep 101–108)',
-        'Meta Liberation Army / My Villain Academia (Ep 109–113)',
-        'Paranormal Liberation War (Ep 114–131)',
-        'Dark Hero / Vigilante Deku (Ep 132–138)'
-      ],
-      'anime-30:0': [
-        'Agent of the Shinigami (Ep 1–20)',
-        'Soul Society: The Sneak Entry (Ep 21–41)',
-        'Soul Society: The Rescue (Ep 42–63)',
-        'The Bount (Ep 64–109)',
-        'Arrancar: The Arrival (Ep 110–131)',
-        'Arrancar: The Hueco Mundo Sneak Entry (Ep 132–151)',
-        'Arrancar: The Fierce Fight (Ep 152–167)',
-        'The New Captain Shusuke Amagai (Ep 168–189)',
-        'Arrancar vs. Shinigami (Ep 190–205)',
-        'The Past / Turn Back the Pendulum (Ep 206–212)',
-        'Arrancar: Decisive Battle of Karakura (Ep 213–229)',
-        'Zanpakuto: The Alternate Tale (Ep 230–265)',
-        'Arrancar: Downfall (Ep 266–316)',
-        'Gotei 13 Invading Army (Ep 317–342)',
-        'The Lost Substitute Shinigami / Fullbring (Ep 343–366)'
-      ],
-      'anime-33:0': [
-        'D-Rank Dungeon & Double Dungeon (Ep 1–2)',
-        'Instant Dungeon & Kasaka (Ep 3–4)',
-        'Dungeons & Lizards (Ep 5–6)',
-        'Cerberus & Kang Taeshik (Ep 7–9)',
-        'Job Change Quest / Igris (Ep 10–12)'
-      ],
-      'anime-33:1': [
-        'Red Gate (Ep 1–2)',
-        'Demon Castle & Retesting Rank (Ep 3–6)',
-        'Hunters Guild Gate / Kargalgan (Ep 7–8)',
-        'Return to Demon Castle / Baran (Ep 9)',
-        'Jeju Island Raid / Beru (Ep 10–13)'
-      ],
-      'anime-38:0': [
-        'Doves\' Emergence (Ep 1–6)',
-        'Gourmet / Tsukiyama (Ep 7–8)',
-        'Aogiri Tree / Jason (Ep 9–12)'
-      ],
-      'anime-44:0': [
-        'Uninhabited Island Survival Exam (Ep 1–12)'
-      ],
-      'anime-44:1': [
-        'Cruise Ship VIP Exam (Ep 1–4)',
-        'Sports Festival (Ep 5–7)',
-        'Paper Shuffle & Rooftop Showdown (Ep 8–13)'
-      ],
-      'anime-50:0': [
-        'Emperor Pilaf (Ep 1–13)',
-        '21st World Martial Arts Tournament (Ep 14–28)',
-        'Red Ribbon Army (Ep 29–68)',
-        'Fortuneteller Baba (Ep 69–83)',
-        '22nd World Martial Arts Tournament (Ep 84–101)',
-        'King Piccolo (Ep 102–122)',
-        'Piccolo Jr. / 23rd Tournament (Ep 123–153)'
-      ],
-      'anime-50:5': [
-        'Saiyan (Ep 1–35)',
-        'Namek & Captain Ginyu (Ep 36–74)',
-        'Frieza (Ep 75–107)',
-        'Garlic Jr. (Ep 108–117)',
-        'Trunks & Androids (Ep 118–139)',
-        'Imperfect Cell & Perfect Cell (Ep 140–165)',
-        'Cell Games (Ep 166–194)',
-        'Other World Tournament (Ep 195–199)',
-        'Great Saiyaman & World Tournament (Ep 200–219)',
-        'Babidi & Majin Buu (Ep 220–253)',
-        'Fusion & Kid Buu (Ep 254–291)'
-      ],
-      'anime-50:9': [
-        'Black Star Dragon Balls (Ep 1–22)',
-        'Baby (Ep 23–40)',
-        'Super 17 (Ep 41–47)',
-        'Shadow Dragons (Ep 48–64)'
-      ],
-      'anime-50:11': [
-        'God of Destruction Beerus (Ep 1–14)',
-        'Golden Frieza (Ep 15–27)',
-        'Universe 6 vs. Universe 7 (Ep 28–41)',
-        'Copy-Vegeta (Ep 42–46)',
-        '"Future" Trunks / Goku Black (Ep 47–76)',
-        'Universe Survival / Tournament of Power (Ep 77–131)'
-      ],
-      'anime-76:0': [
-        'Post-Demon King Journey & Aura the Guillotine (Ep 1–10)',
-        'Travels to Äußerst & Sein (Ep 11–17)',
-        'First-Class Mage Exam (Ep 18–28)'
-      ],
-      'anime-79:0': [
-        'Stone World & Tsukasa Empire Intro (Ep 1–7)',
-        'Ishigami Village & Grand Bout (Ep 8–17)',
-        'Antibiotic & Cell Phone (Ep 18–24)'
-      ],
-      'anime-83:0': [
-        'LOL Cult & Teruki Hanazawa (Ep 1–6)',
-        'Awakening Lab & Claw 7th Division (Ep 7–12)'
-      ],
-      'anime-83:1': [
-        'Urban Legends & Mogami Keiji (Ep 1–5)',
-        'Separation from Reigen (Ep 6–7)',
-        'World Domination / Claw Boss (Ep 8–13)'
-      ],
-      'anime-83:2': [
-        'Divine Tree / Psycho Helmet Cult (Ep 1–6)',
-        'Telepathy Club & Alien Encounter (Ep 7–8)',
-        'Mob\'s Confession / ???% (Ep 9–12)'
-      ],
-      'anime-84:0': [
-        'Childhood & Tutoring Eris (Ep 1–8)',
-        'Demon Continent & Dead End (Ep 9–18)',
-        'Millis Continent & Shirone Kingdom (Ep 19–23)'
-      ],
-      'anime-84:1': [
-        'Quagmire / Counter Arrow (Ep 0–3)',
-        'Ranoa Magic University & Sylphiette (Ep 4–12)',
-        'Newlyweds & Norn/Aisha (Ep 13–18)',
-        'Begaritt Labyrinth Rescue (Ep 19–24)'
-      ]
+      'anime-1:0': ['Land of Waves (Ep 1–19)', 'Chunin Exams (Ep 20–67)', 'Konoha Crush (Ep 68–80)', 'Search for Tsunade (Ep 81–100)', 'Sasuke Recovery Mission (Ep 107–135)'],
+      'anime-2:0': ['Kazekage Rescue (Ep 1–32)', 'Tenchi Bridge (Ep 33–53)', 'Akatsuki Suppression (Ep 72–88)', 'Itachi Pursuit (Ep 113–143)', 'Pain\'s Assault (Ep 152–175)', 'Five Kage Summit (Ep 197–214)', 'Fourth Shinobi World War (Ep 261–479)'],
+      'anime-4:0': ['Kira Investigation (Ep 1–16)', 'Yotsuba Group (Ep 17–25)', 'Near & Mello (Ep 26–37)'],
+      'anime-5:0': ['War in England (Ep 1–24)'],
+      'anime-5:1': ['Ketil\'s Farm / Slave Arc (Ep 1–24)'],
+      'anime-6:0': ['Cursed Child / Fearsome Womb (Ep 1–8)', 'Vs. Mahito (Ep 9–13)', 'Kyoto Goodwill Event (Ep 14–21)', 'Death Painting (Ep 22–24)'],
+      'anime-6:2': ['Hidden Inventory / Premature Death (Ep 1–5)', 'Shibuya Incident (Ep 6–23)'],
+      'anime-6:3': ['Itadori\'s Extermination (Ep 1–3)', 'Perfect Preparation (Ep 4–6)', 'Culling Game Colonies (Ep 7–12)'],
+      'anime-8:0': ['Final Selection (Ep 1–5)', 'Asakusa & Tsuzumi Mansion (Ep 6–14)', 'Mount Natagumo (Ep 15–21)', 'Rehabilitation Training (Ep 22–26)'],
+      'anime-8:2': ['Mugen Train TV (Ep 1–7)', 'Entertainment District (Ep 8–18)'],
+      'anime-8:3': ['Swordsmith Village (Ep 1–11)'],
+      'anime-8:4': ['Hashira Training (Ep 1–8)'],
+      'anime-11:0': ['Fall of Shiganshina (Ep 1–4)', 'Battle of Trost (Ep 5–13)', '57th Exterior Scouting Mission (Ep 17–22)', 'Assault on Stohess (Ep 23–25)'],
+      'anime-11:3': ['Clash of the Titans (Ep 1–12)'],
+      'anime-11:5': ['Royal Government (Ep 1–12)', 'Return to Shiganshina (Ep 13–22)'],
+      'anime-11:6': ['Marley Arc (Ep 1–8)', 'War for Paradis (Ep 9–28)', 'The Rumbling (Final Chapters)'],
+      'anime-14:0': ['Liore & Ishval Conspiracy (Ep 1–14)', 'Rush Valley & Briggs (Ep 15–45)', 'The Promised Day (Ep 46–64)'],
+      'anime-16:0': ['Magic Knights Entrance (Ep 1–13)', 'Eye of the Midnight Sun (Ep 28–39)', 'Water Temple (Ep 40–50)', 'Royal Knights & Elf Reincarnation (Ep 73–129)', 'Spade Kingdom Struggle (Ep 158–170)'],
+      'anime-24:0': ['Hunter Exam (Ep 1–21)', 'Heavens Arena (Ep 27–36)', 'Yorknew City (Ep 37–58)', 'Greed Island (Ep 59–75)', 'Chimera Ant (Ep 76–136)', '13th Hunter Chairman Election (Ep 137–148)'],
+      'anime-25:0': ['East Blue (Ep 1–61)', 'Alabasta (Ep 62–135)', 'Skypiea (Ep 144–195)', 'Water 7 & Enies Lobby (Ep 229–325)', 'Marineford War (Ep 457–489)', 'Dressrosa (Ep 629–746)', 'Whole Cake Island (Ep 783–877)', 'Wano Country (Ep 890–1085)', 'Egghead Island (Ep 1086–1180)'],
+      'anime-30:0': ['Agent of the Shinigami (Ep 1–20)', 'Soul Society Rescue (Ep 21–63)', 'Arrancar & Hueco Mundo (Ep 110–212)', 'Fake Karakura Town (Ep 213–310)', 'Lost Substitute Shinigami (Ep 343–366)'],
+      'anime-33:0': ['D-Rank Dungeon & Cartenon Temple (Ep 1–2)', 'Job Change Quest (Ep 11–12)'],
+      'anime-33:1': ['Red Gate & Demon Castle (Ep 1–8)', 'Jeju Island Raid (Ep 9–13)'],
+      'anime-76:0': ['Aura the Guillotine (Ep 7–10)', 'First-Class Mage Exam (Ep 18–28)'],
+      'anime-79:0': ['Stone Formula & Ishigami Village (Ep 1–24)'],
+      'anime-83:0': ['LOL & Claw 7th Division (Ep 1–12)'],
+      'anime-83:1': ['Mogami & World Domination (Ep 1–13)'],
+      'anime-83:2': ['Divine Tree & ???% (Ep 1–12)']
     };
 
     // =========================================================================
@@ -1613,13 +1455,30 @@
     // =========================================================================
     // INITIALIZATION & DATA PERSISTENCE
     // =========================================================================
+    function initPWAAndFavicon() {
+      try {
+        const manifest = {
+          name: 'AniHaki Watchlist Vault',
+          short_name: 'AniHaki',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#000000',
+          theme_color: '#000000',
+          icons: [{
+            src: document.getElementById('dynamicFavicon')?.href || '',
+            sizes: '512x512',
+            type: 'image/svg+xml'
+          }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestEl = document.getElementById('dynamicManifest');
+        if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+      } catch (_) {}
+    }
+
     function init() {
-      const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === 'light') {
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-      }
+      document.documentElement.classList.add('dark');
+      initPWAAndFavicon();
 
       try {
         posterCache = JSON.parse(localStorage.getItem(POSTER_CACHE_KEY) || '{}');
@@ -1663,6 +1522,8 @@
         if (e.key === 'Escape') {
           closeDetailModal();
           closeAddAnimeModal();
+          closeCoverPickerModal();
+          closeCloudSyncModal();
           closeConfirmDialog();
           document.getElementById('backupMenu')?.classList.add('hidden');
           return;
@@ -1752,14 +1613,20 @@
 
     function normalizeWatchedDefaults() {
       animeList.forEach(anime => {
+        if (!Array.isArray(anime.genres) || anime.genres.length === 0) {
+          anime.genres = ANIME_GENRE_MAP[anime.id] ? [...ANIME_GENRE_MAP[anime.id]] : [];
+        }
         if (!Array.isArray(anime.entries)) return;
         anime.entries.forEach(entry => {
           if (!entry.status) {
             entry.status = 'Completed';
           }
+          if (!Array.isArray(entry.completedArcs)) {
+            entry.completedArcs = [];
+          }
           const total = getEntryTotalUnits(entry);
           if (typeof entry.watchedEpisodes !== 'number' || isNaN(entry.watchedEpisodes)) {
-            entry.watchedEpisodes = total > 0 ? total : 0;
+            entry.watchedEpisodes = entry.status === 'Plan to Watch' ? 0 : (total > 0 ? total : 0);
           } else if (total > 0 && entry.watchedEpisodes > total) {
             entry.watchedEpisodes = total;
           }
@@ -1833,10 +1700,10 @@
     }
 
     // =========================================================================
-    // RATE-SAFE HYBRID COVER SYNC (ANILIST + JIKAN MAL + KITSU FALLBACK)
+    // HYBRID MULTI-SOURCE COVER SYNC (ANILIST + JIKAN + KITSU FALLBACKS)
     // =========================================================================
-    function applyResolvedCover(animeId, url) {
-      if (!url) return false;
+    function applyCoverToCard(animeId, url) {
+      if (!url) return;
       posterCache[animeId] = url;
       const imgEl = document.getElementById(`card-img-${animeId}`);
       const fbEl = document.getElementById(`card-fb-${animeId}`);
@@ -1845,33 +1712,28 @@
         imgEl.classList.remove('hidden');
       }
       if (fbEl) fbEl.classList.add('hidden');
-      return true;
     }
 
-    async function fetchJikanCover(queryTerm, attempt = 0) {
+    async function fetchJikanCover(queryTitle) {
       try {
         const res = await fetchWithTimeout(
-          `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(queryTerm)}&limit=1`,
-          {},
+          `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(queryTitle)}&limit=1&sfw=true`,
+          { headers: { 'Accept': 'application/json' } },
           7000
         );
-        if (res.status === 429 && attempt < 2) {
-          await sleep(1100 * (attempt + 1));
-          return fetchJikanCover(queryTerm, attempt + 1);
-        }
         if (!res.ok) return null;
         const json = await res.json();
         const item = json?.data?.[0];
-        return item?.images?.jpg?.large_image_url || item?.images?.jpg?.image_url || null;
-      } catch (e) {
+        return item?.images?.webp?.large_image_url || item?.images?.jpg?.large_image_url || item?.images?.jpg?.image_url || null;
+      } catch (_) {
         return null;
       }
     }
 
-    async function fetchKitsuCover(queryTerm) {
+    async function fetchKitsuCover(queryTitle) {
       try {
         const res = await fetchWithTimeout(
-          `https://kitsu.io/api/edge/anime?filter[text]=${encodeURIComponent(queryTerm)}&page[limit]=1`,
+          `https://kitsu.io/api/edge/anime?filter[text]=${encodeURIComponent(queryTitle)}&page[limit]=1`,
           { headers: { 'Accept': 'application/vnd.api+json' } },
           7000
         );
@@ -1879,21 +1741,9 @@
         const json = await res.json();
         const poster = json?.data?.[0]?.attributes?.posterImage;
         return poster?.large || poster?.medium || poster?.original || null;
-      } catch (e) {
+      } catch (_) {
         return null;
       }
-    }
-
-    async function resolveSingleCover(anime) {
-      const primaryQuery = anime.searchTitle || anime.title;
-      let url = await fetchJikanCover(primaryQuery);
-      if (!url && anime.searchTitle && anime.searchTitle !== anime.title) {
-        url = await fetchJikanCover(anime.title);
-      }
-      if (!url) {
-        url = await fetchKitsuCover(primaryQuery);
-      }
-      return url;
     }
 
     async function syncAllMainPostersFast() {
@@ -1906,15 +1756,14 @@
       const badgeText = document.getElementById('posterSyncText');
       if (badge) badge.classList.remove('hidden');
 
+      let processed = 0;
       const totalMissing = missing.length;
-      let processedCount = 0;
 
       try {
-        // Phase 1: Fetch up to 28 covers in one fast AniList GraphQL batch
-        const anilistBatch = missing.slice(0, 28);
+        // Phase 1: Batch up to 25 items via AniList GraphQL (stays under 30/min limit)
+        const anilistBatch = missing.slice(0, 25);
         if (anilistBatch.length > 0) {
-          if (badgeText) badgeText.textContent = `Syncing covers (${processedCount}/${totalMissing})...`;
-
+          if (badgeText) badgeText.textContent = `Syncing covers (0/${totalMissing})...`;
           const aliases = anilistBatch.map((anime, idx) => {
             const q = (anime.searchTitle || anime.title).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
             return `a${idx}: Media(search: "${q}", type: ANIME, sort: POPULARITY_DESC) {
@@ -1927,42 +1776,42 @@
             anilistBatch.forEach((anime, idx) => {
               const media = data[`a${idx}`];
               const url = media?.coverImage?.extraLarge || media?.coverImage?.large;
-              if (applyResolvedCover(anime.id, url)) {
-                processedCount++;
-              }
+              if (url) applyCoverToCard(anime.id, url);
             });
             savePosterCaches();
           }
+          processed += anilistBatch.length;
+          if (badgeText) badgeText.textContent = `Syncing covers (${processed}/${totalMissing})...`;
         }
 
-        // Phase 2: Fetch remaining covers (#29–#90) via 2 parallel Jikan + Kitsu workers with strict timeouts
-        const remaining = animeList.filter(a => !a.customPoster && !posterCache[a.id]);
-        let cursor = 0;
-        const workerCount = Math.min(2, remaining.length);
+        // Phase 2: 2-worker parallel queue via Jikan + Kitsu for remaining items
+        const remaining = missing.filter(a => !posterCache[a.id]);
+        if (remaining.length > 0) {
+          let cursor = 0;
+          const workerCount = 2;
 
-        const workers = Array.from({ length: workerCount }, async (_, workerIdx) => {
-          if (workerIdx > 0) await sleep(350);
-          while (cursor < remaining.length) {
-            const idx = cursor++;
-            const anime = remaining[idx];
-            if (!anime) break;
+          const runWorker = async () => {
+            while (cursor < remaining.length) {
+              const idx = cursor++;
+              const anime = remaining[idx];
+              const q = anime.searchTitle || anime.title;
 
-            const url = await resolveSingleCover(anime);
-            applyResolvedCover(anime.id, url);
-
-            processedCount = Math.min(totalMissing, processedCount + 1);
-            if (badgeText) {
-              badgeText.textContent = `Syncing covers (${processedCount}/${totalMissing})...`;
+              let url = await fetchJikanCover(q);
+              if (!url) {
+                url = await fetchKitsuCover(q);
+              }
+              if (url) {
+                applyCoverToCard(anime.id, url);
+                savePosterCaches();
+              }
+              processed = Math.min(totalMissing, processed + 1);
+              if (badgeText) badgeText.textContent = `Syncing covers (${processed}/${totalMissing})...`;
+              await sleep(450);
             }
-            if (processedCount % 4 === 0) {
-              savePosterCaches();
-            }
-            await sleep(450);
-          }
-        });
+          };
 
-        await Promise.all(workers);
-        savePosterCaches();
+          await Promise.all(Array.from({ length: workerCount }, () => runWorker()));
+        }
       } finally {
         isSyncingPosters = false;
         if (badge) badge.classList.add('hidden');
@@ -1971,13 +1820,9 @@
 
     function retryMissingCovers() {
       document.getElementById('backupMenu')?.classList.add('hidden');
-      Object.keys(posterCache).forEach(key => {
-        if (!posterCache[key]) delete posterCache[key];
-      });
-      savePosterCaches();
       const missingCount = animeList.filter(a => !a.customPoster && !posterCache[a.id]).length;
       if (missingCount === 0) {
-        showToast('All covers are already synced!');
+        showToast('All covers are already loaded!');
         return;
       }
       showToast(`Syncing ${missingCount} missing covers...`);
@@ -1997,49 +1842,164 @@
 
       if (targets.length === 0) return;
 
-      const aliases = targets.map(({ entry, idx }, i) => {
-        const baseName = anime.searchTitle || anime.title;
-        const isMovie = (entry.type || '').toLowerCase().includes('movie');
-        const cleanedTitle = (entry.title || '')
-          .replace(/^Season\s*\d+\s*[—:-]?\s*/i, '')
-          .replace(/\(\d{4}.*?\)/g, '')
-          .replace(/\bMovies?\s*\d+\s*[–-]\s*\d+/gi, '')
-          .trim();
-
-        const queryTerm = isMovie
-          ? (cleanedTitle || baseName)
-          : (cleanedTitle && cleanedTitle.toLowerCase() !== 'season 1' ? `${baseName} ${cleanedTitle}` : `${baseName} ${entry.title}`);
-
-        const escaped = queryTerm.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-        const formatFilter = isMovie ? ', format_in: [MOVIE, OVA, SPECIAL]' : '';
-        return `e${i}: Media(search: "${escaped}", type: ANIME${formatFilter}) {
-          coverImage { extraLarge large }
-        }`;
-      }).join('\n');
+      const btn = document.getElementById('resyncArtBtn');
+      if (btn) btn.innerHTML = '<span>⏳ Syncing Art...</span>';
 
       try {
-        const data = await postAniListGraphQL(`query { ${aliases} }`);
-        if (!data) return;
-        targets.forEach(({ idx }, i) => {
-          const media = data[`e${i}`];
-          const url = media?.coverImage?.extraLarge || media?.coverImage?.large;
-          if (url) {
-            entryArtCache[`${anime.id}_entry_${idx}`] = url;
+        const baseName = (anime.searchTitle || anime.title).trim();
+        const escapedBase = baseName.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        const mainCover = anime.customPoster || posterCache[anime.id] || '';
+        const usedUrls = new Set();
+
+        // Step 0: Resolve verified AniList Media IDs first for 100% official season posters
+        const verifiedTargets = targets.filter(({ idx }) => VERIFIED_ANILIST_ENTRY_IDS[`${anime.id}:${idx}`]);
+        if (verifiedTargets.length > 0) {
+          const idAliases = verifiedTargets.map(({ idx }, qIdx) => {
+            const mediaId = VERIFIED_ANILIST_ENTRY_IDS[`${anime.id}:${idx}`];
+            return `v${qIdx}: Media(id: ${mediaId}, type: ANIME) { coverImage { extraLarge large } }`;
+          }).join('\n');
+          const verifiedData = await postAniListGraphQL(`query { ${idAliases} }`);
+          if (verifiedData) {
+            verifiedTargets.forEach(({ idx }, qIdx) => {
+              const url = verifiedData[`v${qIdx}`]?.coverImage?.extraLarge || verifiedData[`v${qIdx}`]?.coverImage?.large;
+              if (url) {
+                entryArtCache[`${anime.id}_entry_${idx}`] = url;
+                usedUrls.add(url);
+              }
+            });
+            savePosterCaches();
+            if (activeAnimeId === anime.id) renderModalEntries(anime);
           }
-        });
-        savePosterCaches();
-        if (activeAnimeId === anime.id) {
-          renderModalEntries(anime);
         }
-      } catch (e) {
-        console.warn('Season artwork fetch skipped:', e);
+
+        const remainingTargets = targets.filter(({ idx }) => !entryArtCache[`${anime.id}_entry_${idx}`]);
+        if (remainingTargets.length === 0) return;
+
+        // Step 1: Fetch up to 20 official entries in the franchise sorted chronologically
+        const franchiseQuery = `query {
+          Page(page: 1, perPage: 20) {
+            media(search: "${escapedBase}", type: ANIME, sort: START_DATE) {
+              id
+              format
+              seasonYear
+              episodes
+              title { romaji english native }
+              synonyms
+              coverImage { extraLarge large }
+            }
+          }
+        }`;
+
+        const franchiseData = await postAniListGraphQL(franchiseQuery);
+        const franchiseList = (franchiseData?.Page?.media || []).filter(
+          m => m?.coverImage?.extraLarge || m?.coverImage?.large
+        );
+
+        // Separate chronological TV seasons and Movies/OVAs from the franchise list
+        const tvMedia = franchiseList.filter(m => ['TV', 'TV_SHORT', 'ONA'].includes(m.format));
+        const movieMedia = franchiseList.filter(m => ['MOVIE', 'OVA', 'SPECIAL'].includes(m.format));
+
+        let tvCursor = 0;
+        let movieCursor = 0;
+
+        for (const { entry, idx } of remainingTargets) {
+          const cacheKey = `${anime.id}_entry_${idx}`;
+          const isMovie = (entry.type || '').toLowerCase().includes('movie');
+          const rawTitle = (entry.title || '').trim();
+
+          // Extract season number if present (e.g., "Season 2", "Season 3")
+          const seasonNumMatch = rawTitle.match(/\bSeason\s*(\d+)\b/i);
+          const seasonNum = seasonNumMatch ? parseInt(seasonNumMatch[1], 10) : null;
+
+          // Extract descriptive subtitle (e.g., "Hidden Inventory", "Jujutsu Kaisen 0", "Thousand-Year Blood War")
+          const cleanedSubtitle = rawTitle
+            .replace(/^Season\s*\d+\s*[—:-]?\s*/i, '')
+            .replace(/^Movie\s*\d+\s*:\s*/i, '')
+            .replace(/\(\d{4}.*?\)/g, '')
+            .replace(/\bMovies?\s*\d+\s*[–-]\s*\d+/gi, '')
+            .replace(/\(Part\s*\d+\)/gi, '')
+            .replace(/\(Upcoming\)/gi, '')
+            .trim();
+
+          let matchedUrl = null;
+
+          // 1A: Try matching by descriptive subtitle against AniList franchise titles/synonyms
+          if (cleanedSubtitle && cleanedSubtitle.length >= 3 && !/^season\s*\d+$/i.test(cleanedSubtitle)) {
+            const subLower = cleanedSubtitle.toLowerCase().split('&')[0].trim();
+            const titleHit = franchiseList.find(m => {
+              const allTitles = [
+                m.title?.english,
+                m.title?.romaji,
+                ...(Array.isArray(m.synonyms) ? m.synonyms : [])
+              ].filter(Boolean).map(t => t.toLowerCase());
+              return allTitles.some(t => t.includes(subLower) || subLower.includes(t));
+            });
+            if (titleHit) {
+              matchedUrl = titleHit.coverImage.extraLarge || titleHit.coverImage.large;
+            }
+          }
+
+          // 1B: Match by Season Number or chronological order in franchise TV/Movie list
+          if (!matchedUrl) {
+            if (isMovie && movieMedia.length > 0) {
+              const pick = movieMedia[Math.min(movieCursor, movieMedia.length - 1)];
+              movieCursor++;
+              if (pick) matchedUrl = pick.coverImage.extraLarge || pick.coverImage.large;
+            } else if (!isMovie && tvMedia.length > 0) {
+              const targetIdx = seasonNum ? Math.min(seasonNum - 1, tvMedia.length - 1) : Math.min(tvCursor, tvMedia.length - 1);
+              tvCursor++;
+              const pick = tvMedia[targetIdx];
+              if (pick) matchedUrl = pick.coverImage.extraLarge || pick.coverImage.large;
+            }
+          }
+
+          // Step 2: If still unmatched or duplicates main poster on Season 2+/Movie, query Jikan & Kitsu specifically
+          const needsSpecificLookup = !matchedUrl || ((seasonNum && seasonNum > 1 || isMovie) && (matchedUrl === mainCover || usedUrls.has(matchedUrl)));
+
+          if (needsSpecificLookup) {
+            let specificQuery = baseName;
+            if (isMovie) {
+              specificQuery = cleanedSubtitle
+                ? (cleanedSubtitle.toLowerCase().includes(baseName.toLowerCase()) ? cleanedSubtitle : `${baseName} ${cleanedSubtitle}`)
+                : `${baseName} Movie`;
+            } else if (cleanedSubtitle && !/^season\s*\d+$/i.test(cleanedSubtitle)) {
+              const primaryArc = cleanedSubtitle.split('&')[0].trim();
+              specificQuery = `${baseName} ${primaryArc}`;
+            } else if (seasonNum && seasonNum > 1) {
+              specificQuery = `${baseName} Season ${seasonNum}`;
+            }
+
+            const jikanUrl = await fetchJikanCover(specificQuery);
+            if (jikanUrl && !usedUrls.has(jikanUrl)) {
+              matchedUrl = jikanUrl;
+            } else {
+              const kitsuUrl = await fetchKitsuCover(specificQuery);
+              if (kitsuUrl && !usedUrls.has(kitsuUrl)) {
+                matchedUrl = kitsuUrl;
+              }
+            }
+            await sleep(380);
+          }
+
+          if (matchedUrl) {
+            entryArtCache[cacheKey] = matchedUrl;
+            usedUrls.add(matchedUrl);
+            savePosterCaches();
+            if (activeAnimeId === anime.id) {
+              renderModalEntries(anime);
+            }
+          }
+        }
+      } finally {
+        if (btn) btn.innerHTML = '<span>↻ Refresh Art</span>';
       }
     }
 
     function forceResyncCurrentAnimeArt() {
       const anime = animeList.find(a => a.id === activeAnimeId);
       if (!anime) return;
-      showToast('Refreshing season & movie posters...');
+      clearEntryArtCacheForAnime(anime.id);
+      showToast('Fetching official posters for each season & movie...');
       fetchSeasonEntryArtwork(anime, true);
     }
 
@@ -2071,12 +2031,16 @@
       let watchedEpisodes = 0;
       let totalTrackedUnits = 0;
       let hasRewatching = false;
+      let hasWatching = false;
+      let hasPlanToWatch = false;
       const ratings = [];
 
       (anime.entries || []).forEach(entry => {
         const t = (entry.type || '').toLowerCase();
         const status = entry.status || 'Completed';
         if (status === 'Rewatching') hasRewatching = true;
+        if (status === 'Watching') hasWatching = true;
+        if (status === 'Plan to Watch') hasPlanToWatch = true;
 
         if (t.includes('movie')) {
           const mMatch = String(entry.episodes || '').match(/(\d+)\s*movie/i);
@@ -2107,7 +2071,7 @@
         ? Math.min(100, Math.round((watchedEpisodes / totalTrackedUnits) * 100))
         : 100;
 
-      return { seasons, movies, episodes, watchedEpisodes, completionPct, hasRewatching, bestImdb };
+      return { seasons, movies, episodes, watchedEpisodes, completionPct, hasRewatching, hasWatching, hasPlanToWatch, bestImdb };
     }
 
     function updateStats() {
@@ -2145,11 +2109,18 @@
       const filtered = animeList.filter(anime => {
         const m = getAnimeMetrics(anime);
 
+        if (currentFilter === 'watching' && !m.hasWatching) return false;
+        if (currentFilter === 'plantowatch' && !m.hasPlanToWatch) return false;
         if (currentFilter === 'movies' && m.movies === 0) return false;
         if (currentFilter === 'multiseason' && m.seasons < 2) return false;
         if (currentFilter === 'rewatching' && !m.hasRewatching) return false;
         if (currentFilter === '8.5+' && m.bestImdb < 8.5) return false;
         if (currentFilter === 'custom' && !anime.isCustom) return false;
+
+        if (currentGenre !== 'all') {
+          const genres = Array.isArray(anime.genres) ? anime.genres : [];
+          if (!genres.includes(currentGenre)) return false;
+        }
 
         if (currentRange === '1-30' && (anime.number < 1 || anime.number > 30)) return false;
         if (currentRange === '31-60' && (anime.number < 31 || anime.number > 60)) return false;
@@ -2162,13 +2133,14 @@
                           numStr.includes(query) ||
                           String(anime.number) === query.replace('#', '');
           const inNotes = (anime.generalNotes || '').toLowerCase().includes(query);
+          const inGenres = (anime.genres || []).some(g => g.toLowerCase().includes(query));
           const inEntries = (anime.entries || []).some(e => {
             const arcMatch = Array.isArray(e.arcs) && e.arcs.some(arc => arc.toLowerCase().includes(query));
             return (e.title || '').toLowerCase().includes(query) ||
                    (e.summary || '').toLowerCase().includes(query) ||
                    arcMatch;
           });
-          if (!inTitle && !inNotes && !inEntries) return false;
+          if (!inTitle && !inNotes && !inGenres && !inEntries) return false;
         }
 
         return true;
@@ -2347,10 +2319,35 @@
       renderGrid();
     }
 
+    function setGenreFilter(genre) {
+      currentGenre = genre;
+      document.querySelectorAll('.genre-pill').forEach(btn => {
+        const isActive = btn.dataset.genre === genre;
+        if (isActive) {
+          btn.className = 'genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold bg-coral-500/20 border border-coral-500/45 text-coral-600 dark:text-coral-400 transition';
+        } else {
+          btn.className = 'genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition';
+        }
+      });
+      renderGrid();
+    }
+
+    function pickRandomAnime() {
+      const candidates = getFilteredSortedList();
+      if (candidates.length === 0) {
+        showToast('No anime match current filters');
+        return;
+      }
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      openDetailModal(pick.id);
+      showToast(`🎲 Picked #${pick.number} ${pick.title}`);
+    }
+
     function resetFilters() {
       clearSearch();
       setSmartFilter('all');
       setRangeFilter('all');
+      setGenreFilter('all');
       const sortSel = document.getElementById('sortSelect');
       if (sortSel) sortSel.value = 'num-asc';
       renderGrid();
@@ -2397,6 +2394,9 @@
       if (m.bestImdb > 0) {
         badges.push(`<span class="px-2.5 py-1 rounded-lg glass-chip bg-imdb-500/15 border border-imdb-500/45 text-xs font-extrabold text-imdb-600 dark:text-imdb-500">★ IMDb ${m.bestImdb.toFixed(1)}</span>`);
       }
+      (anime.genres || []).forEach(g => {
+        badges.push(`<span class="px-2 py-0.5 rounded-md glass-chip bg-white/[0.04] border border-pearl-100/12 text-[11px] font-semibold text-pearl-100/75">${escapeHtml(g)}</span>`);
+      });
       document.getElementById('modalBadges').innerHTML = badges.join('');
 
       updateModalTabUI();
@@ -2471,14 +2471,64 @@
     function cycleEntryStatus(idx) {
       const anime = animeList.find(a => a.id === activeAnimeId);
       if (!anime || !anime.entries[idx]) return;
-      const order = ['Completed', 'Rewatching', 'Watching'];
+      const order = ['Completed', 'Rewatching', 'Watching', 'Plan to Watch'];
       const current = anime.entries[idx].status || 'Completed';
       const next = order[(order.indexOf(current) + 1) % order.length];
       anime.entries[idx].status = next;
+      if (next === 'Plan to Watch') {
+        anime.entries[idx].watchedEpisodes = 0;
+      }
       saveData();
       updateStats();
       renderGrid();
       refreshDetailModalView(anime.id, false);
+    }
+
+    function markEntryAllWatched(idx) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || !anime.entries[idx]) return;
+      const entry = anime.entries[idx];
+      const total = getEntryTotalUnits(entry);
+      if (total > 0) entry.watchedEpisodes = total;
+      entry.status = 'Completed';
+      if (Array.isArray(entry.arcs)) {
+        entry.completedArcs = [...entry.arcs];
+      }
+      saveData();
+      updateStats();
+      renderGrid();
+      refreshDetailModalView(anime.id, false);
+      showToast(`Completed ${entry.title}`);
+    }
+
+    function toggleArcCompleted(idx, encodedArc) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || !anime.entries[idx]) return;
+      const arcName = decodeURIComponent(encodedArc || '');
+      const entry = anime.entries[idx];
+      if (!Array.isArray(entry.completedArcs)) entry.completedArcs = [];
+      const pos = entry.completedArcs.indexOf(arcName);
+      if (pos >= 0) {
+        entry.completedArcs.splice(pos, 1);
+      } else {
+        entry.completedArcs.push(arcName);
+      }
+      saveData();
+      renderModalEntries(anime);
+    }
+
+    function moveEntryOrder(idx, delta) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || !Array.isArray(anime.entries)) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= anime.entries.length) return;
+      const temp = anime.entries[idx];
+      anime.entries[idx] = anime.entries[targetIdx];
+      anime.entries[targetIdx] = temp;
+      clearEntryArtCacheForAnime(anime.id);
+      saveData();
+      renderGrid();
+      refreshDetailModalView(anime.id, true);
     }
 
     function adjustEntryWatched(idx, delta) {
@@ -2558,7 +2608,7 @@
         const statusLabel = entry.status || 'Completed';
         const unitLabel = isMovie ? (totalUnits > 1 ? 'movies' : 'movie') : 'eps';
         const entryPct = totalUnits > 0 ? Math.min(100, Math.round((watchedUnits / totalUnits) * 100)) : 100;
-
+        const completedArcsSet = new Set(Array.isArray(entry.completedArcs) ? entry.completedArcs : []);
         if (isEditing) {
           return `
             <div class="rounded-2xl glass-panel bg-pearl-100/85 dark:bg-white/[0.06] border border-coral-500/60 p-4 space-y-3">
@@ -2618,10 +2668,13 @@
 
         return `
           <div class="rounded-2xl glass-panel bg-pearl-100/75 dark:bg-white/[0.04] hover:bg-pearl-100/90 dark:hover:bg-white/[0.06] border border-black/10 dark:border-pearl-100/14 p-3.5 sm:p-4 flex gap-3.5 sm:gap-4 transition">
-            <!-- Entry Poster Thumbnail -->
-            <div class="w-16 sm:w-20 shrink-0">
-              <div class="aspect-[2/3] rounded-xl overflow-hidden bg-black border border-black/15 dark:border-pearl-100/15 shadow-md">
+            <!-- Entry Poster Thumbnail with Quick Cover Picker -->
+            <div class="w-16 sm:w-20 shrink-0 space-y-1.5">
+              <div onclick="openCoverPickerModal(${idx})" title="Click to choose official season/movie cover" class="cursor-pointer group/art relative aspect-[2/3] rounded-xl overflow-hidden bg-black border border-black/15 dark:border-pearl-100/15 hover:border-coral-500 shadow-md">
                 ${artUrl ? `<img src="${escapeHtml(artUrl)}" alt="${escapeHtml(entry.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />` : ''}
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/art:opacity-100 flex items-center justify-center text-[10px] font-bold text-pearl-100 transition">
+                  🖼️ Cover
+                </div>
               </div>
             </div>
 
@@ -2640,13 +2693,15 @@
                     <button
                       type="button"
                       onclick="cycleEntryStatus(${idx})"
-                      title="Click to cycle status (Completed / Rewatching / Watching)"
+                      title="Click to cycle status (Completed / Rewatching / Watching / Plan to Watch)"
                       class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition ${
                         statusLabel === 'Rewatching'
                           ? 'bg-coral-500 text-pearl-100 border-coral-400'
                           : statusLabel === 'Watching'
                             ? 'bg-imdb-500/20 text-imdb-600 dark:text-imdb-400 border-imdb-500/40'
-                            : 'bg-pearl-200/75 dark:bg-white/[0.06] text-black/75 dark:text-pearl-100/75 border-black/10 dark:border-pearl-100/15'
+                            : statusLabel === 'Plan to Watch'
+                              ? 'bg-sky-500/20 text-sky-400 border-sky-500/40'
+                              : 'bg-pearl-200/75 dark:bg-white/[0.06] text-black/75 dark:text-pearl-100/75 border-black/10 dark:border-pearl-100/15'
                       }"
                     >
                       ${escapeHtml(statusLabel)}
@@ -2659,8 +2714,11 @@
                   </h4>
                 </div>
 
-                <!-- Edit / Delete Controls -->
+                <!-- Reorder / Cover / Edit / Delete Controls -->
                 <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="moveEntryOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Move up" class="px-2 py-1 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500/20 disabled:opacity-30 border border-black/10 dark:border-pearl-100/15 text-[11px] font-bold text-black dark:text-pearl-100 transition">↑</button>
+                  <button onclick="moveEntryOrder(${idx}, 1)" ${idx === allEntries.length - 1 ? 'disabled' : ''} title="Move down" class="px-2 py-1 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500/20 disabled:opacity-30 border border-black/10 dark:border-pearl-100/15 text-[11px] font-bold text-black dark:text-pearl-100 transition">↓</button>
+                  <button onclick="openCoverPickerModal(${idx})" title="Change cover art" class="px-2 py-1 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500/20 border border-black/10 dark:border-pearl-100/15 text-[11px] font-semibold text-black dark:text-pearl-100 transition">Art</button>
                   <button onclick="startEntryEdit(${idx})" title="Edit entry" class="px-2.5 py-1 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500/20 border border-black/10 dark:border-pearl-100/15 text-[11px] font-semibold text-black dark:text-pearl-100 transition">
                     Edit
                   </button>
@@ -2687,6 +2745,9 @@
                     />
                     <span class="text-black/55 dark:text-pearl-100/55">/ ${totalUnits} ${unitLabel}</span>
                     <button type="button" onclick="adjustEntryWatched(${idx}, 1)" class="w-5 h-5 rounded-md bg-pearl-200/80 dark:bg-white/[0.08] hover:bg-coral-500/20 border border-black/10 dark:border-pearl-100/15 text-xs font-bold leading-none">+</button>
+                    ${watchedUnits < totalUnits ? `
+                      <button type="button" onclick="markEntryAllWatched(${idx})" class="ml-1 px-2 py-0.5 rounded-md bg-coral-500/20 hover:bg-coral-500 text-coral-400 hover:text-pearl-100 border border-coral-500/40 text-[10px] font-bold transition">✓ Complete All</button>
+                    ` : ''}
                   </div>
                   <div class="flex items-center gap-2 flex-1 max-w-[180px]">
                     <div class="flex-1 h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
@@ -2697,20 +2758,36 @@
                 </div>
               ` : ''}
 
-              <!-- Story Arcs Covered Pills -->
+              <!-- Story Arcs Covered Interactive Checklist Pills -->
               ${arcs.length > 0 ? `
                 <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-coral-500 mr-0.5">Arcs:</span>
-                  ${visibleArcs.map(arc => `
-                    <button
-                      type="button"
-                      onclick="searchByArcEncoded('${encodeURIComponent(arc)}')"
-                      title="Click to search vault for this arc"
-                      class="px-2 py-0.5 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500/20 hover:border-coral-500/50 border border-black/10 dark:border-pearl-100/15 text-[11px] font-medium text-black/85 dark:text-pearl-100/85 transition text-left"
-                    >
-                      ${escapeHtml(arc)}
-                    </button>
-                  `).join('')}
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-coral-500 mr-0.5" title="Click an arc to check/uncheck it">Arcs:</span>
+                  ${visibleArcs.map(arc => {
+                    const isChecked = completedArcsSet.has(arc);
+                    return `
+                    <span class="inline-flex items-center rounded-lg glass-chip border transition ${
+                      isChecked
+                        ? 'bg-coral-500/20 border-coral-500/50 text-pearl-100'
+                        : 'bg-pearl-200/75 dark:bg-white/[0.06] border-black/10 dark:border-pearl-100/15 text-black/85 dark:text-pearl-100/85'
+                    }">
+                      <button
+                        type="button"
+                        onclick="toggleArcCompleted(${idx}, '${encodeURIComponent(arc)}')"
+                        title="Click to toggle arc watched checkmark"
+                        class="px-2 py-0.5 text-[11px] font-medium hover:text-coral-400 transition text-left flex items-center gap-1"
+                      >
+                        <span class="text-[10px] font-black ${isChecked ? 'text-coral-400' : 'opacity-40'}">${isChecked ? '✓' : '○'}</span>
+                        <span>${escapeHtml(arc)}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onclick="searchByArcEncoded('${encodeURIComponent(arc)}')"
+                        title="Search vault for this arc"
+                        class="pr-1.5 pl-0.5 py-0.5 text-[10px] opacity-50 hover:opacity-100 hover:text-coral-400 transition"
+                      >⌕</button>
+                    </span>
+                  `;
+                  }).join('')}
                   ${hiddenArcCount > 0 ? `
                     <button
                       type="button"
@@ -2817,10 +2894,208 @@
     }
 
     // =========================================================================
-    // ADD / EDIT / DELETE SEASON OR MOVIE ENTRIES
+    // COVER PICKER MODAL (OFFICIAL SEASON / MOVIE KEY VISUAL SELECTOR)
     // =========================================================================
+    function openCoverPickerModal(entryIdx) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || !anime.entries[entryIdx]) return;
+      coverPickerTargetIdx = entryIdx;
+      const entry = anime.entries[entryIdx];
+      const cleaned = (entry.title || '').replace(/^Season\s*\d+\s*[—:-]?\s*/i, '').trim();
+      const defaultQuery = cleaned && !/^season\s*\d+$/i.test(cleaned)
+        ? `${anime.title} ${cleaned}`
+        : `${anime.title} ${entry.title}`;
+
+      document.getElementById('coverPickerSubtitle').textContent = `Picking cover for: ${anime.title} — ${entry.title}`;
+      document.getElementById('coverPickerQuery').value = defaultQuery;
+      document.getElementById('coverPickerCustomUrl').value = entry.customPoster || '';
+      document.getElementById('coverPickerModal').classList.remove('hidden');
+      syncBodyScrollLock();
+      searchCoverPickerCandidates();
+    }
+
+    function closeCoverPickerModal() {
+      document.getElementById('coverPickerModal')?.classList.add('hidden');
+      coverPickerTargetIdx = null;
+      syncBodyScrollLock();
+    }
+
+    async function searchCoverPickerCandidates() {
+      const q = document.getElementById('coverPickerQuery')?.value.trim();
+      const container = document.getElementById('coverPickerResults');
+      if (!q || !container) return;
+      container.innerHTML = '<div class="col-span-full text-center text-xs text-pearl-100/60 py-6">Searching official posters...</div>';
+
+      const escaped = q.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      const data = await postAniListGraphQL(`query {
+        Page(page: 1, perPage: 12) {
+          media(search: "${escaped}", type: ANIME) {
+            format
+            seasonYear
+            title { english romaji }
+            coverImage { extraLarge large }
+          }
+        }
+      }`);
+
+      const items = (data?.Page?.media || []).filter(m => m?.coverImage?.extraLarge || m?.coverImage?.large);
+      if (items.length === 0) {
+        container.innerHTML = '<div class="col-span-full text-center text-xs text-pearl-100/60 py-6">No results found. Try a shorter search term or paste an image URL above.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(m => {
+        const url = m.coverImage.extraLarge || m.coverImage.large;
+        const label = m.title?.english || m.title?.romaji || 'Cover';
+        const meta = [m.format, m.seasonYear].filter(Boolean).join(' • ');
+        return `
+          <button type="button" onclick="selectCoverPickerUrl('${escapeHtml(url)}')" class="group text-left rounded-xl overflow-hidden bg-black border border-pearl-100/15 hover:border-coral-500 transition flex flex-col">
+            <div class="aspect-[2/3] w-full overflow-hidden">
+              <img src="${escapeHtml(url)}" alt="${escapeHtml(label)}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+            </div>
+            <div class="p-2 space-y-0.5">
+              <div class="text-[11px] font-bold text-pearl-100 line-clamp-1">${escapeHtml(label)}</div>
+              <div class="text-[10px] text-coral-400 font-semibold">${escapeHtml(meta)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCoverPickerUrl(url) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || coverPickerTargetIdx === null || !anime.entries[coverPickerTargetIdx]) return;
+      anime.entries[coverPickerTargetIdx].customPoster = url;
+      delete entryArtCache[`${anime.id}_entry_${coverPickerTargetIdx}`];
+      savePosterCaches();
+      saveData();
+      renderModalEntries(anime);
+      closeCoverPickerModal();
+      showToast('Updated season/movie poster');
+    }
+
+    function applyCoverPickerCustomUrl() {
+      const url = document.getElementById('coverPickerCustomUrl')?.value.trim();
+      if (!url) {
+        showToast('Please paste a valid image URL');
+        return;
+      }
+      selectCoverPickerUrl(url);
+    }
+
+    // =========================================================================
+    // GITHUB GIST CROSS-DEVICE CLOUD SYNC
+    // =========================================================================
+    function openCloudSyncModal() {
+      document.getElementById('backupMenu')?.classList.add('hidden');
+      try {
+        const cfg = JSON.parse(localStorage.getItem(CLOUD_SYNC_KEY) || '{}');
+        document.getElementById('gistTokenInput').value = cfg.token || '';
+        document.getElementById('gistIdInput').value = cfg.gistId || '';
+        document.getElementById('cloudSyncStatusText').textContent = cfg.lastSynced
+          ? `Last synced: ${cfg.lastSynced}`
+          : '';
+      } catch (_) {}
+      document.getElementById('cloudSyncModal').classList.remove('hidden');
+      syncBodyScrollLock();
+    }
+
+    function closeCloudSyncModal() {
+      document.getElementById('cloudSyncModal')?.classList.add('hidden');
+      syncBodyScrollLock();
+    }
+
+    function saveCloudSyncSettings() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      const gistId = document.getElementById('gistIdInput').value.trim();
+      writeStorageSafe(CLOUD_SYNC_KEY, JSON.stringify({ token, gistId }), false);
+      showToast('Cloud sync settings saved');
+    }
+
+    async function pushToGitHubGist() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      let gistId = document.getElementById('gistIdInput').value.trim();
+      const statusEl = document.getElementById('cloudSyncStatusText');
+      if (!token) {
+        showToast('Enter your GitHub Personal Access Token first');
+        return;
+      }
+      statusEl.textContent = 'Pushing watchlist to GitHub Gist...';
+      try {
+        const payload = {
+          description: 'AniHaki Watchlist & Story Arc Vault Backup',
+          public: false,
+          files: {
+            'anihaki-vault.json': {
+              content: JSON.stringify(animeList, null, 2)
+            }
+          }
+        };
+        const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
+        const method = gistId ? 'PATCH' : 'POST';
+        const res = await fetchWithTimeout(url, {
+          method,
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        }, 10000);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        gistId = json.id || gistId;
+        document.getElementById('gistIdInput').value = gistId;
+        const lastSynced = new Date().toLocaleString();
+        writeStorageSafe(CLOUD_SYNC_KEY, JSON.stringify({ token, gistId, lastSynced }), false);
+        statusEl.textContent = `✓ Pushed successfully (${lastSynced})`;
+        showToast('Watchlist pushed to GitHub Gist');
+      } catch (err) {
+        statusEl.textContent = `Sync failed: ${err.message}`;
+        showToast('GitHub Gist push failed');
+      }
+    }
+
+    async function pullFromGitHubGist() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      const gistId = document.getElementById('gistIdInput').value.trim();
+      const statusEl = document.getElementById('cloudSyncStatusText');
+      if (!gistId) {
+        showToast('Enter your Gist ID to pull from cloud');
+        return;
+      }
+      statusEl.textContent = 'Pulling watchlist from GitHub Gist...';
+      try {
+        const headers = { 'Accept': 'application/vnd.github+json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetchWithTimeout(`https://api.github.com/gists/${gistId}`, { headers }, 10000);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const fileObj = json?.files?.['anihaki-vault.json'] || Object.values(json?.files || {})[0];
+        if (!fileObj?.content) throw new Error('Backup file not found in Gist');
+        const parsed = JSON.parse(fileObj.content);
+        if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Invalid watchlist format');
+        animeList = parsed;
+        normalizeWatchedDefaults();
+        entryArtCache = {};
+        savePosterCaches();
+        saveData();
+        updateStats();
+        renderGrid();
+        syncAllMainPostersFast();
+        const lastSynced = new Date().toLocaleString();
+        writeStorageSafe(CLOUD_SYNC_KEY, JSON.stringify({ token, gistId, lastSynced }), false);
+        statusEl.textContent = `✓ Pulled ${animeList.length} anime (${lastSynced})`;
+        showToast(`Pulled ${animeList.length} anime from GitHub Gist`);
+      } catch (err) {
+        statusEl.textContent = `Pull failed: ${err.message}`;
+        showToast('GitHub Gist pull failed');
+      }
+    }
+
     function toggleAddEntryForm(forceState) {
       const form = document.getElementById('addEntryForm');
+      if (!form) return;
       const shouldShow = typeof forceState === 'boolean' ? forceState : form.classList.contains('hidden');
       if (shouldShow) {
         document.getElementById('newEntryType').value = 'Season';
@@ -3039,13 +3314,8 @@
     }
 
     // =========================================================================
-    // THEME, BACKUP (CSV / JSON) & CONFIRMATION / TOAST HELPERS
+    // BACKUP (CSV / JSON) & CONFIRMATION / TOAST HELPERS
     // =========================================================================
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle('dark');
-      writeStorageSafe(THEME_KEY, isDark ? 'dark' : 'light', false);
-    }
-
     function toggleBackupMenu() {
       document.getElementById('backupMenu')?.classList.toggle('hidden');
     }
@@ -3056,7 +3326,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `anijoy-watchlist-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `anihaki-watchlist-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('JSON backup exported');
@@ -3087,7 +3357,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `anijoy-watchlist-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `anihaki-watchlist-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('CSV spreadsheet exported');
@@ -3148,6 +3418,8 @@
       if (event.target && event.target.id === modalId) {
         if (modalId === 'detailModal') closeDetailModal();
         if (modalId === 'addAnimeModal') closeAddAnimeModal();
+        if (modalId === 'coverPickerModal') closeCoverPickerModal();
+        if (modalId === 'cloudSyncModal') closeCloudSyncModal();
       }
     }
 
