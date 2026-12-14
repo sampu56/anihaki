@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>AniHaki — Complete 1–90 Watchlist, Seasons, Movies & IMDb Tracker</title>
+  <title>AniHaki — Complete 1–90 Watchlist, Seasons, Movies & India Streaming Tracker</title>
   <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%2309090B'/%3E%3Ccircle cx='60' cy='62' r='36' stroke='%23EF4444' stroke-width='4' fill='%2318181B'/%3E%3Cpolygon points='60,18 93,94 78,94 60,49 42,94 27,94' fill='%2327272A' stroke='%23FF453A' stroke-width='3'/%3E%3Cpolygon points='34,74 63,58 58,66 86,52 57,72 62,64' fill='%23FF3B30'/%3E%3C/svg%3E" />
   <link id="dynamicManifest" rel="manifest" href="" />
-  <meta name="description" content="AniHaki — Personal interactive anime watchlist and poster vault containing all 90 anime series, season-by-season and movie artwork, story arcs, plot summaries, episode counts, IMDb ratings, and custom season/movie management." />
+  <meta name="description" content="AniHaki — Personal interactive anime watchlist and poster vault containing all 90 anime series, season-by-season and movie artwork, interactive episode grids, movie tiles, India streaming availability, story arcs, plot summaries, and IMDb ratings." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -117,16 +117,11 @@
                 <stop offset="100%" stop-color="#DC2626" />
               </linearGradient>
             </defs>
-            <!-- Ambient Crimson Aura -->
             <circle cx="60" cy="60" r="56" fill="url(#hakiGlow)" />
-            <!-- Outer Crest Ring & Star Shield -->
             <circle cx="60" cy="62" r="36" stroke="#EF4444" stroke-width="3" fill="url(#crestMetal)" />
             <polygon points="60,12 75,38 106,36 88,63 102,91 72,88 60,110 48,88 18,91 32,63 14,36 45,38" fill="url(#crestMetal)" stroke="#FF3B30" stroke-width="2.5" stroke-linejoin="round" />
-            <!-- Beveled Sharp "A" Monogram -->
             <polygon points="60,18 93,94 78,94 60,49 42,94 27,94" fill="#27272A" stroke="#FF453A" stroke-width="2.5" stroke-linejoin="round" />
-            <!-- Diagonal Lightning Slash Crossbar -->
             <polygon points="34,74 63,58 58,66 86,52 57,72 62,64" fill="url(#hakiLightning)" stroke="#FFE4E6" stroke-width="1" stroke-linejoin="round" />
-            <!-- Crackling Crimson Haki Lightning Arcs -->
             <polyline points="24,44 37,48 33,57 46,61" stroke="url(#hakiLightning)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
             <polyline points="96,43 83,49 87,58 74,63" stroke="url(#hakiLightning)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
             <polyline points="38,24 46,35 41,41 51,48" stroke="#FF6B5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -154,11 +149,6 @@
 
       <!-- Compact Header Actions -->
       <div class="flex items-center gap-2 shrink-0">
-        <button onclick="pickRandomAnime()" title="Pick a random anime from current list" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl glass-chip bg-pearl-50/65 dark:bg-white/[0.06] hover:bg-coral-500/20 text-black dark:text-pearl-100 text-xs sm:text-sm font-semibold border border-black/15 dark:border-pearl-100/15 transition">
-          <span>🎲</span>
-          <span class="hidden sm:inline">Random</span>
-        </button>
-
         <button onclick="openAddAnimeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 active:scale-[0.98] text-pearl-100 text-xs sm:text-sm font-semibold shadow-md shadow-coral-500/30 border border-pearl-100/25 transition">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
           <span>Add Anime</span>
@@ -322,7 +312,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- DETAIL MODAL: SEASONS, MOVIES, ARCS & PLOT SUMMARIES                  -->
+  <!-- DETAIL MODAL: SEASONS, MOVIES, EPISODE GRID, ARCS & PLOT SUMMARIES    -->
   <!-- ===================================================================== -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-3 sm:p-5 overflow-y-auto" onclick="handleBackdropClick(event, 'detailModal')">
     <div class="animate-modal w-full max-w-4xl glass-panel bg-pearl-50/85 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/20 rounded-3xl shadow-2xl shadow-black/90 overflow-hidden my-auto max-h-[92vh] flex flex-col">
@@ -355,7 +345,13 @@
 
           <div class="flex-1 min-w-0 space-y-3">
             <div id="mainInfoView" class="space-y-2.5">
-              <h2 id="modalTitle" class="text-xl sm:text-2xl font-black text-black dark:text-pearl-100 leading-tight"></h2>
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <h2 id="modalTitle" class="text-xl sm:text-2xl font-black text-black dark:text-pearl-100 leading-tight"></h2>
+                <button type="button" onclick="openWhereToWatchModal(0, 1)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-coral-500/20 hover:bg-coral-500 border border-coral-500/45 text-coral-400 hover:text-pearl-100 text-xs font-bold transition shrink-0">
+                  <span>🇮🇳</span>
+                  <span>Where to Watch (India)</span>
+                </button>
+              </div>
               <div id="modalBadges" class="flex flex-wrap items-center gap-1.5"></div>
             </div>
 
@@ -392,7 +388,7 @@
         <div class="space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-black/10 dark:border-pearl-100/12">
             <div class="flex items-center gap-2">
-              <h3 class="text-sm sm:text-base font-extrabold text-black dark:text-pearl-100">Seasons, Movies & Story Arcs</h3>
+              <h3 class="text-sm sm:text-base font-extrabold text-black dark:text-pearl-100">Seasons, Movies, Episode Grid & Story Arcs</h3>
               <span id="modalEntriesCountBadge" class="px-2 py-0.5 rounded-full bg-coral-500/20 border border-coral-500/40 text-xs font-extrabold text-coral-400">0</span>
             </div>
             <div class="flex items-center gap-1.5">
@@ -462,6 +458,64 @@
           <!-- Entries List Stack -->
           <div id="entriesStack" class="space-y-3"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- WHERE TO WATCH IN INDIA MODAL (EPISODES & MOVIES)                     -->
+  <!-- ===================================================================== -->
+  <div id="whereToWatchModal" class="hidden fixed inset-0 z-[60] bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto" onclick="handleBackdropClick(event, 'whereToWatchModal')">
+    <div class="animate-modal w-full max-w-xl glass-panel bg-pearl-50/90 dark:bg-zinc-950/95 border border-black/15 dark:border-pearl-100/20 rounded-3xl shadow-2xl shadow-black/95 overflow-hidden my-auto max-h-[90vh] flex flex-col">
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-black/10 dark:border-pearl-100/12 flex items-center justify-between gap-3 bg-pearl-100/80 dark:bg-black/75 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-xl bg-coral-500/20 border border-coral-500/45 flex items-center justify-center text-base shrink-0">🇮🇳</span>
+          <div class="min-w-0">
+            <h3 id="wtwModalHeading" class="text-sm sm:text-base font-black text-black dark:text-pearl-100 truncate">Where to Watch in India</h3>
+            <p id="wtwModalSubheading" class="text-[11px] text-black/65 dark:text-pearl-100/65 truncate">Official streaming availability in India</p>
+          </div>
+        </div>
+        <button onclick="closeWhereToWatchModal()" aria-label="Close Where to Watch" class="w-8 h-8 rounded-xl glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 hover:bg-coral-500 hover:text-pearl-100 flex items-center justify-center text-sm font-bold text-black dark:text-pearl-100 transition shrink-0">✕</button>
+      </div>
+
+      <!-- Body -->
+      <div class="p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- Episode / Movie & Story Arc Context Banner -->
+        <div class="rounded-2xl glass-chip bg-pearl-100/80 dark:bg-white/[0.04] border border-black/10 dark:border-pearl-100/14 p-3.5 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="wtwEpisodeBadge" class="px-2.5 py-1 rounded-lg bg-coral-500 text-pearl-100 text-xs font-extrabold shadow-sm shadow-coral-500/30">Episode 1</span>
+              <span id="wtwSeasonLabel" class="text-xs font-bold text-black dark:text-pearl-100">Season 1</span>
+            </div>
+            <span id="wtwWatchStatePill" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-pearl-200/80 dark:bg-white/[0.07] text-black/75 dark:text-pearl-100/75 border border-black/10 dark:border-pearl-100/15">Unwatched</span>
+          </div>
+
+          <div id="wtwArcBox" class="hidden rounded-xl bg-coral-500/10 border border-coral-500/30 px-3 py-2 text-xs text-coral-600 dark:text-coral-300 flex items-center gap-2">
+            <span class="font-extrabold uppercase text-[10px] tracking-wider text-coral-500 shrink-0">Story Arc:</span>
+            <span id="wtwArcName" class="font-semibold"></span>
+          </div>
+
+          <!-- Quick Watched Actions Inside Modal -->
+          <div id="wtwQuickActions" class="flex flex-wrap items-center gap-2 pt-0.5">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Streaming Platforms List (India Only) -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-black/60 dark:text-pearl-100/60">Available in India</span>
+            <span id="wtwLiveStatus" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-bold text-emerald-400">🇮🇳 India Catalog Verified</span>
+          </div>
+          <div id="wtwPlatformsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Platform cards injected dynamically -->
+          </div>
+        </div>
+
+        <p class="text-[11px] text-black/55 dark:text-pearl-100/55 leading-relaxed">
+          Showing only official platforms licensed and accessible in India (Crunchyroll India, Netflix India, Amazon Prime Video India, JioHotstar, Muse Asia, Ani-One Asia, Animax India & ZEE5).
+        </p>
       </div>
     </div>
   </div>
@@ -591,13 +645,13 @@
       <p id="confirmMessage" class="text-xs sm:text-sm text-black/70 dark:text-pearl-100/70"></p>
       <div class="flex justify-end gap-2">
         <button onclick="closeConfirmDialog()" class="px-3.5 py-2 rounded-xl bg-pearl-200/80 dark:bg-white/[0.08] hover:opacity-90 border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100">Cancel</button>
-        <button id="confirmActionBtn" class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 border border-pearl-100/20 text-pearl-100 text-xs font-bold">Confirm</button>
+        <button id="confirmActionBtn" class="px-4 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 border border-pearl-100/20 text-xs font-bold text-pearl-100">Confirm</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
-    <div class="px-4 py-2.5 rounded-xl glass-panel bg-black/75 text-pearl-100 border border-pearl-100/20 shadow-2xl shadow-black/80 text-xs sm:text-sm font-semibold flex items-center gap-2">
+  <div id="toast" class="fixed bottom-5 right-5 z-[70] pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-xl glass-panel bg-black/85 text-pearl-100 border border-pearl-100/20 shadow-2xl shadow-black/80 text-xs sm:text-sm font-semibold flex items-center gap-2">
       <span class="text-coral-500">✓</span>
       <span id="toastMsg">Saved</span>
     </div>
@@ -624,7 +678,8 @@
     let activeAnimeId = null;
     let editingEntryIndex = null;
     let coverPickerTargetIdx = null;
-    let expandedArcKeys = new Set();
+    let wtwContext = null;
+    let expandedEpisodeGridKeys = new Set();
     let isSyncingPosters = false;
 
     function cloneData(obj) {
@@ -637,7 +692,7 @@
     }
 
     function syncBodyScrollLock() {
-      const anyOpen = ['detailModal', 'addAnimeModal', 'confirmDialog', 'coverPickerModal', 'cloudSyncModal'].some(
+      const anyOpen = ['detailModal', 'whereToWatchModal', 'addAnimeModal', 'confirmDialog', 'coverPickerModal', 'cloudSyncModal'].some(
         id => !document.getElementById(id)?.classList.contains('hidden')
       );
       document.body.classList.toggle('overflow-hidden', anyOpen);
@@ -687,6 +742,561 @@
       'anime-84:0': 108465, 'anime-84:1': 146065, 'anime-84:2': 178442
     };
 
+    // =========================================================================
+    // INDIA-ONLY STREAMING PLATFORMS & ALL 90 ANIME + MOVIE INDIA AVAILABILITY MAP
+    // =========================================================================
+    const INDIA_STREAMING_PLATFORMS = {
+      crunchyroll: {
+        name: 'Crunchyroll India',
+        badge: 'CR',
+        colorClass: 'bg-orange-500/20 text-orange-400 border-orange-500/45',
+        url: (q) => `https://www.crunchyroll.com/search?q=${encodeURIComponent(q)}`
+      },
+      netflix: {
+        name: 'Netflix India',
+        badge: 'N',
+        colorClass: 'bg-red-600/20 text-red-400 border-red-500/45',
+        url: (q) => `https://www.netflix.com/in/search?q=${encodeURIComponent(q)}`
+      },
+      prime: {
+        name: 'Amazon Prime Video India',
+        badge: 'PV',
+        colorClass: 'bg-sky-500/20 text-sky-400 border-sky-500/45',
+        url: (q) => `https://www.primevideo.com/search/ref=atv_nb_sr?phrase=${encodeURIComponent(q)}`
+      },
+      hotstar: {
+        name: 'JioHotstar',
+        badge: 'JH',
+        colorClass: 'bg-blue-500/20 text-blue-400 border-blue-500/45',
+        url: (q) => `https://www.hotstar.com/in/explore?search_query=${encodeURIComponent(q)}`
+      },
+      muse: {
+        name: 'Muse Asia (YouTube India)',
+        badge: 'YT',
+        colorClass: 'bg-rose-500/20 text-rose-400 border-rose-500/45',
+        url: (q) => `https://www.youtube.com/@MuseAsia/search?query=${encodeURIComponent(q)}`
+      },
+      anione: {
+        name: 'Ani-One Asia (YouTube India)',
+        badge: 'YT',
+        colorClass: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/45',
+        url: (q) => `https://www.youtube.com/@AniOneAsia/search?query=${encodeURIComponent(q)}`
+      },
+      animax: {
+        name: 'Animax India',
+        badge: 'AX',
+        colorClass: 'bg-purple-500/20 text-purple-400 border-purple-500/45',
+        url: () => `https://www.jiotv.com/`
+      },
+      zee5: {
+        name: 'ZEE5',
+        badge: 'Z5',
+        colorClass: 'bg-amber-500/20 text-amber-400 border-amber-500/45',
+        url: (q) => `https://www.zee5.com/search?q=${encodeURIComponent(q)}`
+      }
+    };
+
+    const NON_INDIA_PLATFORM_BLOCKLIST = [
+      'hulu', 'hidive', 'funimation', 'tubi', 'bilibili', 'vrv', 'peacock',
+      'max', 'hbo', 'disney+', 'disney plus', 'adult swim', 'apple tv', 'pluto', 'roku'
+    ];
+
+    const INDIA_ALLOWED_SITE_KEYWORDS = [
+      'crunchyroll', 'netflix', 'prime video', 'amazon', 'hotstar', 'jiohotstar',
+      'youtube', 'muse', 'ani-one', 'animax', 'zee5', 'jiocinema'
+    ];
+
+    // Movie-specific entry overrides (`animeId:entryIdx`) for exact Indian OTT availability of films
+    const MOVIE_ENTRY_INDIA_MAP = {
+      'anime-1:1': [
+        { key: 'netflix', note: 'Ninja Clash in the Land of Snow • Sub & Dub' },
+        { key: 'prime', note: 'Naruto Movies Catalog • Sub & Dub' }
+      ],
+      'anime-1:2': [
+        { key: 'netflix', note: 'Legend of the Stone of Gelel • Sub & Dub' },
+        { key: 'prime', note: 'Naruto Movies Catalog • Sub & Dub' }
+      ],
+      'anime-1:3': [
+        { key: 'netflix', note: 'Guardians of the Crescent Moon Kingdom • Sub & Dub' },
+        { key: 'prime', note: 'Naruto Movies Catalog • Sub & Dub' }
+      ],
+      'anime-2:1': [
+        { key: 'netflix', note: 'Naruto Shippuden the Movie • Sub & Dub' },
+        { key: 'prime', note: 'Shippuden Movies Catalog • Sub & Dub' }
+      ],
+      'anime-2:2': [
+        { key: 'netflix', note: 'Shippuden: Bonds • Sub & Dub' },
+        { key: 'prime', note: 'Shippuden Movies Catalog • Sub & Dub' }
+      ],
+      'anime-2:3': [
+        { key: 'netflix', note: 'Shippuden: The Will of Fire • Sub & Dub' },
+        { key: 'prime', note: 'Shippuden Movies Catalog • Sub & Dub' }
+      ],
+      'anime-2:4': [
+        { key: 'netflix', note: 'Shippuden: The Lost Tower • Sub & Dub' },
+        { key: 'prime', note: 'Shippuden Movies Catalog • Sub & Dub' }
+      ],
+      'anime-2:5': [
+        { key: 'netflix', note: 'Shippuden: Blood Prison • Sub & Dub' },
+        { key: 'prime', note: 'Shippuden Movies Catalog • Sub & Dub' }
+      ],
+      'anime-2:6': [
+        { key: 'netflix', note: 'Road to Ninja • Sub & Dub' },
+        { key: 'prime', note: 'Shippuden Movies Catalog • Sub & Dub' }
+      ],
+      'anime-2:7': [
+        { key: 'netflix', note: 'The Last: Naruto the Movie • Sub & Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-3:0': [
+        { key: 'netflix', note: 'Boruto: Naruto the Movie • Sub & Dub' },
+        { key: 'crunchyroll', note: 'Sub & Dub' }
+      ],
+      'anime-6:1': [
+        { key: 'crunchyroll', note: 'Jujutsu Kaisen 0 • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Jujutsu Kaisen 0 • Hindi/Eng Dub & Sub' },
+        { key: 'prime', note: 'Jujutsu Kaisen 0 • Sub & Dub' }
+      ],
+      'anime-7:1': [
+        { key: 'crunchyroll', note: 'Chainsaw Man: Reze Arc • Theatrical / Digital India' }
+      ],
+      'anime-8:1': [
+        { key: 'crunchyroll', note: 'Mugen Train Movie • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Mugen Train Movie • Hindi/Eng Dub & Sub' },
+        { key: 'hotstar', note: 'Mugen Train • Sub & Dub' }
+      ],
+      'anime-8:5': [
+        { key: 'crunchyroll', note: 'Infinity Castle Trilogy • Official India Streaming Partner' }
+      ],
+      'anime-9:2': [
+        { key: 'crunchyroll', note: 'Spy x Family Code: White • Hindi, Tamil, Telugu & Sub' },
+        { key: 'netflix', note: 'Code: White • Sub & Dub' }
+      ],
+      'anime-11:7': [
+        { key: 'crunchyroll', note: 'Attack on Titan: The Last Attack • Sub & Dub' }
+      ],
+      'anime-16:1': [
+        { key: 'netflix', note: 'Black Clover: Sword of the Wizard King • Netflix India Exclusive' }
+      ],
+      'anime-17:7': [
+        { key: 'crunchyroll', note: 'Haikyuu!! The Dumpster Battle • Hindi/Tamil/Telugu & Sub' },
+        { key: 'netflix', note: 'The Dumpster Battle • Sub & Dub' }
+      ],
+      'anime-22:1': [
+        { key: 'crunchyroll', note: 'Blue Lock: Episode Nagi • Hindi/Tamil/Telugu & Sub' },
+        { key: 'netflix', note: 'Episode Nagi • Sub & Dub' }
+      ],
+      'anime-25:15': [
+        { key: 'netflix', note: 'One Piece Film: Red • Hindi, English & Japanese Sub' },
+        { key: 'crunchyroll', note: 'One Piece Film: Red • Sub & Dub' }
+      ],
+      'anime-28:1': [
+        { key: 'netflix', note: 'MHA: Two Heroes • Sub & Dub' },
+        { key: 'crunchyroll', note: 'Sub & Dub' }
+      ],
+      'anime-28:2': [
+        { key: 'netflix', note: 'MHA: Heroes Rising • Sub & Dub' },
+        { key: 'crunchyroll', note: 'Sub & Dub' }
+      ],
+      'anime-28:3': [
+        { key: 'netflix', note: 'MHA: World Heroes\' Mission • Sub & Dub' },
+        { key: 'crunchyroll', note: 'Sub & Dub' }
+      ],
+      'anime-28:4': [
+        { key: 'crunchyroll', note: 'MHA: You\'re Next • Sub & Dub' },
+        { key: 'netflix', note: 'Sub & Dub' }
+      ],
+      'anime-46:1': [
+        { key: 'netflix', note: 'Eternity and the Auto Memory Doll • Netflix India' }
+      ],
+      'anime-46:2': [
+        { key: 'netflix', note: 'Violet Evergarden: The Movie • Netflix India' }
+      ],
+      'anime-50:7': [
+        { key: 'crunchyroll', note: 'DBZ: Battle of Gods • Hindi/Tamil/Telugu & Sub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-50:8': [
+        { key: 'crunchyroll', note: 'DBZ: Resurrection \'F\' • Hindi/Tamil/Telugu & Sub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-50:12': [
+        { key: 'crunchyroll', note: 'Dragon Ball Super: Broly • Hindi/Tamil/Telugu & Sub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-50:13': [
+        { key: 'crunchyroll', note: 'Dragon Ball Super: Super Hero • Hindi/Tamil/Telugu & Sub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-60:4': [
+        { key: 'netflix', note: 'Kuroko\'s Basketball: Last Game • Sub & Dub' },
+        { key: 'crunchyroll', note: 'Last Game • Sub & Dub' }
+      ]
+    };
+
+    const ANIME_INDIA_STREAMING_MAP = {
+      'anime-1': [
+        { key: 'crunchyroll', note: 'All 220 Eps • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Sub & Hindi/Eng Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-2': [
+        { key: 'crunchyroll', note: 'All 500 Eps • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Sub & Hindi/Eng Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-3': [
+        { key: 'crunchyroll', note: 'All 293 Eps & Movie • Sub & Dub' },
+        { key: 'netflix', note: 'Selected Arcs & Movie' },
+        { key: 'anione', note: 'Free on YouTube India' }
+      ],
+      'anime-4': [
+        { key: 'netflix', note: 'All 37 Eps • Sub & English Dub' },
+        { key: 'crunchyroll', note: 'Sub & Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-5': [
+        { key: 'netflix', note: 'S1 & S2 • Sub & Dub' },
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi, Tamil, Telugu & Sub' },
+        { key: 'prime', note: 'Season 1' }
+      ],
+      'anime-6': [
+        { key: 'crunchyroll', note: 'S1–S3 + JJK 0 • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'S1, S2 & JJK 0 • Hindi/Eng Dub & Sub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-7': [
+        { key: 'crunchyroll', note: 'Sub & Hindi/Tamil/Telugu/Eng Dub' },
+        { key: 'netflix', note: 'Sub & Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-8': [
+        { key: 'crunchyroll', note: 'All Arcs & Movies • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'All Seasons & Mugen Train • Hindi/Eng Dub' },
+        { key: 'hotstar', note: 'Sub & Hindi/Eng Dub' }
+      ],
+      'anime-9': [
+        { key: 'crunchyroll', note: 'All Seasons + Code: White • Hindi/Tamil/Telugu Dub' },
+        { key: 'netflix', note: 'S1–S3 & Movie • Sub & Dub' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-10': [
+        { key: 'crunchyroll', note: 'Sub & Dub' },
+        { key: 'netflix', note: 'S1 & S2 • Sub & Dub' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-11': [
+        { key: 'crunchyroll', note: 'All Seasons, Specials & Movies • Hindi/Tamil/Telugu & Sub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-12': [
+        { key: 'crunchyroll', note: 'Season 1 • Hindi/Eng Dub & Sub' },
+        { key: 'hotstar', note: 'S2 & S3 Exclusive in India • Sub & Dub' },
+        { key: 'muse', note: 'Season 1 Free on YouTube India' }
+      ],
+      'anime-13': [
+        { key: 'crunchyroll', note: 'Sub & English Dub' },
+        { key: 'netflix', note: 'Check India Catalog' }
+      ],
+      'anime-14': [
+        { key: 'crunchyroll', note: 'All 64 Eps & Movie • Sub & Dub' },
+        { key: 'netflix', note: 'Sub & Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-15': [
+        { key: 'netflix', note: 'Sub' },
+        { key: 'crunchyroll', note: 'S1–S5 • Sub' }
+      ],
+      'anime-16': [
+        { key: 'crunchyroll', note: 'All 170 Eps • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Series + Sword of the Wizard King' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-17': [
+        { key: 'crunchyroll', note: 'S1–S4 + Movies • Hindi, Tamil, Telugu & Sub' },
+        { key: 'netflix', note: 'All Seasons & Movies • Sub & Dub' },
+        { key: 'hotstar', note: 'Sub & Dub' }
+      ],
+      'anime-18': [
+        { key: 'prime', note: 'All 24 Eps • Exclusive on Prime Video India' }
+      ],
+      'anime-19': [
+        { key: 'crunchyroll', note: 'All 13 Eps • Sub & English Dub' }
+      ],
+      'anime-20': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Sub & Dub' }
+      ],
+      'anime-21': [
+        { key: 'netflix', note: 'S1–S3 • Sub & Dub' },
+        { key: 'hotstar', note: 'Sub & Dub' },
+        { key: 'anione', note: 'Free on YouTube India' }
+      ],
+      'anime-22': [
+        { key: 'crunchyroll', note: 'S1, S2 & Episode Nagi • Hindi/Tamil/Telugu Dub' },
+        { key: 'netflix', note: 'Sub & Dub' },
+        { key: 'anione', note: 'YouTube India' }
+      ],
+      'anime-23': [
+        { key: 'crunchyroll', note: 'All 24 Eps • Sub & English Dub' },
+        { key: 'netflix', note: 'Sub & Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-24': [
+        { key: 'crunchyroll', note: 'All 148 Eps & Movies • Sub & Dub' },
+        { key: 'netflix', note: 'Sub & Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-25': [
+        { key: 'crunchyroll', note: 'All 1180+ Eps & Movies • Sub & Dub' },
+        { key: 'netflix', note: 'East Blue, Egghead & Film Red • Hindi/Eng Dub' },
+        { key: 'prime', note: 'Select Movies' }
+      ],
+      'anime-26': [
+        { key: 'netflix', note: 'Netflix India Exclusive • S1 & S2 • Sub & Dub' }
+      ],
+      'anime-27': [
+        { key: 'crunchyroll', note: 'Sub & Dub' },
+        { key: 'netflix', note: 'Sub & Dub' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-28': [
+        { key: 'crunchyroll', note: 'All Seasons & Movies • Hindi/Tamil/Telugu Dub' },
+        { key: 'netflix', note: 'Seasons & Movies • Sub & Dub' },
+        { key: 'hotstar', note: 'Sub & Dub' }
+      ],
+      'anime-29': [
+        { key: 'crunchyroll', note: 'All 24 Eps • Sub & English Dub' }
+      ],
+      'anime-30': [
+        { key: 'hotstar', note: 'Original 366 Eps + TYBW • Sub & Dub' },
+        { key: 'netflix', note: 'Original Series & TYBW' },
+        { key: 'crunchyroll', note: 'Original Series & Movies • Sub & Dub' },
+        { key: 'anione', note: 'TYBW on YouTube India' }
+      ],
+      'anime-31': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Sub & English Dub' }
+      ],
+      'anime-32': [
+        { key: 'netflix', note: 'Netflix India Exclusive • Sub & Dub' }
+      ],
+      'anime-33': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Season 1 & 2' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-34': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Sub & English Dub' }
+      ],
+      'anime-35': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Sub & English Dub' }
+      ],
+      'anime-36': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi/Eng Dub & Sub' },
+        { key: 'netflix', note: 'Season 1' }
+      ],
+      'anime-37': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Sub & Dub' }
+      ],
+      'anime-38': [
+        { key: 'crunchyroll', note: 'All 4 Seasons • Sub & Dub' },
+        { key: 'netflix', note: 'Sub & Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-39': [
+        { key: 'crunchyroll', note: 'Crunchyroll Original • Hindi/Eng Dub & Sub' }
+      ],
+      'anime-40': [
+        { key: 'netflix', note: 'S1 & S2 • Sub & Dub' },
+        { key: 'anione', note: 'YouTube India' }
+      ],
+      'anime-41': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Hindi/Eng Dub & Sub' }
+      ],
+      'anime-42': [
+        { key: 'netflix', note: 'Netflix India Exclusive • All 10 Eps • Sub & Dub' }
+      ],
+      'anime-43': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Season 1' }
+      ],
+      'anime-44': [
+        { key: 'crunchyroll', note: 'All Seasons • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'S1–S3' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-45': [
+        { key: 'muse', note: 'All 24 Eps • Free on YouTube India' },
+        { key: 'netflix', note: 'Check India Catalog' }
+      ],
+      'anime-46': [
+        { key: 'netflix', note: 'Series & Both Movies • Netflix India • Sub & Dub' }
+      ],
+      'anime-47': [
+        { key: 'crunchyroll', note: 'All 22 Eps • Sub & English Dub' },
+        { key: 'netflix', note: 'Sub & Dub' }
+      ],
+      'anime-48': [
+        { key: 'netflix', note: 'All 26 Eps • Sub & Dub' },
+        { key: 'crunchyroll', note: 'Series & Movie' }
+      ],
+      'anime-49': [
+        { key: 'crunchyroll', note: 'All 23 Eps • Hindi/Eng Dub & Sub' },
+        { key: 'netflix', note: 'Sub & Dub' }
+      ],
+      'anime-50': [
+        { key: 'crunchyroll', note: 'DB, DBZ, GT, Super, Daima & Movies • Hindi/Tamil/Telugu' },
+        { key: 'netflix', note: 'Dragon Ball Daima & Movies' },
+        { key: 'prime', note: 'Select Movies' }
+      ],
+      'anime-51': [
+        { key: 'crunchyroll', note: 'S1, S2 & Mission Recon • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Sub & Dub' }
+      ],
+      'anime-52': [
+        { key: 'hotstar', note: 'All 13 Eps • JioHotstar India • Sub & Dub' },
+        { key: 'prime', note: 'Sub & Dub' }
+      ],
+      'anime-53': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Hindi/Eng Dub & Sub' }
+      ],
+      'anime-54': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Season 1' }
+      ],
+      'anime-55': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Hindi/Eng Dub & Sub' }
+      ],
+      'anime-56': [
+        { key: 'netflix', note: 'Netflix India Exclusive • S1–S3 • Hindi/Eng Dub & Sub' }
+      ],
+      'anime-57': [
+        { key: 'hotstar', note: 'All 4 Eps • JioHotstar India • Sub & Dub' }
+      ],
+      'anime-58': [
+        { key: 'crunchyroll', note: 'S1, S2 & Evil Eye • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'S1 & S2 • Sub & Dub' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-59': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Sub & English Dub' }
+      ],
+      'anime-60': [
+        { key: 'netflix', note: 'S1–S3 + Last Game • Sub & Dub' },
+        { key: 'crunchyroll', note: 'All Seasons & Movies' }
+      ],
+      'anime-61': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Sub & English Dub' },
+        { key: 'netflix', note: 'Sub & Dub' }
+      ],
+      'anime-62': [
+        { key: 'netflix', note: 'Netflix India Exclusive • Hindi, Tamil, Telugu, Eng & Sub' }
+      ],
+      'anime-63': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Sub & English Dub' }
+      ],
+      'anime-64': [
+        { key: 'muse', note: 'All 12 Eps • Free on YouTube India' },
+        { key: 'crunchyroll', note: 'Check India Catalog' }
+      ],
+      'anime-65': [
+        { key: 'crunchyroll', note: 'S1–S3 • Hindi/Eng Dub & Sub' },
+        { key: 'netflix', note: 'S1 & S2' }
+      ],
+      'anime-66': [
+        { key: 'crunchyroll', note: 'Crunchyroll Original • Sub & Dub' }
+      ],
+      'anime-67': [
+        { key: 'prime', note: 'All 11 Eps • Prime Video India • Sub' },
+        { key: 'crunchyroll', note: 'Sub' }
+      ],
+      'anime-68': [
+        { key: 'netflix', note: 'Netflix India Exclusive • S1–S5 • Sub & Dub' }
+      ],
+      'anime-69': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi/Eng Dub & Sub' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-70': [
+        { key: 'crunchyroll', note: 'All 16 Eps • Sub' }
+      ],
+      'anime-71': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi/Eng Dub & Sub' }
+      ],
+      'anime-72': [
+        { key: 'crunchyroll', note: 'Season 1 • Sub & Dub' }
+      ],
+      'anime-73': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Sub' },
+        { key: 'anione', note: 'Free on YouTube India' }
+      ],
+      'anime-74': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Sub' }
+      ],
+      'anime-75': [
+        { key: 'hotstar', note: 'All 13 Eps • JioHotstar India • Sub & Dub' }
+      ],
+      'anime-76': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'Sub & Dub' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-77': [
+        { key: 'hotstar', note: 'All 25 Eps • JioHotstar Exclusive in India • Sub & Dub' }
+      ],
+      'anime-78': [
+        { key: 'crunchyroll', note: 'S1, S2 & Movie • Sub & Dub' },
+        { key: 'netflix', note: 'Sub & Dub' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-79': [
+        { key: 'crunchyroll', note: 'All 4 Seasons • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'S1–S3' },
+        { key: 'anione', note: 'YouTube India' }
+      ],
+      'anime-80': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Sub & English Dub' }
+      ],
+      'anime-81': [
+        { key: 'crunchyroll', note: 'All 24 Eps • Hindi, Tamil, Telugu, Eng & Sub' }
+      ],
+      'anime-82': [
+        { key: 'crunchyroll', note: 'S1 & The Missing Pieces • Hindi/Eng Dub & Sub' },
+        { key: 'netflix', note: 'Season 1' }
+      ],
+      'anime-83': [
+        { key: 'crunchyroll', note: 'All 3 Seasons • Hindi/Eng Dub & Sub' },
+        { key: 'netflix', note: 'S1–S3' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-84': [
+        { key: 'crunchyroll', note: 'S1–S3 • Hindi, Tamil, Telugu, Eng & Sub' },
+        { key: 'netflix', note: 'S1 & S2' },
+        { key: 'muse', note: 'Free on YouTube India' }
+      ],
+      'anime-85': [
+        { key: 'netflix', note: 'Netflix India Exclusive • All 8 Eps • Sub & Dub' }
+      ],
+      'anime-86': [
+        { key: 'crunchyroll', note: 'All 24 Eps • Sub & English Dub' },
+        { key: 'netflix', note: 'Check India Catalog' }
+      ],
+      'anime-87': [
+        { key: 'crunchyroll', note: 'All 12 Eps • Sub & English Dub' }
+      ],
+      'anime-88': [
+        { key: 'netflix', note: 'Netflix India Exclusive • S1 & S2 • Hindi/Eng Dub & Sub' }
+      ],
+      'anime-89': [
+        { key: 'crunchyroll', note: 'All 13 Eps • Sub & English Dub' }
+      ],
+      'anime-90': [
+        { key: 'crunchyroll', note: 'S1 & S2 • Sub & English Dub' },
+        { key: 'hotstar', note: 'JioHotstar India • Sub & Dub' }
+      ]
+    };
+
     const ANIME_GENRE_MAP = {
       'anime-1': ['Shonen', 'Action'], 'anime-2': ['Shonen', 'Action'], 'anime-3': ['Shonen', 'Action'],
       'anime-4': ['Thriller', 'Dark Fantasy'], 'anime-5': ['Action', 'Dark Fantasy'], 'anime-6': ['Shonen', 'Dark Fantasy', 'Action'],
@@ -723,32 +1333,175 @@
     const PRELOADED_SEASON_ARCS = {
       'anime-1:0': ['Land of Waves (Ep 1–19)', 'Chunin Exams (Ep 20–67)', 'Konoha Crush (Ep 68–80)', 'Search for Tsunade (Ep 81–100)', 'Sasuke Recovery Mission (Ep 107–135)'],
       'anime-2:0': ['Kazekage Rescue (Ep 1–32)', 'Tenchi Bridge (Ep 33–53)', 'Akatsuki Suppression (Ep 72–88)', 'Itachi Pursuit (Ep 113–143)', 'Pain\'s Assault (Ep 152–175)', 'Five Kage Summit (Ep 197–214)', 'Fourth Shinobi World War (Ep 261–479)'],
+      'anime-3:1': ['Academy Entrance (Ep 1–15)', 'Sarada Uchiha (Ep 19–23)', 'Versus Momoshiki (Ep 51–66)', 'Mitsuki\'s Disappearance (Ep 71–92)', 'Kara Actuation & Kawaki (Ep 157–220)', 'Code\'s Assault (Ep 287–293)'],
       'anime-4:0': ['Kira Investigation (Ep 1–16)', 'Yotsuba Group (Ep 17–25)', 'Near & Mello (Ep 26–37)'],
       'anime-5:0': ['War in England (Ep 1–24)'],
       'anime-5:1': ['Ketil\'s Farm / Slave Arc (Ep 1–24)'],
       'anime-6:0': ['Cursed Child / Fearsome Womb (Ep 1–8)', 'Vs. Mahito (Ep 9–13)', 'Kyoto Goodwill Event (Ep 14–21)', 'Death Painting (Ep 22–24)'],
       'anime-6:2': ['Hidden Inventory / Premature Death (Ep 1–5)', 'Shibuya Incident (Ep 6–23)'],
       'anime-6:3': ['Itadori\'s Extermination (Ep 1–3)', 'Perfect Preparation (Ep 4–6)', 'Culling Game Colonies (Ep 7–12)'],
+      'anime-7:0': ['Bat Devil & Eternity Devil (Ep 1–7)', 'Katana Man Arc (Ep 8–12)'],
       'anime-8:0': ['Final Selection (Ep 1–5)', 'Asakusa & Tsuzumi Mansion (Ep 6–14)', 'Mount Natagumo (Ep 15–21)', 'Rehabilitation Training (Ep 22–26)'],
       'anime-8:2': ['Mugen Train TV (Ep 1–7)', 'Entertainment District (Ep 8–18)'],
       'anime-8:3': ['Swordsmith Village (Ep 1–11)'],
       'anime-8:4': ['Hashira Training (Ep 1–8)'],
+      'anime-9:0': ['Operation Strix Entrance (Ep 1–12)', 'Doggy Crisis & Stella Stars (Ep 13–25)'],
+      'anime-9:1': ['Cruise Adventure Arc (Ep 1–10)', 'Family Outing (Ep 11–12)'],
+      'anime-9:3': ['Red Circus Bus Hijacking (Ep 1–6)', 'Wheeler & Wise Crisis (Ep 7–13)'],
+      'anime-10:0': ['Hero Association Debut (Ep 1–6)', 'Sea King & Alien Conquerors (Ep 7–12)'],
+      'anime-10:1': ['Hero Hunter Garou (Ep 1–6)', 'Super Fight & Elder Centipede (Ep 7–12)'],
+      'anime-10:2': ['Monster Association Raid (Ep 1–12)'],
       'anime-11:0': ['Fall of Shiganshina (Ep 1–4)', 'Battle of Trost (Ep 5–13)', '57th Exterior Scouting Mission (Ep 17–22)', 'Assault on Stohess (Ep 23–25)'],
       'anime-11:3': ['Clash of the Titans (Ep 1–12)'],
       'anime-11:5': ['Royal Government (Ep 1–12)', 'Return to Shiganshina (Ep 13–22)'],
-      'anime-11:6': ['Marley Arc (Ep 1–8)', 'War for Paradis (Ep 9–28)', 'The Rumbling (Final Chapters)'],
+      'anime-11:6': ['Marley Arc (Ep 1–8)', 'War for Paradis (Ep 9–28)', 'The Rumbling (Ep 29–30)'],
+      'anime-12:0': ['Toman & Moebius Conflict (Ep 1–12)', 'Valhalla / Bloody Halloween (Ep 13–24)'],
+      'anime-12:1': ['Black Dragon Christmas Showdown (Ep 1–13)'],
+      'anime-12:2': ['Tenjiku Kanto Incident (Ep 1–13)'],
+      'anime-12:3': ['Three Deities War (Ep 1–13)'],
+      'anime-13:0': ['Liore & State Alchemist Exam (Ep 1–13)', 'Lab 5 & Ishval Truth (Ep 14–34)', 'Dante & The Gate (Ep 35–51)'],
       'anime-14:0': ['Liore & Ishval Conspiracy (Ep 1–14)', 'Rush Valley & Briggs (Ep 15–45)', 'The Promised Day (Ep 46–64)'],
+      'anime-15:0': ['Sixtieth High School & Demon Invasion (Ep 1–15)'],
+      'anime-15:1': ['Spiritual Sword & Demon World Crisis (Ep 1–12)'],
+      'anime-15:2': ['Heavenly Dao & Ancient Sects (Ep 1–12)'],
+      'anime-15:3': ['Cosmic Cultivators & Earth Defense (Ep 1–12)'],
+      'anime-15:4': ['Outer-Realm Convergence (Ep 1–12)'],
       'anime-16:0': ['Magic Knights Entrance (Ep 1–13)', 'Eye of the Midnight Sun (Ep 28–39)', 'Water Temple (Ep 40–50)', 'Royal Knights & Elf Reincarnation (Ep 73–129)', 'Spade Kingdom Struggle (Ep 158–170)'],
+      'anime-16:2': ['Spade Kingdom Raid & Dark Triad (Ep 1–24)'],
+      'anime-17:0': ['Karasuno Revival (Ep 1–14)', 'Inter-High Preliminaries (Ep 15–25)'],
+      'anime-17:3': ['Tokyo Training Camp (Ep 1–11)', 'Spring High Qualifiers (Ep 12–25)'],
+      'anime-17:4': ['Karasuno vs. Shiratorizawa Final (Ep 1–10)'],
+      'anime-17:6': ['All-Japan Youth Camp (Ep 1–8)', 'Nationals: Karasuno vs. Inarizaki (Ep 9–25)'],
+      'anime-18:0': ['Twelve Demons Pilgrimage (Ep 1–12)', 'Daigo War & Final Reckoning (Ep 13–24)'],
+      'anime-19:0': ['Confession & Misunderstandings (Ep 1–13)'],
+      'anime-20:0': ['Kotaku Island Landing (Ep 1–6)', 'Lord Tensen & Horai (Ep 7–13)'],
+      'anime-20:1': ['Tao Mastery & Horai Escape (Ep 1–12)'],
+      'anime-21:0': ['Prologue: Ai Hoshino (Ep 1)', 'Sweet Today & LoveNow (Ep 2–7)', 'First Concert: B-Komachi (Ep 8–11)'],
+      'anime-21:1': ['2.5D Stage Play: Tokyo Blade (Ep 1–10)', 'Private / Miyazaki Investigation (Ep 11–13)'],
+      'anime-21:2': ['POP IN 2 & Scandal Arc (Ep 1–6)', '15-Year Lie Movie Production (Ep 7–11)'],
+      'anime-22:0': ['First Selection: Building 5 (Ep 1–11)', 'Second Selection: 3v3 Rivalry (Ep 12–24)'],
+      'anime-22:2': ['Third Selection: Top 6 Tryouts (Ep 1–5)', 'Blue Lock Eleven vs. Japan U-20 (Ep 6–14)'],
+      'anime-22:3': ['Neo Egoist League: Bastard Munchen'],
+      'anime-23:0': ['Migi Coexistence (Ep 1–10)', 'Shimada & Reiko Tamura (Ep 11–18)', 'Goto & Final Confrontation (Ep 19–24)'],
       'anime-24:0': ['Hunter Exam (Ep 1–21)', 'Heavens Arena (Ep 27–36)', 'Yorknew City (Ep 37–58)', 'Greed Island (Ep 59–75)', 'Chimera Ant (Ep 76–136)', '13th Hunter Chairman Election (Ep 137–148)'],
       'anime-25:0': ['East Blue (Ep 1–61)', 'Alabasta (Ep 62–135)', 'Skypiea (Ep 144–195)', 'Water 7 & Enies Lobby (Ep 229–325)', 'Marineford War (Ep 457–489)', 'Dressrosa (Ep 629–746)', 'Whole Cake Island (Ep 783–877)', 'Wano Country (Ep 890–1085)', 'Egghead Island (Ep 1086–1180)'],
+      'anime-26:0': ['Kudou Household & Saimori Conflict (Ep 1–6)', 'Usuba Bloodline Awakening (Ep 7–12)'],
+      'anime-26:1': ['Dream-Sight Training & Gifted Communion (Ep 1–13)'],
+      'anime-27:0': ['Zombie Outbreak & Shizuka (Ep 1–6)', 'Gunma Village & Bucket List (Ep 7–12)'],
+      'anime-28:0': ['U.A. Entrance & USJ (Ep 1–13)', 'Sports Festival & Hero Killer Stain (Ep 14–38)', 'Kamino Ward & Provisional License (Ep 39–63)', 'Shie Hassaikai & Culture Festival (Ep 64–88)', 'Joint Training & Endeavor Agency (Ep 89–113)', 'Paranormal Liberation War & Dark Deku (Ep 114–138)'],
+      'anime-28:5': ['Star and Stripe (Ep 1–3)', 'U.A. Traitor & Final War Outbreak (Ep 4–21)'],
+      'anime-28:6': ['All Might vs. All For One & Final Climax (Ep 1–11)'],
+      'anime-29:0': ['Plantation 13 & Squad 13 (Ep 1–15)', 'Gran Crevasse & VIRM Invasion (Ep 16–24)'],
       'anime-30:0': ['Agent of the Shinigami (Ep 1–20)', 'Soul Society Rescue (Ep 21–63)', 'Arrancar & Hueco Mundo (Ep 110–212)', 'Fake Karakura Town (Ep 213–310)', 'Lost Substitute Shinigami (Ep 343–366)'],
-      'anime-33:0': ['D-Rank Dungeon & Cartenon Temple (Ep 1–2)', 'Job Change Quest (Ep 11–12)'],
-      'anime-33:1': ['Red Gate & Demon Castle (Ep 1–8)', 'Jeju Island Raid (Ep 9–13)'],
-      'anime-76:0': ['Aura the Guillotine (Ep 7–10)', 'First-Class Mage Exam (Ep 18–28)'],
-      'anime-79:0': ['Stone Formula & Ishigami Village (Ep 1–24)'],
-      'anime-83:0': ['LOL & Claw 7th Division (Ep 1–12)'],
-      'anime-83:1': ['Mogami & World Domination (Ep 1–13)'],
-      'anime-83:2': ['Divine Tree & ???% (Ep 1–12)']
+      'anime-30:5': ['First Wandenreich Invasion (Ep 1–7)', 'Everything But the Rain & Blade Is Me (Ep 8–13)'],
+      'anime-30:6': ['Second Invasion & Sternritter Battles (Ep 1–13)'],
+      'anime-30:7': ['Royal Palace Assault & Squad Zero (Ep 1–14)'],
+      'anime-30:8': ['Wahrwelt & Final Clash with Yhwach (Ep 1–10)'],
+      'anime-31:0': ['Witch Hunt & Adonis Escape (Ep 1–6)', 'Moon & Redia Empire Vengeance (Ep 7–12)'],
+      'anime-32:0': ['Sandevistan & Maine\'s Crew (Ep 1–6)', 'Cyberskeleton & Arasaka Tower (Ep 7–10)'],
+      'anime-32:1': ['Night City Anthology Chapter (Ep 1–10)'],
+      'anime-33:0': ['D-Rank Dungeon & Cartenon Temple (Ep 1–3)', 'Lizard Squad & Kasaka (Ep 4–7)', 'Job Change Quest: Blood-Red Igris (Ep 8–12)'],
+      'anime-33:1': ['Red Gate & Demon Castle (Ep 1–8)', 'Jeju Island S-Rank Raid (Ep 9–13)'],
+      'anime-34:0': ['Alzano Imperial Magic Academy (Ep 1–6)', 'Queen\'s Tournament & Researchers of Divine Wisdom (Ep 7–12)'],
+      'anime-35:0': ['Hebrion Academy & Alpha Class (Ep 1–6)', 'Shadow World: Divide (Ep 7–12)'],
+      'anime-35:1': ['Outsiders & Blue Moon Tower (Ep 1–10)'],
+      'anime-36:0': ['Demon King Academy & Sasha/Misha (Ep 1–6)', 'Magic Sword Tournament & Hero Academy (Ep 7–13)'],
+      'anime-36:1': ['Great Spirit Reno & Child of God (Ep 1–12)', 'Selection Judgment & Dragon World (Ep 13–24)'],
+      'anime-37:0': ['Easton Magic Academy & Magia Lupus (Ep 1–12)'],
+      'anime-37:1': ['Divine Visionary Candidate Exam (Ep 1–12)'],
+      'anime-37:2': ['Tri-Magic-Athalon & Innocent Zero'],
+      'anime-38:0': ['Anteiku & Dove Emergence (Ep 1–8)', 'Aogiri Tree & Jason Torture (Ep 9–12)'],
+      'anime-38:1': ['Aogiri Alliance & Cochlea Raid (Ep 1–6)', 'Owl Suppression Operation (Ep 7–12)'],
+      'anime-38:2': ['Quinx Squad & Auction Raid (Ep 1–6)', 'Tsukiyama Family Extermination (Ep 7–12)'],
+      'anime-38:3': ['Rushima Landing & Goat Formation (Ep 1–6)', 'Dragon Crisis & Final Union (Ep 7–12)'],
+      'anime-39:0': ['Seoul Preliminaries (Ep 1–5)', 'National Tournament & Nox Invasion (Ep 6–13)'],
+      'anime-40:0': ['Shadow Garden Founding & School Terrorists (Ep 1–9)', 'Sanctuary & Bushin Festival (Ep 10–20)'],
+      'anime-40:1': ['Lawless City Blood Queen (Ep 1–4)', 'John Smith Credit Crisis & Oriana Kingdom (Ep 5–12)'],
+      'anime-41:0': ['Operation Miri & Daycare Chaos (Ep 1–6)', 'Kazuki\'s Past & Organization Showdown (Ep 7–12)'],
+      'anime-42:0': ['Sabbath Awakening & Silene (Ep 1–5)', 'Satan Revelation & Apocalypse (Ep 6–10)'],
+      'anime-43:0': ['Shizuku-tan & First Event (Ep 1–6)', 'Black Lobelia & Summer Fireworks (Ep 7–12)'],
+      'anime-43:1': ['School Festival Host Cosplay & Coffin (Ep 1–12)'],
+      'anime-44:0': ['S-System & Sudou Trial (Ep 1–6)', 'Uninhabited Island Exam (Ep 7–12)'],
+      'anime-44:1': ['VIP Cruise & Sports Festival (Ep 1–7)', 'Paper Shuffle & Rooftop Showdown (Ep 8–13)'],
+      'anime-44:2': ['Mixed Training Camp & Class Poll (Ep 1–7)', 'Event Selection vs. Class A (Ep 8–13)'],
+      'anime-44:3': ['2nd Year Partner Exam & White Room Enforcers (Ep 1–16)'],
+      'anime-45:0': ['Silver Aura & Winged Bloodline (Ep 1–12)', 'Sun Cult & Ultimatia Clash (Ep 13–24)'],
+      'anime-46:0': ['CH Postal Company & First Letters (Ep 1–6)', 'Ann Magnolia & War Truth (Ep 7–13)'],
+      'anime-47:0': ['Spring Audition & Monotone World (Ep 1–11)', 'Gala Concert & Final Duet (Ep 12–22)'],
+      'anime-48:0': ['Bebop Crew Gathering (Ep 1–13)', 'Jupiter Jazz & Red Dragon Syndicate (Ep 14–26)'],
+      'anime-49:0': ['Spearhead Squadron & Special Reconnaissance (Ep 1–11)', 'Federacy of Giad & Morpho Railgun (Ep 12–23)'],
+      'anime-50:0': ['Emperor Pilaf & 21st World Tournament (Ep 1–28)', 'Red Ribbon Army & Fortune Teller Baba (Ep 29–83)', 'Tien Shinhan & King Piccolo Saga (Ep 84–153)'],
+      'anime-50:5': ['Saiyan & Frieza Sagas (Ep 1–107)', 'Androids & Cell Games (Ep 118–194)', 'Majin Buu Saga (Ep 200–291)'],
+      'anime-50:9': ['Black Star Dragon Balls & Baby Saga (Ep 1–40)', 'Super 17 & Shadow Dragons (Ep 41–64)'],
+      'anime-50:11': ['Battle of Gods & Resurrection \'F\' (Ep 1–27)', 'Universe 6 & Goku Black Future Trunks (Ep 28–76)', 'Tournament of Power (Ep 77–131)'],
+      'anime-50:14': ['First, Second & Third Demon Worlds (Ep 1–20)'],
+      'anime-51:0': ['Defense Force Exam & Sagamihara Raid (Ep 1–6)', 'Tachikawa Base & Kaiju No. 10 (Ep 7–12)'],
+      'anime-51:2': ['First Division & Numbers Weapon 1 (Ep 1–11)'],
+      'anime-52:0': ['Higan\'s Vengeance & Gusoku Gear (Ep 1–7)', 'AUZA Conspiracy & Yamaji Duel (Ep 8–13)'],
+      'anime-53:0': ['Ichibanboshi & Matakara Reunion (Ep 1–6)', 'Minato-Kai War & Senya\'s Truth (Ep 7–12)'],
+      'anime-54:0': ['Furin High & Shishitoren Tournament (Ep 1–13)'],
+      'anime-54:1': ['KEEL Raid & Roppo-Ichiza Defense (Ep 1–12)'],
+      'anime-55:0': ['Kokkuri-san & Backstabbing Sugoroku (Ep 1–6)', 'Hide-and-Seek & Traitor Reveal (Ep 7–12)'],
+      'anime-56:0': ['Rounds 1–3: Thor, Zeus & Poseidon (Ep 1–12)'],
+      'anime-56:1': ['Rounds 4–6: Heracles, Shiva & Buddha (Ep 1–15)'],
+      'anime-56:2': ['Rounds 7–9: Hades, Beelzebub & Apollo (Ep 1–15)'],
+      'anime-57:0': ['Black Lighthouse & Twisted Spiral Curse (Ep 1–4)'],
+      'anime-58:0': ['Turbo Granny & Acrobatic Silky (Ep 1–7)', 'Serpoians & Cursed House Arrival (Ep 8–12)'],
+      'anime-58:2': ['Evil Eye & Mongolian Death Worm (Ep 1–6)', 'Kaiju Space Globalists Prelude (Ep 7–12)'],
+      'anime-59:0': ['Quindecim Judgments & Chiyuki\'s Memory (Ep 1–12)'],
+      'anime-60:0': ['Seirin Debut & Inter-High Preliminaries (Ep 1–15)', 'Seirin vs. Touou / Aomine (Ep 16–25)'],
+      'anime-60:1': ['Winter Cup Qualifiers & Kirisaki Daichi (Ep 1–13)', 'Winter Cup: Seirin vs. Touou & Yosen (Ep 14–25)'],
+      'anime-60:2': ['Teiko Middle School Flashback (Ep 12–16)', 'Winter Cup Semifinal & Rakuzan Final (Ep 17–25)'],
+      'anime-61:0': ['First Revival: 1988 Elementary School (Ep 1–6)', 'Kayo\'s Rescue & True Culprit Trap (Ep 7–12)'],
+      'anime-62:0': ['Store Defense & JAA Lab Raid (Ep 1–11)', 'Death Row Convicts & X (Slur) Emergence (Ep 12–22)'],
+      'anime-63:0': ['E-Rank Promotion Exam & Orihalcon Training (Ep 1–6)', 'King of Fist Tournament (Ep 7–12)'],
+      'anime-64:0': ['Adventurer Guild & Dragon Deflection (Ep 1–6)', 'Empire Invasion & Magic Emperor Clash (Ep 7–12)'],
+      'anime-65:0': ['Company 8 & Company 1 Investigation (Ep 1–12)', 'Asakusa & Netherworld Rescue (Ep 13–24)'],
+      'anime-65:1': ['Chinese Peninsula Expedition (Ep 1–12)', 'Stigma & Joint Training with Company 2 (Ep 13–24)'],
+      'anime-65:2': ['Captain Obi Rescue & Great Cataclysm Pillars (Ep 1–24)'],
+      'anime-66:0': ['Ye Ran High & DA-5 Strike Team (Ep 1–6)', 'Lukedonia & Union Elders (Ep 7–13)'],
+      'anime-67:0': ['Alien Rebirth & Shishigami Rampage (Ep 1–6)', 'Shinjuku Showdown & Meteor Finale (Ep 7–11)'],
+      'anime-68:0': ['Chicken Island & Stan Invasion (Ep 1–10)'],
+      'anime-68:1': ['Shadow Assassin Bounties & Redtooth (Ep 1–10)'],
+      'anime-68:2': ['Journey to Xuanwu Kingdom (Ep 1–10)'],
+      'anime-68:3': ['Blackbird & Chicken Island Defense (Ep 1–10)'],
+      'anime-68:4': ['Thousand Demon Dagger Memory Recovery (Ep 1–10)'],
+      'anime-69:0': ['Regarden Magic Academy & Grand Magic Festival (Ep 1–7)', 'Praxis Dungeon & Magia Vander Recognition (Ep 8–12)'],
+      'anime-69:1': ['Mage Tower Ascent & Celestial Barrier (Ep 1–12)'],
+      'anime-70:0': ['War God System Activation & Sect Trials (Ep 1–8)', 'Four Seas & Immortal Realm Quests (Ep 9–16)'],
+      'anime-71:0': ['Reincarnation & Sylvia\'s Will (Ep 1–6)', 'Masked Adventurer Note (Ep 7–12)'],
+      'anime-71:1': ['Xyrus Academy & Disciplinary Committee (Ep 1–12)'],
+      'anime-72:0': ['Seer Pathway & Tarot Club Founding (Ep 1–7)', 'Tingen Nighthawks & Ince Zangwill (Ep 8–13)'],
+      'anime-73:0': ['Noukin Kabaddi Club & Practice Matches (Ep 1–6)', 'Souwa High Training & Tournament Clash (Ep 7–12)'],
+      'anime-74:0': ['Super Cube Awakening & Shen Yao Rescue (Ep 1–12)'],
+      'anime-75:0': ['Hapna 30-Day Countdown & Dr. Skinner Hunt (Ep 1–13)'],
+      'anime-76:0': ['Beyond Journey\'s End & Aura the Guillotine (Ep 1–10)', 'Northern Lands & First-Class Mage Exam (Ep 11–28)'],
+      'anime-76:1': ['Northern Plateau & Divine Revolte (Ep 1–10)'],
+      'anime-77:0': ['Hitogashima Time Loop & Shadow Mystery (Ep 1–12)', 'Shide & Hiruko Cave Final Loop (Ep 13–25)'],
+      'anime-78:0': ['Class 3-E & New Transfer Students (Ep 1–11)', 'Okinawa Island Resort Assassination (Ep 12–22)'],
+      'anime-78:1': ['Reaper Past & Class 3-E Civil War (Ep 1–15)', 'Final Orbital Laser & Graduation (Ep 16–25)'],
+      'anime-79:0': ['Stone Formula & Kingdom of Science (Ep 1–12)', 'Ishigami Village & Grand Bout (Ep 13–24)'],
+      'anime-79:1': ['Stone Wars vs. Tsukasa Empire (Ep 1–11)'],
+      'anime-79:2': ['Age of Exploration & Treasure Island (Ep 1–22)'],
+      'anime-79:3': ['New America City: Dr. Xeno & South America (Ep 1–24)', 'Moon Rocket & Why-man Confrontation (Ep 25–37)'],
+      'anime-80:0': ['Slum Clinic & Demi-Human Factions (Ep 1–6)', 'Royal Academy & Demon Lord Intrigue (Ep 7–12)'],
+      'anime-81:0': ['The Pit & Cleaners Initiation (Ep 1–12)', 'Trash Beasts & Raiders Clash (Ep 13–24)'],
+      'anime-82:0': ['Secret Personas & Miyamura Makeover (Ep 1–7)', 'Student Council & Graduation (Ep 8–13)'],
+      'anime-82:1': ['Sports Festival, Kyoto Trip & Side Stories (Ep 1–13)'],
+      'anime-83:0': ['LOL Cult & Claw 7th Division (Ep 1–12)'],
+      'anime-83:1': ['Keiji Mogami & World Domination (Ep 1–13)'],
+      'anime-83:2': ['Divine Tree & ???% Confession (Ep 1–12)'],
+      'anime-84:0': ['Buena Village & Roa Tutoring (Ep 1–8)', 'Turning Point 1: Demon Continent & Dead End (Ep 9–23)'],
+      'anime-84:1': ['Quagmire & Ranoa Magic University (Ep 1–12)', 'Turning Point 3: Begaritt Labyrinth (Ep 13–25)'],
+      'anime-84:2': ['Turning Point 4: Orsted & Asura Kingdom (Ep 1–14)'],
+      'anime-85:0': ['Two Bodies & Jae Won High Festival (Ep 1–8)'],
+      'anime-86:0': ['Night Raid Initiation & Three Beasts (Ep 1–12)', 'Jaegers & Imperial Capital Revolution (Ep 13–24)'],
+      'anime-87:0': ['Demon Realm Trials & Princess Dou\'s Kindness (Ep 1–12)'],
+      'anime-88:0': ['White Rabbit & Temen-ni-gru Gate (Ep 1–8)'],
+      'anime-88:1': ['Dante vs. Vergil & Underworld Invasion (Ep 1–8)'],
+      'anime-89:0': ['Qifrey\'s Atelier & Brimhat Conspiracy (Ep 1–13)'],
+      'anime-90:0': ['Esperion Youth Tryouts & B-Team Conversion (Ep 1–13)', 'Musashino Match & A-Team Promotion (Ep 14–24)'],
+      'anime-90:1': ['U-18 Premier League: Funabashi & Aomori Seiran']
     };
 
     // =========================================================================
@@ -1520,9 +2273,16 @@
         const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
 
         if (e.key === 'Escape') {
+          if (!document.getElementById('whereToWatchModal').classList.contains('hidden')) {
+            closeWhereToWatchModal();
+            return;
+          }
+          if (!document.getElementById('coverPickerModal').classList.contains('hidden')) {
+            closeCoverPickerModal();
+            return;
+          }
           closeDetailModal();
           closeAddAnimeModal();
-          closeCoverPickerModal();
           closeCloudSyncModal();
           closeConfirmDialog();
           document.getElementById('backupMenu')?.classList.add('hidden');
@@ -1535,7 +2295,7 @@
           return;
         }
 
-        if (!isTyping && !document.getElementById('detailModal').classList.contains('hidden')) {
+        if (!isTyping && !document.getElementById('detailModal').classList.contains('hidden') && document.getElementById('whereToWatchModal').classList.contains('hidden')) {
           if (e.key === 'ArrowLeft') {
             e.preventDefault();
             navigateModalAnime(-1);
@@ -1611,6 +2371,13 @@
       return parseEpisodeNumber(entry.episodes);
     }
 
+    function syncEntryEpisodeListFromCount(entry, count, total) {
+      const safeTotal = total > 0 ? total : count;
+      const safeCount = Math.min(safeTotal, Math.max(0, count));
+      entry.watchedEpisodeList = Array.from({ length: safeCount }, (_, i) => i + 1);
+      entry.watchedEpisodes = safeCount;
+    }
+
     function normalizeWatchedDefaults() {
       animeList.forEach(anime => {
         if (!Array.isArray(anime.genres) || anime.genres.length === 0) {
@@ -1625,10 +2392,25 @@
             entry.completedArcs = [];
           }
           const total = getEntryTotalUnits(entry);
+
           if (typeof entry.watchedEpisodes !== 'number' || isNaN(entry.watchedEpisodes)) {
             entry.watchedEpisodes = entry.status === 'Plan to Watch' ? 0 : (total > 0 ? total : 0);
           } else if (total > 0 && entry.watchedEpisodes > total) {
             entry.watchedEpisodes = total;
+          }
+
+          if (total > 0) {
+            if (Array.isArray(entry.watchedEpisodeList)) {
+              const validSet = new Set(
+                entry.watchedEpisodeList
+                  .map(n => parseInt(n, 10))
+                  .filter(n => !isNaN(n) && n >= 1 && n <= total)
+              );
+              entry.watchedEpisodeList = Array.from(validSet).sort((a, b) => a - b);
+              entry.watchedEpisodes = entry.watchedEpisodeList.length;
+            } else {
+              syncEntryEpisodeListFromCount(entry, entry.watchedEpisodes, total);
+            }
           }
         });
       });
@@ -1760,7 +2542,6 @@
       const totalMissing = missing.length;
 
       try {
-        // Phase 1: Batch up to 25 items via AniList GraphQL (stays under 30/min limit)
         const anilistBatch = missing.slice(0, 25);
         if (anilistBatch.length > 0) {
           if (badgeText) badgeText.textContent = `Syncing covers (0/${totalMissing})...`;
@@ -1784,7 +2565,6 @@
           if (badgeText) badgeText.textContent = `Syncing covers (${processed}/${totalMissing})...`;
         }
 
-        // Phase 2: 2-worker parallel queue via Jikan + Kitsu for remaining items
         const remaining = missing.filter(a => !posterCache[a.id]);
         if (remaining.length > 0) {
           let cursor = 0;
@@ -1851,7 +2631,6 @@
         const mainCover = anime.customPoster || posterCache[anime.id] || '';
         const usedUrls = new Set();
 
-        // Step 0: Resolve verified AniList Media IDs first for 100% official season posters
         const verifiedTargets = targets.filter(({ idx }) => VERIFIED_ANILIST_ENTRY_IDS[`${anime.id}:${idx}`]);
         if (verifiedTargets.length > 0) {
           const idAliases = verifiedTargets.map(({ idx }, qIdx) => {
@@ -1875,7 +2654,6 @@
         const remainingTargets = targets.filter(({ idx }) => !entryArtCache[`${anime.id}_entry_${idx}`]);
         if (remainingTargets.length === 0) return;
 
-        // Step 1: Fetch up to 20 official entries in the franchise sorted chronologically
         const franchiseQuery = `query {
           Page(page: 1, perPage: 20) {
             media(search: "${escapedBase}", type: ANIME, sort: START_DATE) {
@@ -1895,7 +2673,6 @@
           m => m?.coverImage?.extraLarge || m?.coverImage?.large
         );
 
-        // Separate chronological TV seasons and Movies/OVAs from the franchise list
         const tvMedia = franchiseList.filter(m => ['TV', 'TV_SHORT', 'ONA'].includes(m.format));
         const movieMedia = franchiseList.filter(m => ['MOVIE', 'OVA', 'SPECIAL'].includes(m.format));
 
@@ -1907,11 +2684,9 @@
           const isMovie = (entry.type || '').toLowerCase().includes('movie');
           const rawTitle = (entry.title || '').trim();
 
-          // Extract season number if present (e.g., "Season 2", "Season 3")
           const seasonNumMatch = rawTitle.match(/\bSeason\s*(\d+)\b/i);
           const seasonNum = seasonNumMatch ? parseInt(seasonNumMatch[1], 10) : null;
 
-          // Extract descriptive subtitle (e.g., "Hidden Inventory", "Jujutsu Kaisen 0", "Thousand-Year Blood War")
           const cleanedSubtitle = rawTitle
             .replace(/^Season\s*\d+\s*[—:-]?\s*/i, '')
             .replace(/^Movie\s*\d+\s*:\s*/i, '')
@@ -1923,7 +2698,6 @@
 
           let matchedUrl = null;
 
-          // 1A: Try matching by descriptive subtitle against AniList franchise titles/synonyms
           if (cleanedSubtitle && cleanedSubtitle.length >= 3 && !/^season\s*\d+$/i.test(cleanedSubtitle)) {
             const subLower = cleanedSubtitle.toLowerCase().split('&')[0].trim();
             const titleHit = franchiseList.find(m => {
@@ -1939,7 +2713,6 @@
             }
           }
 
-          // 1B: Match by Season Number or chronological order in franchise TV/Movie list
           if (!matchedUrl) {
             if (isMovie && movieMedia.length > 0) {
               const pick = movieMedia[Math.min(movieCursor, movieMedia.length - 1)];
@@ -1953,7 +2726,6 @@
             }
           }
 
-          // Step 2: If still unmatched or duplicates main poster on Season 2+/Movie, query Jikan & Kitsu specifically
           const needsSpecificLookup = !matchedUrl || ((seasonNum && seasonNum > 1 || isMovie) && (matchedUrl === mainCover || usedUrls.has(matchedUrl)));
 
           if (needsSpecificLookup) {
@@ -2047,7 +2819,9 @@
           const mCount = mMatch ? parseInt(mMatch[1], 10) : 1;
           movies += mCount;
           totalTrackedUnits += mCount;
-          const wMovies = typeof entry.watchedEpisodes === 'number' ? entry.watchedEpisodes : mCount;
+          const wMovies = Array.isArray(entry.watchedEpisodeList)
+            ? entry.watchedEpisodeList.length
+            : (typeof entry.watchedEpisodes === 'number' ? entry.watchedEpisodes : mCount);
           watchedEpisodes += Math.min(Math.max(0, wMovies), mCount);
         } else {
           seasons += 1;
@@ -2055,7 +2829,9 @@
           episodes += epCount;
           if (epCount > 0) {
             totalTrackedUnits += epCount;
-            const wEps = typeof entry.watchedEpisodes === 'number' ? entry.watchedEpisodes : epCount;
+            const wEps = Array.isArray(entry.watchedEpisodeList)
+              ? entry.watchedEpisodeList.length
+              : (typeof entry.watchedEpisodes === 'number' ? entry.watchedEpisodes : epCount);
             watchedEpisodes += Math.min(Math.max(0, wEps), epCount);
           }
         }
@@ -2247,12 +3023,12 @@
 
             <!-- Card Footer Title -->
             <div class="p-3 flex-1 flex flex-col justify-between gap-1">
-              <h2 class="text-xs sm:text-sm font-bold leading-snug line-clamp-2 text-black dark:text-pearl-100 group-hover:text-coral-500 transition-colors">
+              <h2 class="text-xs sm:text-sm font-bold text-black dark:text-pearl-100 line-clamp-2 group-hover:text-coral-500 transition leading-snug">
                 ${escapeHtml(anime.title)}
               </h2>
-              <div class="flex items-center justify-between text-[11px] text-black/55 dark:text-pearl-100/55 pt-0.5">
-                <span>${showPartialBar ? `${m.completionPct}% watched` : (m.episodes > 0 ? `${m.episodes.toLocaleString()} eps` : (m.movies > 0 ? `${m.movies} movie` : 'Series'))}</span>
-                ${anime.isCustom ? '<span class="text-coral-500 font-semibold">Custom</span>' : ''}
+              <div class="text-[11px] font-medium text-black/55 dark:text-pearl-100/55 flex items-center justify-between gap-1">
+                <span>${m.episodes > 0 ? `${m.watchedEpisodes.toLocaleString()}/${m.episodes.toLocaleString()} eps` : `${m.movies} movie${m.movies === 1 ? '' : 's'}`}</span>
+                ${anime.generalNotes ? `<span title="Has personal notes" class="text-coral-500">📝</span>` : ''}
               </div>
             </div>
           </article>
@@ -2262,150 +3038,78 @@
 
     function handleSearchOrSort() {
       const input = document.getElementById('searchInput');
+      const kbdHint = document.getElementById('searchShortcutHint');
       const clearBtn = document.getElementById('clearSearchBtn');
-      const shortcutHint = document.getElementById('searchShortcutHint');
-      if (input && input.value.trim().length > 0) {
-        clearBtn?.classList.remove('hidden');
-        shortcutHint?.classList.add('hidden');
-      } else {
-        clearBtn?.classList.add('hidden');
-        shortcutHint?.classList.remove('hidden');
-      }
+      const hasVal = (input?.value || '').trim().length > 0;
+      if (kbdHint) kbdHint.classList.toggle('hidden', hasVal);
+      if (clearBtn) clearBtn.classList.toggle('hidden', !hasVal);
       renderGrid();
     }
 
     function clearSearch() {
       const input = document.getElementById('searchInput');
-      if (input) input.value = '';
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
       handleSearchOrSort();
     }
 
-    function searchByArcEncoded(encodedArc) {
-      const arcName = decodeURIComponent(encodedArc || '');
-      const cleanName = arcName.replace(/\s*\(Ep[^)]*\)/gi, '').trim();
-      closeDetailModal();
-      const input = document.getElementById('searchInput');
-      if (input) {
-        input.value = cleanName;
-        handleSearchOrSort();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        showToast(`Filtered by arc: ${cleanName}`);
-      }
-    }
-
-    function setSmartFilter(filter) {
-      currentFilter = filter;
+    function setSmartFilter(filterKey) {
+      currentFilter = filterKey;
       document.querySelectorAll('.filter-pill').forEach(btn => {
-        const isActive = btn.dataset.filter === filter;
-        if (isActive) {
-          btn.className = 'filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-coral-500 text-pearl-100 border border-coral-400 shadow-sm shadow-coral-500/35 transition';
-        } else {
-          btn.className = 'filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition';
-        }
+        const isActive = btn.dataset.filter === filterKey;
+        btn.className = isActive
+          ? 'filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-coral-500 text-pearl-100 border border-coral-400 shadow-sm shadow-coral-500/35 transition'
+          : 'filter-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold glass-chip bg-pearl-100/70 dark:bg-white/[0.05] border border-black/10 dark:border-pearl-100/15 text-black/70 dark:text-pearl-100/70 hover:border-coral-500/50 hover:text-black dark:hover:text-pearl-100 transition';
       });
       renderGrid();
     }
 
-    function setRangeFilter(range) {
-      currentRange = range;
+    function setRangeFilter(rangeKey) {
+      currentRange = rangeKey;
       document.querySelectorAll('.range-pill').forEach(btn => {
-        const isActive = btn.dataset.range === range;
-        if (isActive) {
-          btn.className = 'range-pill px-2.5 py-1 rounded-lg glass-chip bg-coral-500/20 border border-coral-500/45 text-coral-600 dark:text-coral-400 transition';
-        } else {
-          btn.className = 'range-pill px-2.5 py-1 rounded-lg border border-transparent text-black/65 dark:text-pearl-100/65 hover:bg-white/[0.07] hover:border-pearl-100/15 hover:text-black dark:hover:text-pearl-100 transition';
-        }
+        const isActive = btn.dataset.range === rangeKey;
+        btn.className = isActive
+          ? 'range-pill px-2.5 py-1 rounded-lg glass-chip bg-coral-500/20 border border-coral-500/45 text-coral-600 dark:text-coral-400 transition'
+          : 'range-pill px-2.5 py-1 rounded-lg border border-transparent text-black/65 dark:text-pearl-100/65 hover:bg-white/[0.07] hover:border-pearl-100/15 hover:text-black dark:hover:text-pearl-100 transition';
       });
       renderGrid();
     }
 
-    function setGenreFilter(genre) {
-      currentGenre = genre;
+    function setGenreFilter(genreKey) {
+      currentGenre = genreKey;
       document.querySelectorAll('.genre-pill').forEach(btn => {
-        const isActive = btn.dataset.genre === genre;
-        if (isActive) {
-          btn.className = 'genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold bg-coral-500/20 border border-coral-500/45 text-coral-600 dark:text-coral-400 transition';
-        } else {
-          btn.className = 'genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition';
-        }
+        const isActive = btn.dataset.genre === genreKey;
+        btn.className = isActive
+          ? 'genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-bold bg-coral-500/20 border border-coral-500/45 text-coral-600 dark:text-coral-400 transition'
+          : 'genre-pill shrink-0 px-2.5 py-1 rounded-md text-[11px] font-medium glass-chip bg-white/[0.04] border border-pearl-100/10 text-pearl-100/70 hover:border-coral-500/45 hover:text-pearl-100 transition';
       });
       renderGrid();
-    }
-
-    function pickRandomAnime() {
-      const candidates = getFilteredSortedList();
-      if (candidates.length === 0) {
-        showToast('No anime match current filters');
-        return;
-      }
-      const pick = candidates[Math.floor(Math.random() * candidates.length)];
-      openDetailModal(pick.id);
-      showToast(`🎲 Picked #${pick.number} ${pick.title}`);
     }
 
     function resetFilters() {
-      clearSearch();
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.value = '';
+      const sortSelect = document.getElementById('sortSelect');
+      if (sortSelect) sortSelect.value = 'num-asc';
       setSmartFilter('all');
       setRangeFilter('all');
       setGenreFilter('all');
-      const sortSel = document.getElementById('sortSelect');
-      if (sortSel) sortSel.value = 'num-asc';
-      renderGrid();
+      handleSearchOrSort();
+    }
+
+    function pickRandomAnime() {
+      const pool = getFilteredSortedList();
+      const targetList = pool.length > 0 ? pool : animeList;
+      if (targetList.length === 0) return;
+      const randomPick = targetList[Math.floor(Math.random() * targetList.length)];
+      openDetailModal(randomPick.id);
     }
 
     // =========================================================================
-    // DETAIL MODAL: VIEW, NAVIGATE, PROGRESS & SEASON/MOVIE/ARC STACK
+    // DETAIL MODAL: SEASONS, MOVIES, EPISODE GRID, ARCS & PLOT SUMMARIES
     // =========================================================================
-    function refreshDetailModalView(animeId, fetchArt = false) {
-      const anime = animeList.find(a => a.id === animeId);
-      if (!anime) return;
-
-      const m = getAnimeMetrics(anime);
-      const posterUrl = anime.customPoster || posterCache[anime.id] || '';
-
-      document.getElementById('modalRankBadge').textContent = `#${anime.number}`;
-      document.getElementById('modalTitle').textContent = anime.title;
-      document.getElementById('modalFallbackTitle').textContent = anime.title;
-      document.getElementById('modalGeneralNotes').value = anime.generalNotes || '';
-
-      const imgEl = document.getElementById('modalPosterImg');
-      const fbEl = document.getElementById('modalPosterFallback');
-      if (posterUrl) {
-        imgEl.src = posterUrl;
-        imgEl.classList.remove('hidden');
-        fbEl.classList.add('hidden');
-        imgEl.onerror = () => {
-          imgEl.classList.add('hidden');
-          fbEl.classList.remove('hidden');
-        };
-      } else {
-        imgEl.classList.add('hidden');
-        fbEl.classList.remove('hidden');
-      }
-
-      const badges = [];
-      badges.push(`<span class="px-2.5 py-1 rounded-lg glass-chip bg-coral-500/15 border border-coral-500/40 text-xs font-bold text-coral-600 dark:text-coral-400">${m.seasons} ${m.seasons === 1 ? 'Season' : 'Seasons'}</span>`);
-      if (m.movies > 0) {
-        badges.push(`<span class="px-2.5 py-1 rounded-lg glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100">${m.movies} ${m.movies === 1 ? 'Movie' : 'Movies'}</span>`);
-      }
-      if (m.episodes > 0) {
-        badges.push(`<span class="px-2.5 py-1 rounded-lg glass-chip bg-pearl-200/70 dark:bg-white/[0.06] border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100">${m.watchedEpisodes.toLocaleString()} / ${m.episodes.toLocaleString()} Watched</span>`);
-      }
-      if (m.bestImdb > 0) {
-        badges.push(`<span class="px-2.5 py-1 rounded-lg glass-chip bg-imdb-500/15 border border-imdb-500/45 text-xs font-extrabold text-imdb-600 dark:text-imdb-500">★ IMDb ${m.bestImdb.toFixed(1)}</span>`);
-      }
-      (anime.genres || []).forEach(g => {
-        badges.push(`<span class="px-2 py-0.5 rounded-md glass-chip bg-white/[0.04] border border-pearl-100/12 text-[11px] font-semibold text-pearl-100/75">${escapeHtml(g)}</span>`);
-      });
-      document.getElementById('modalBadges').innerHTML = badges.join('');
-
-      updateModalTabUI();
-      renderModalEntries(anime);
-      if (fetchArt) {
-        fetchSeasonEntryArtwork(anime, false);
-      }
-    }
-
     function openDetailModal(animeId) {
       const anime = animeList.find(a => a.id === animeId);
       if (!anime) return;
@@ -2413,99 +3117,818 @@
       activeAnimeId = animeId;
       editingEntryIndex = null;
       currentModalEntryTab = 'all';
-
+      expandedEpisodeGridKeys.clear();
       toggleEditMainAnime(false);
       toggleAddEntryForm(false);
-      refreshDetailModalView(animeId, true);
+
+      document.getElementById('modalRankBadge').textContent = `#${anime.number}`;
+      document.getElementById('modalTitle').textContent = anime.title;
+      document.getElementById('modalFallbackTitle').textContent = anime.title;
+      document.getElementById('modalGeneralNotes').value = anime.generalNotes || '';
+
+      const posterUrl = anime.customPoster || posterCache[anime.id] || '';
+      const imgEl = document.getElementById('modalPosterImg');
+      const fbEl = document.getElementById('modalPosterFallback');
+      if (posterUrl) {
+        imgEl.src = posterUrl;
+        imgEl.classList.remove('hidden');
+        fbEl.classList.add('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        fbEl.classList.remove('hidden');
+      }
+
+      refreshModalBadges(anime);
+      setModalEntryTab('all', false);
+      renderModalEntries(anime);
 
       document.getElementById('detailModal').classList.remove('hidden');
       syncBodyScrollLock();
+
+      fetchSeasonEntryArtwork(anime, false);
+    }
+
+    function navigateModalAnime(direction) {
+      if (!activeAnimeId) return;
+      const list = getFilteredSortedList();
+      const pool = list.length > 0 ? list : animeList;
+      const currentIdx = pool.findIndex(a => a.id === activeAnimeId);
+      if (currentIdx === -1) return;
+      const nextIdx = (currentIdx + direction + pool.length) % pool.length;
+      openDetailModal(pool[nextIdx].id);
+    }
+
+    function refreshModalBadges(anime) {
+      const m = getAnimeMetrics(anime);
+      const genres = Array.isArray(anime.genres) ? anime.genres : [];
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2.5 py-1 rounded-lg glass-chip bg-coral-500/15 text-coral-400 border border-coral-500/40 text-xs font-bold">
+          ${m.seasons} Season${m.seasons === 1 ? '' : 's'}
+        </span>
+        <span class="px-2.5 py-1 rounded-lg glass-chip bg-white/[0.06] text-pearl-100 border border-pearl-100/15 text-xs font-bold">
+          ${m.movies} Movie${m.movies === 1 ? '' : 's'}
+        </span>
+        <span class="px-2.5 py-1 rounded-lg glass-chip bg-white/[0.06] text-pearl-100/90 border border-pearl-100/15 text-xs font-bold">
+          ${m.watchedEpisodes.toLocaleString()} / ${m.episodes.toLocaleString()} Watched Eps (${m.completionPct}%)
+        </span>
+        ${m.bestImdb > 0 ? `
+          <span class="px-2.5 py-1 rounded-lg glass-chip bg-imdb-500/15 text-imdb-500 border border-imdb-500/40 text-xs font-extrabold">
+            ★ ${m.bestImdb.toFixed(1)} IMDb
+          </span>
+        ` : ''}
+        ${genres.map(g => `
+          <span class="px-2 py-0.5 rounded-md glass-chip bg-white/[0.04] text-pearl-100/75 border border-pearl-100/15 text-[11px] font-semibold">
+            ${escapeHtml(g)}
+          </span>
+        `).join('')}
+      `;
     }
 
     function closeDetailModal() {
-      document.getElementById('detailModal')?.classList.add('hidden');
+      document.getElementById('detailModal').classList.add('hidden');
       activeAnimeId = null;
       editingEntryIndex = null;
       syncBodyScrollLock();
     }
 
-    function navigateModalAnime(delta) {
-      const list = getFilteredSortedList();
-      if (list.length === 0) return;
-      const currentIndex = list.findIndex(a => a.id === activeAnimeId);
-      const nextIndex = currentIndex === -1
-        ? 0
-        : (currentIndex + delta + list.length) % list.length;
-      openDetailModal(list[nextIndex].id);
+    function handleBackdropClick(e, modalId) {
+      if (e.target && e.target.id === modalId) {
+        if (modalId === 'detailModal') closeDetailModal();
+        if (modalId === 'whereToWatchModal') closeWhereToWatchModal();
+        if (modalId === 'addAnimeModal') closeAddAnimeModal();
+        if (modalId === 'coverPickerModal') closeCoverPickerModal();
+        if (modalId === 'cloudSyncModal') closeCloudSyncModal();
+      }
     }
 
-    function setModalEntryTab(tab) {
+    function setModalEntryTab(tab, shouldRender = true) {
       currentModalEntryTab = tab;
-      editingEntryIndex = null;
-      updateModalTabUI();
+      document.querySelectorAll('.modal-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = isActive
+          ? 'modal-tab px-2.5 py-1 rounded-lg text-[11px] font-bold bg-coral-500 text-pearl-100 border border-coral-400 shadow-sm transition'
+          : 'modal-tab px-2.5 py-1 rounded-lg text-[11px] font-semibold text-pearl-100/70 transition';
+      });
+      if (shouldRender && activeAnimeId) {
+        const anime = animeList.find(a => a.id === activeAnimeId);
+        if (anime) renderModalEntries(anime);
+      }
+    }
+
+    function toggleEpisodeGridDrawer(key) {
+      if (expandedEpisodeGridKeys.has(key)) {
+        expandedEpisodeGridKeys.delete(key);
+      } else {
+        expandedEpisodeGridKeys.add(key);
+      }
       const anime = animeList.find(a => a.id === activeAnimeId);
       if (anime) renderModalEntries(anime);
     }
 
-    function updateModalTabUI() {
-      document.querySelectorAll('.modal-tab').forEach(btn => {
-        const isActive = btn.dataset.tab === currentModalEntryTab;
-        if (isActive) {
-          btn.className = 'modal-tab px-2.5 py-1 rounded-lg text-[11px] font-bold bg-coral-500 text-pearl-100 border border-coral-400 shadow-sm transition';
-        } else {
-          btn.className = 'modal-tab px-2.5 py-1 rounded-lg text-[11px] font-semibold text-black/70 dark:text-pearl-100/70 hover:text-black dark:hover:text-pearl-100 transition';
+    // Parse story arc ranges like "Chunin Exams (Ep 20–67)" to match any clicked episode number
+    function getArcForEpisode(entry, epNum) {
+      const arcs = Array.isArray(entry.arcs) ? entry.arcs : [];
+      for (const arc of arcs) {
+        const rangeMatch = arc.match(/\(Ep\s*(\d+)\s*[–-]\s*(\d+)\)/i);
+        if (rangeMatch) {
+          const start = parseInt(rangeMatch[1], 10);
+          const end = parseInt(rangeMatch[2], 10);
+          if (epNum >= start && epNum <= end) {
+            return arc;
+          }
+        }
+        const singleMatch = arc.match(/\(Ep\s*(\d+)\)/i);
+        if (singleMatch && parseInt(singleMatch[1], 10) === epNum) {
+          return arc;
+        }
+      }
+      return '';
+    }
+
+    function handleEpisodeTileClick(entryIdx, epNum) {
+      openWhereToWatchModal(entryIdx, epNum);
+    }
+
+    function toggleEpisodeWatchedState(entryIdx, epNum) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || !anime.entries[entryIdx]) return;
+      const entry = anime.entries[entryIdx];
+      const total = getEntryTotalUnits(entry);
+      if (total <= 0) return;
+
+      const watchedSet = new Set(Array.isArray(entry.watchedEpisodeList) ? entry.watchedEpisodeList : []);
+      if (watchedSet.has(epNum)) {
+        watchedSet.delete(epNum);
+      } else {
+        watchedSet.add(epNum);
+      }
+      entry.watchedEpisodeList = Array.from(watchedSet).sort((a, b) => a - b);
+      entry.watchedEpisodes = entry.watchedEpisodeList.length;
+
+      if (entry.watchedEpisodes === total) {
+        entry.status = 'Completed';
+      } else if (entry.watchedEpisodes === 0 && entry.status === 'Completed') {
+        entry.status = 'Plan to Watch';
+      } else if (entry.watchedEpisodes > 0 && entry.watchedEpisodes < total && entry.status === 'Plan to Watch') {
+        entry.status = 'Watching';
+      }
+
+      saveData();
+      updateStats();
+      renderGrid();
+      refreshModalBadges(anime);
+      renderModalEntries(anime);
+
+      if (wtwContext && wtwContext.animeId === anime.id && wtwContext.entryIdx === entryIdx && wtwContext.epNum === epNum) {
+        openWhereToWatchModal(entryIdx, epNum);
+      }
+    }
+
+    function markUpToEpisodeWatched(entryIdx, epNum) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || !anime.entries[entryIdx]) return;
+      const entry = anime.entries[entryIdx];
+      const total = getEntryTotalUnits(entry);
+      if (total <= 0) return;
+
+      const watchedSet = new Set(Array.isArray(entry.watchedEpisodeList) ? entry.watchedEpisodeList : []);
+      for (let i = 1; i <= Math.min(total, epNum); i++) {
+        watchedSet.add(i);
+      }
+      entry.watchedEpisodeList = Array.from(watchedSet).sort((a, b) => a - b);
+      entry.watchedEpisodes = entry.watchedEpisodeList.length;
+      entry.status = entry.watchedEpisodes === total ? 'Completed' : 'Watching';
+
+      saveData();
+      updateStats();
+      renderGrid();
+      refreshModalBadges(anime);
+      renderModalEntries(anime);
+
+      const isMovie = (entry.type || '').toLowerCase().includes('movie');
+      showToast(isMovie
+        ? (total > 1 ? `Marked Movies 1–${epNum} watched` : 'Marked movie watched')
+        : `Marked Episodes 1–${epNum} watched`);
+      if (wtwContext && wtwContext.animeId === anime.id && wtwContext.entryIdx === entryIdx) {
+        openWhereToWatchModal(entryIdx, epNum);
+      }
+    }
+
+    function markAllEntryEpisodes(entryIdx, markAll) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || !anime.entries[entryIdx]) return;
+      const entry = anime.entries[entryIdx];
+      const total = getEntryTotalUnits(entry);
+      if (total <= 0) return;
+
+      if (markAll) {
+        syncEntryEpisodeListFromCount(entry, total, total);
+        entry.status = 'Completed';
+      } else {
+        syncEntryEpisodeListFromCount(entry, 0, total);
+        if (entry.status === 'Completed') entry.status = 'Plan to Watch';
+      }
+
+      saveData();
+      updateStats();
+      renderGrid();
+      refreshModalBadges(anime);
+      renderModalEntries(anime);
+
+      const isMovie = (entry.type || '').toLowerCase().includes('movie');
+      showToast(markAll
+        ? (isMovie ? 'Marked movie watched' : `Marked all ${total} episodes watched`)
+        : (isMovie ? 'Cleared watched movie' : 'Cleared watched episodes'));
+    }
+
+    // =========================================================================
+    // WHERE TO WATCH IN INDIA MODAL (EPISODES & MOVIES)
+    // =========================================================================
+    function getIndiaStreamingPlatformsForAnime(anime, entry = null, entryIdx = 0) {
+      const isMovie = entry && (entry.type || '').toLowerCase().includes('movie');
+      let searchTarget = anime.searchTitle || anime.title;
+
+      if (isMovie && entry.title) {
+        const cleanMovieTitle = entry.title
+          .replace(/^Movie\s*\d+\s*:\s*/i, '')
+          .replace(/\(\d{4}.*?\)/g, '')
+          .replace(/\(Upcoming\)/gi, '')
+          .trim();
+        if (cleanMovieTitle) {
+          searchTarget = cleanMovieTitle;
+        }
+      }
+
+      const movieOverrideKey = `${anime.id}:${entryIdx}`;
+      const mapped = (isMovie && MOVIE_ENTRY_INDIA_MAP[movieOverrideKey])
+        ? MOVIE_ENTRY_INDIA_MAP[movieOverrideKey]
+        : (ANIME_INDIA_STREAMING_MAP[anime.id] || [
+            { key: 'crunchyroll', note: isMovie ? 'Check Movie Availability in India' : 'Check Availability in India' },
+            { key: 'netflix', note: isMovie ? 'Check Movie Catalog in India' : 'Check India Catalog' },
+            { key: 'prime', note: isMovie ? 'Check Movie Catalog in India' : 'Check India Catalog' }
+          ]);
+
+      return mapped.map(item => {
+        const meta = INDIA_STREAMING_PLATFORMS[item.key];
+        if (!meta) return null;
+        return {
+          key: item.key,
+          name: meta.name,
+          badge: meta.badge,
+          colorClass: meta.colorClass,
+          note: item.note,
+          url: meta.url(searchTarget),
+          isLiveVerified: false
+        };
+      }).filter(Boolean);
+    }
+
+    async function enrichIndiaStreamingWithAniList(anime, basePlatforms, entry = null, isMovie = false) {
+      const statusEl = document.getElementById('wtwLiveStatus');
+      const listEl = document.getElementById('wtwPlatformsList');
+      if (!statusEl || !listEl) return;
+
+      statusEl.textContent = 'Checking live India links...';
+
+      let queryTitle = anime.searchTitle || anime.title;
+      if (isMovie && entry && entry.title) {
+        const cleanMovieTitle = entry.title
+          .replace(/^Movie\s*\d+\s*:\s*/i, '')
+          .replace(/\(\d{4}.*?\)/g, '')
+          .replace(/\(Upcoming\)/gi, '')
+          .trim();
+        if (cleanMovieTitle && !/Movies?\s*\d+\s*[–-]\s*\d+/i.test(cleanMovieTitle)) {
+          queryTitle = cleanMovieTitle;
+        }
+      }
+
+      const q = queryTitle.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      const formatFilter = isMovie ? ', format_in: [MOVIE, OVA, SPECIAL]' : '';
+      const data = await postAniListGraphQL(`query {
+        Media(search: "${q}", type: ANIME${formatFilter}, sort: POPULARITY_DESC) {
+          externalLinks {
+            site
+            url
+            type
+          }
+        }
+      }`);
+
+      if (!wtwContext || wtwContext.animeId !== anime.id) return;
+
+      const links = data?.Media?.externalLinks || [];
+      const indiaValidLinks = links.filter(link => {
+        if (!link || link.type !== 'STREAMING' || !link.site || !link.url) return false;
+        const siteLower = link.site.toLowerCase();
+        const urlLower = link.url.toLowerCase();
+        if (NON_INDIA_PLATFORM_BLOCKLIST.some(blocked => siteLower.includes(blocked) || urlLower.includes(blocked))) {
+          return false;
+        }
+        return INDIA_ALLOWED_SITE_KEYWORDS.some(allowed => siteLower.includes(allowed) || urlLower.includes(allowed));
+      });
+
+      const merged = [...basePlatforms];
+      indiaValidLinks.forEach(link => {
+        const s = link.site.toLowerCase();
+        let matchedKey = null;
+        if (s.includes('crunchyroll')) matchedKey = 'crunchyroll';
+        else if (s.includes('netflix')) matchedKey = 'netflix';
+        else if (s.includes('prime') || s.includes('amazon')) matchedKey = 'prime';
+        else if (s.includes('hotstar')) matchedKey = 'hotstar';
+        else if (s.includes('youtube') && s.includes('muse')) matchedKey = 'muse';
+        else if (s.includes('youtube') && s.includes('ani-one')) matchedKey = 'anione';
+        else if (s.includes('animax')) matchedKey = 'animax';
+        else if (s.includes('zee5')) matchedKey = 'zee5';
+
+        if (matchedKey) {
+          const existing = merged.find(p => p.key === matchedKey);
+          if (existing) {
+            existing.url = link.url;
+            existing.isLiveVerified = true;
+          }
         }
       });
+
+      statusEl.textContent = '🇮🇳 India Catalog Verified';
+      renderIndiaPlatformCards(merged);
     }
 
-    function toggleArcExpansion(key) {
-      if (expandedArcKeys.has(key)) {
-        expandedArcKeys.delete(key);
-      } else {
-        expandedArcKeys.add(key);
+    function renderIndiaPlatformCards(platforms) {
+      const listEl = document.getElementById('wtwPlatformsList');
+      if (!listEl) return;
+
+      listEl.innerHTML = platforms.map(p => `
+        <a
+          href="${escapeHtml(p.url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group rounded-2xl glass-chip bg-pearl-100/80 dark:bg-white/[0.05] hover:bg-coral-500/15 border border-black/10 dark:border-pearl-100/15 hover:border-coral-500/60 p-3 flex items-center justify-between gap-2.5 transition"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-9 h-9 rounded-xl border ${p.colorClass} flex items-center justify-center text-xs font-black shrink-0">
+              ${escapeHtml(p.badge)}
+            </span>
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-black dark:text-pearl-100 group-hover:text-coral-400 truncate flex items-center gap-1.5">
+                <span>${escapeHtml(p.name)}</span>
+              </div>
+              <div class="text-[11px] text-black/60 dark:text-pearl-100/60 truncate">
+                ${escapeHtml(p.note)}
+              </div>
+            </div>
+          </div>
+          <span class="px-2 py-1 rounded-lg bg-coral-500/20 group-hover:bg-coral-500 text-coral-400 group-hover:text-pearl-100 text-[11px] font-bold shrink-0 transition">
+            Watch ↗
+          </span>
+        </a>
+      `).join('');
+    }
+
+    function openWhereToWatchModal(entryIdx, epNum = 1) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime) return;
+      const entry = anime.entries?.[entryIdx] || anime.entries?.[0];
+      const safeIdx = anime.entries?.[entryIdx] ? entryIdx : 0;
+      const total = entry ? getEntryTotalUnits(entry) : 0;
+      const isMovie = entry && (entry.type || '').toLowerCase().includes('movie');
+      const safeEp = total > 0 ? Math.min(total, Math.max(1, epNum)) : Math.max(1, epNum);
+
+      wtwContext = { animeId: anime.id, entryIdx: safeIdx, epNum: safeEp };
+
+      const headingEl = document.getElementById('wtwModalHeading');
+      const subheadingEl = document.getElementById('wtwModalSubheading');
+      const epBadgeEl = document.getElementById('wtwEpisodeBadge');
+      const seasonLabelEl = document.getElementById('wtwSeasonLabel');
+      const watchPillEl = document.getElementById('wtwWatchStatePill');
+      const arcBoxEl = document.getElementById('wtwArcBox');
+      const arcNameEl = document.getElementById('wtwArcName');
+      const quickActionsEl = document.getElementById('wtwQuickActions');
+
+      if (headingEl) headingEl.textContent = anime.title;
+      if (subheadingEl) subheadingEl.textContent = isMovie
+        ? 'Official Movie Streaming Platforms in India'
+        : 'Official Streaming Platforms in India';
+      if (epBadgeEl) {
+        if (isMovie) {
+          epBadgeEl.textContent = total > 1 ? `Movie ${safeEp}` : 'Movie';
+        } else {
+          epBadgeEl.textContent = total > 0 ? `Episode ${safeEp}` : 'Season Overview';
+        }
       }
-      const anime = animeList.find(a => a.id === activeAnimeId);
-      if (anime) renderModalEntries(anime);
-    }
+      if (seasonLabelEl) seasonLabelEl.textContent = entry ? entry.title : 'Series';
 
-    function cycleEntryStatus(idx) {
-      const anime = animeList.find(a => a.id === activeAnimeId);
-      if (!anime || !anime.entries[idx]) return;
-      const order = ['Completed', 'Rewatching', 'Watching', 'Plan to Watch'];
-      const current = anime.entries[idx].status || 'Completed';
-      const next = order[(order.indexOf(current) + 1) % order.length];
-      anime.entries[idx].status = next;
-      if (next === 'Plan to Watch') {
-        anime.entries[idx].watchedEpisodes = 0;
+      const watchedSet = new Set(Array.isArray(entry?.watchedEpisodeList) ? entry.watchedEpisodeList : []);
+      const isWatched = total > 0 && watchedSet.has(safeEp);
+
+      if (watchPillEl) {
+        if (total > 0) {
+          watchPillEl.textContent = isWatched ? '✓ Watched' : 'Unwatched';
+          watchPillEl.className = isWatched
+            ? 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+            : 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-pearl-200/80 dark:bg-white/[0.07] text-black/75 dark:text-pearl-100/75 border border-black/10 dark:border-pearl-100/15';
+        } else {
+          watchPillEl.textContent = entry?.status || 'Tracked';
+          watchPillEl.className = 'px-2 py-0.5 rounded-md text-[11px] font-bold bg-coral-500/20 text-coral-400 border border-coral-500/40';
+        }
       }
-      saveData();
-      updateStats();
-      renderGrid();
-      refreshDetailModalView(anime.id, false);
-    }
 
-    function markEntryAllWatched(idx) {
-      const anime = animeList.find(a => a.id === activeAnimeId);
-      if (!anime || !anime.entries[idx]) return;
-      const entry = anime.entries[idx];
-      const total = getEntryTotalUnits(entry);
-      if (total > 0) entry.watchedEpisodes = total;
-      entry.status = 'Completed';
-      if (Array.isArray(entry.arcs)) {
-        entry.completedArcs = [...entry.arcs];
+      const arcMatch = (!isMovie && entry && total > 0) ? getArcForEpisode(entry, safeEp) : '';
+      if (arcBoxEl && arcNameEl) {
+        if (arcMatch) {
+          arcNameEl.textContent = arcMatch;
+          arcBoxEl.classList.remove('hidden');
+        } else {
+          arcBoxEl.classList.add('hidden');
+        }
       }
-      saveData();
-      updateStats();
-      renderGrid();
-      refreshDetailModalView(anime.id, false);
-      showToast(`Completed ${entry.title}`);
+
+      if (quickActionsEl) {
+        if (entry && total > 0) {
+          const singleLabel = isMovie
+            ? (total > 1 ? `Movie ${safeEp}` : 'Movie')
+            : `Ep ${safeEp}`;
+          quickActionsEl.innerHTML = `
+            <button type="button" onclick="toggleEpisodeWatchedState(${safeIdx}, ${safeEp})" class="px-3 py-1.5 rounded-xl ${isWatched ? 'bg-white/[0.08] border border-pearl-100/15 text-pearl-100' : 'bg-coral-500 hover:bg-coral-600 border border-pearl-100/20 text-pearl-100'} text-xs font-bold transition">
+              ${isWatched ? `↺ Mark ${singleLabel} Unwatched` : `✓ Mark ${singleLabel} Watched`}
+            </button>
+            ${safeEp > 1 ? `
+              <button type="button" onclick="markUpToEpisodeWatched(${safeIdx}, ${safeEp})" class="px-3 py-1.5 rounded-xl glass-chip bg-white/[0.06] hover:bg-coral-500/20 border border-pearl-100/15 text-xs font-semibold text-pearl-100 transition">
+                ${isMovie ? `✓ Mark Movies 1–${safeEp} Watched` : `✓ Mark Ep 1–${safeEp} Watched`}
+              </button>
+            ` : ''}
+          `;
+        } else {
+          quickActionsEl.innerHTML = '';
+        }
+      }
+
+      const basePlatforms = getIndiaStreamingPlatformsForAnime(anime, entry, safeIdx);
+      renderIndiaPlatformCards(basePlatforms);
+
+      document.getElementById('whereToWatchModal').classList.remove('hidden');
+      syncBodyScrollLock();
+
+      enrichIndiaStreamingWithAniList(anime, basePlatforms, entry, isMovie);
     }
 
-    function toggleArcCompleted(idx, encodedArc) {
+    function closeWhereToWatchModal() {
+      document.getElementById('whereToWatchModal').classList.add('hidden');
+      wtwContext = null;
+      syncBodyScrollLock();
+    }
+
+    function renderModalEntries(anime) {
+      const stack = document.getElementById('entriesStack');
+      const allEntries = anime.entries || [];
+      const fallbackPoster = anime.customPoster || posterCache[anime.id] || '';
+
+      const indexedEntries = allEntries
+        .map((entry, idx) => ({ entry, idx }))
+        .filter(({ entry }) => {
+          const isMovie = (entry.type || '').toLowerCase().includes('movie');
+          if (currentModalEntryTab === 'seasons') return !isMovie;
+          if (currentModalEntryTab === 'movies') return isMovie;
+          return true;
+        });
+
+      document.getElementById('modalEntriesCountBadge').textContent = indexedEntries.length;
+
+      if (indexedEntries.length === 0) {
+        stack.innerHTML = `
+          <div class="rounded-2xl glass-chip bg-white/[0.03] border border-dashed border-pearl-100/20 p-6 text-center text-xs text-pearl-100/60">
+            No entries in this filter. Click "+ Add Entry" above to add a season or movie.
+          </div>
+        `;
+        return;
+      }
+
+      stack.innerHTML = indexedEntries.map(({ entry, idx }) => {
+        const isMovie = (entry.type || '').toLowerCase().includes('movie');
+        const isEditing = editingEntryIndex === idx;
+        const entryArt = entry.customPoster || entryArtCache[`${anime.id}_entry_${idx}`] || fallbackPoster;
+        const status = entry.status || 'Completed';
+
+        const totalUnits = getEntryTotalUnits(entry);
+        const watchedSet = new Set(Array.isArray(entry.watchedEpisodeList) ? entry.watchedEpisodeList : []);
+        const currentWatched = totalUnits > 0
+          ? (Array.isArray(entry.watchedEpisodeList) ? watchedSet.size : Math.min(totalUnits, Math.max(0, entry.watchedEpisodes ?? totalUnits)))
+          : 0;
+        const entryPct = totalUnits > 0 ? Math.min(100, Math.round((currentWatched / totalUnits) * 100)) : 100;
+
+        const arcs = Array.isArray(entry.arcs) ? entry.arcs : [];
+        const completedArcs = new Set(Array.isArray(entry.completedArcs) ? entry.completedArcs : []);
+        const drawerKey = `${anime.id}:${idx}`;
+        const isEpGridOpen = expandedEpisodeGridKeys.has(drawerKey);
+
+        const defaultVisibleEps = 30;
+        const hasMoreEps = totalUnits > defaultVisibleEps;
+        const visibleEpLimit = isEpGridOpen ? totalUnits : Math.min(totalUnits, defaultVisibleEps);
+
+        if (isEditing) {
+          return `
+            <div class="rounded-2xl glass-panel bg-pearl-100/85 dark:bg-white/[0.06] border border-coral-500/60 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-coral-400">Editing Entry #${idx + 1}</span>
+                <button onclick="cancelEditEntry()" class="text-xs text-pearl-100/60 hover:text-coral-500">✕</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <div class="sm:col-span-3">
+                  <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Type</label>
+                  <select id="editEntryType-${idx}" class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100">
+                    <option value="Season" ${entry.type === 'Season' ? 'selected' : ''} class="bg-black">Season</option>
+                    <option value="Movie" ${entry.type === 'Movie' ? 'selected' : ''} class="bg-black">Movie</option>
+                    <option value="OVA / Special" ${entry.type === 'OVA / Special' ? 'selected' : ''} class="bg-black">OVA / Special</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-5">
+                  <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Title</label>
+                  <input id="editEntryTitle-${idx}" type="text" value="${escapeHtml(entry.title)}" class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Episodes</label>
+                  <input id="editEntryEpisodes-${idx}" type="text" value="${escapeHtml(entry.episodes)}" class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">IMDb</label>
+                  <input id="editEntryImdb-${idx}" type="text" value="${escapeHtml(entry.imdb)}" class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                <div class="sm:col-span-8">
+                  <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Season / Movie Poster URL</label>
+                  <input id="editEntryPoster-${idx}" type="url" value="${escapeHtml(entry.customPoster || '')}" placeholder="https://... (leave blank for auto-fetched poster)" class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="w-full cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-coral-500/20 border border-pearl-100/15 text-xs font-semibold text-pearl-100 transition">
+                    <span>🖼️ Upload Art</span>
+                    <input type="file" accept="image/*" onchange="handleEntryImageUpload(event, 'editEntryPoster-${idx}')" class="hidden" />
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Story Arcs (Comma-separated)</label>
+                <input id="editEntryArcs-${idx}" type="text" value="${escapeHtml(arcs.join(', '))}" placeholder="e.g. Chunin Exams (Ep 20–67), Konoha Crush (Ep 68–80)" class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-pearl-100/65 mb-1">Plot Summary</label>
+                <textarea id="editEntrySummary-${idx}" rows="2" class="w-full px-3 py-1.5 rounded-xl bg-black/60 border border-pearl-100/15 text-xs sm:text-sm text-pearl-100">${escapeHtml(entry.summary || '')}</textarea>
+              </div>
+              <div class="flex justify-between items-center pt-1">
+                <button onclick="deleteEntry(${idx})" class="text-xs font-bold text-coral-400 hover:underline">Delete Entry</button>
+                <div class="flex gap-2">
+                  <button onclick="cancelEditEntry()" class="px-3 py-1.5 rounded-xl bg-white/[0.08] border border-pearl-100/15 text-xs font-semibold text-pearl-100">Cancel</button>
+                  <button onclick="saveEditedEntry(${idx})" class="px-4 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 border border-pearl-100/20 text-xs font-bold text-pearl-100">Save</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-2xl glass-panel bg-pearl-100/75 dark:bg-white/[0.04] border border-black/10 dark:border-pearl-100/15 hover:border-coral-500/45 p-3.5 sm:p-4 flex gap-3.5 sm:gap-4 transition group">
+            <!-- Dedicated Season / Movie Poster -->
+            <div class="relative w-16 sm:w-20 aspect-[2/3] rounded-xl overflow-hidden bg-black border border-pearl-100/15 shrink-0 shadow-md">
+              ${entryArt ? `
+                <img
+                  src="${escapeHtml(entryArt)}"
+                  alt="${escapeHtml(entry.title)}"
+                  loading="lazy"
+                  onerror="this.style.display='none';"
+                  class="w-full h-full object-cover"
+                />
+              ` : `
+                <div class="w-full h-full flex items-center justify-center text-lg bg-black text-pearl-100/60">
+                  ${isMovie ? '🎞️' : '📺'}
+                </div>
+              `}
+              <button
+                type="button"
+                onclick="openCoverPickerModal(${idx})"
+                title="Change Season / Movie Cover"
+                class="absolute inset-0 bg-black/75 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-[10px] font-bold text-pearl-100 transition"
+              >
+                <span class="text-sm mb-0.5">🖼️</span>
+                <span>Cover</span>
+              </button>
+            </div>
+
+            <!-- Entry Details & Plot Summary -->
+            <div class="flex-1 min-w-0 space-y-2">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${
+                      isMovie
+                        ? 'bg-coral-500/20 text-coral-400 border border-coral-500/40'
+                        : 'bg-white/[0.08] text-pearl-100 border border-pearl-100/15'
+                    }">
+                      ${escapeHtml(entry.type)}
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md glass-chip bg-black/50 text-pearl-100/90 border border-pearl-100/15 text-[11px] font-semibold">
+                      ${escapeHtml(entry.episodes)}
+                    </span>
+                    ${entry.imdb && entry.imdb !== 'N/A' ? `
+                      <span class="px-2 py-0.5 rounded-md bg-imdb-500/15 text-imdb-500 border border-imdb-500/40 text-[11px] font-extrabold">
+                        ★ ${escapeHtml(entry.imdb)}
+                      </span>
+                    ` : ''}
+                  </div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-black dark:text-pearl-100 leading-snug">
+                    ${escapeHtml(entry.title)}
+                  </h4>
+                </div>
+
+                <!-- Rewatch Status & Edit Controls -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <select
+                    onchange="updateEntryStatus(${idx}, this.value)"
+                    aria-label="Watch status"
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer focus:outline-none ${
+                      status === 'Rewatching'
+                        ? 'bg-coral-500/20 text-coral-400 border-coral-500/45'
+                        : status === 'Watching'
+                        ? 'bg-pearl-100/20 text-pearl-100 border-pearl-100/35'
+                        : 'bg-white/[0.06] text-pearl-100/80 border-pearl-100/15'
+                    }"
+                  >
+                    <option value="Completed" ${status === 'Completed' ? 'selected' : ''} class="bg-black text-pearl-100">Completed</option>
+                    <option value="Rewatching" ${status === 'Rewatching' ? 'selected' : ''} class="bg-black text-pearl-100">↻ Rewatching</option>
+                    <option value="Watching" ${status === 'Watching' ? 'selected' : ''} class="bg-black text-pearl-100">▶ Watching</option>
+                    <option value="Plan to Watch" ${status === 'Plan to Watch' ? 'selected' : ''} class="bg-black text-pearl-100">Plan to Watch</option>
+                  </select>
+
+                  <button
+                    onclick="openCoverPickerModal(${idx})"
+                    title="Pick Official Poster"
+                    class="px-2 py-1 rounded-lg glass-chip bg-white/[0.06] hover:bg-coral-500/20 text-pearl-100/80 hover:text-pearl-100 border border-pearl-100/15 text-[11px] font-semibold transition"
+                  >
+                    🖼️
+                  </button>
+
+                  <button
+                    onclick="startEditEntry(${idx})"
+                    title="Edit entry"
+                    class="px-2 py-1 rounded-lg glass-chip bg-white/[0.06] hover:bg-coral-500/20 text-pearl-100/80 hover:text-pearl-100 border border-pearl-100/15 text-[11px] font-semibold transition"
+                  >
+                    Edit
+                  </button>
+                </div>
+              </div>
+
+              <!-- Plot Summary -->
+              ${entry.summary ? `
+                <p class="text-xs sm:text-[13px] text-black/75 dark:text-pearl-100/75 leading-relaxed">
+                  ${escapeHtml(entry.summary)}
+                </p>
+              ` : ''}
+
+              <!-- Interactive Episode Grid (Seasons) OR Movie Watch Tiles (Movies) -->
+              ${totalUnits > 0 ? `
+                <div class="pt-1.5 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-pearl-100/80">${isMovie ? 'Movie Watch & India Stream:' : 'Episode Progress:'}</span>
+                      <span class="font-extrabold text-coral-400">${currentWatched} / ${totalUnits} (${entryPct}%)</span>
+                      ${!isMovie ? `<span class="text-[10px] text-pearl-100/45 hidden sm:inline">• Click any episode to watch in India</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onclick="openWhereToWatchModal(${idx}, 1)"
+                        class="px-2.5 py-0.5 rounded-md bg-coral-500/20 hover:bg-coral-500 border border-coral-500/45 text-coral-400 hover:text-pearl-100 font-bold text-[10px] transition"
+                      >
+                        🇮🇳 Where to Watch (India)
+                      </button>
+                      <button
+                        type="button"
+                        onclick="markAllEntryEpisodes(${idx}, true)"
+                        title="${isMovie ? 'Mark movie watched' : 'Mark all episodes watched'}"
+                        class="px-2 py-0.5 rounded-md bg-white/[0.06] hover:bg-coral-500/25 border border-pearl-100/15 text-pearl-100/80 hover:text-pearl-100 font-bold text-[10px] transition"
+                      >
+                        ${isMovie ? '✓ Mark Watched' : '✓ All'}
+                      </button>
+                      <button
+                        type="button"
+                        onclick="markAllEntryEpisodes(${idx}, false)"
+                        title="${isMovie ? 'Clear watched status' : 'Clear all watched episodes'}"
+                        class="px-2 py-0.5 rounded-md bg-white/[0.06] hover:bg-white/[0.14] border border-pearl-100/15 text-pearl-100/70 hover:text-pearl-100 font-bold text-[10px] transition"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Progress Track -->
+                  <div class="w-full h-1.5 rounded-full bg-black/60 border border-pearl-100/10 overflow-hidden">
+                    <div class="h-full bg-coral-500 transition-all duration-200" style="width: ${entryPct}%"></div>
+                  </div>
+
+                  ${isMovie ? `
+                    <!-- Clickable Movie Tile(s) -> Opens Where to Watch in India Modal -->
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                      ${Array.from({ length: totalUnits }, (_, mIdx) => {
+                        const movieNum = mIdx + 1;
+                        const isWatched = watchedSet.has(movieNum);
+                        const label = totalUnits > 1 ? `🎬 Movie ${movieNum}` : '🎬 Watch Movie in India';
+                        return `
+                          <button
+                            type="button"
+                            onclick="handleEpisodeTileClick(${idx}, ${movieNum})"
+                            title="Click to see where to watch in India"
+                            class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition flex items-center gap-1.5 ${
+                              isWatched
+                                ? 'bg-coral-500/25 border-coral-500/60 text-coral-300 hover:bg-coral-500 hover:text-pearl-100 shadow-sm shadow-coral-500/20'
+                                : 'bg-white/[0.06] border-pearl-100/20 text-pearl-100/90 hover:border-coral-500/65 hover:text-coral-400'
+                            }"
+                          >
+                            <span>${label}</span>
+                            ${isWatched ? '<span class="text-[10px] opacity-90">✓</span>' : ''}
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+                  ` : `
+                    <!-- Numbered Episode Grid (Click any episode -> opens Where to Watch in India Modal) -->
+                    <div class="flex flex-wrap gap-1 pt-0.5">
+                      ${Array.from({ length: visibleEpLimit }, (_, epIdx) => {
+                        const epNum = epIdx + 1;
+                        const isWatched = watchedSet.has(epNum);
+                        return `
+                          <button
+                            type="button"
+                            onclick="handleEpisodeTileClick(${idx}, ${epNum})"
+                            title="Episode ${epNum} — Click to see where to watch in India"
+                            class="min-w-[2rem] h-7 px-1.5 rounded-lg text-[11px] font-extrabold border transition flex items-center justify-center ${
+                              isWatched
+                                ? 'bg-coral-500/25 border-coral-500/55 text-coral-300 hover:bg-coral-500 hover:text-pearl-100 shadow-sm shadow-coral-500/20'
+                                : 'bg-white/[0.04] border-pearl-100/12 text-pearl-100/70 hover:border-coral-500/55 hover:text-pearl-100'
+                            }"
+                          >
+                            ${epNum}
+                          </button>
+                        `;
+                      }).join('')}
+                      ${hasMoreEps ? `
+                        <button
+                          type="button"
+                          onclick="toggleEpisodeGridDrawer('${drawerKey}')"
+                          class="px-2.5 h-7 rounded-lg text-[11px] font-bold bg-white/[0.08] hover:bg-coral-500/25 border border-pearl-100/15 text-coral-400 transition"
+                        >
+                          ${isEpGridOpen ? '▲ Collapse' : `▼ Show All ${totalUnits} Eps`}
+                        </button>
+                      ` : ''}
+                    </div>
+                  `}
+                </div>
+              ` : `
+                <div class="pt-1 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="openWhereToWatchModal(${idx}, 1)"
+                    class="px-2.5 py-1 rounded-lg bg-coral-500/20 hover:bg-coral-500 border border-coral-500/45 text-coral-400 hover:text-pearl-100 font-bold text-[11px] transition"
+                  >
+                    🇮🇳 Where to Watch (India)
+                  </button>
+                </div>
+              `}
+
+              <!-- Story Arcs Checklist Displayed Inline -->
+              ${arcs.length > 0 ? `
+                <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-coral-400 mr-0.5">ARCS:</span>
+                  ${arcs.map((arc, arcIdx) => {
+                    const isDone = completedArcs.has(arc);
+                    return `
+                      <button
+                        type="button"
+                        onclick="toggleArcCompletion(${idx}, ${arcIdx})"
+                        title="Toggle arc completion"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition flex items-center gap-1.5 ${
+                          isDone
+                            ? 'bg-coral-500/20 border-coral-500/50 text-coral-300'
+                            : 'bg-white/[0.04] border-pearl-100/15 text-pearl-100/80 hover:border-coral-500/45 hover:text-pearl-100'
+                        }"
+                      >
+                        <span>${isDone ? '✓' : '○'}</span>
+                        <span>${escapeHtml(arc)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleArcCompletion(entryIdx, arcIdx) {
       const anime = animeList.find(a => a.id === activeAnimeId);
-      if (!anime || !anime.entries[idx]) return;
-      const arcName = decodeURIComponent(encodedArc || '');
-      const entry = anime.entries[idx];
+      if (!anime || !anime.entries[entryIdx]) return;
+      const entry = anime.entries[entryIdx];
+      const arcName = entry.arcs?.[arcIdx];
+      if (!arcName) return;
+
       if (!Array.isArray(entry.completedArcs)) entry.completedArcs = [];
       const pos = entry.completedArcs.indexOf(arcName);
       if (pos >= 0) {
@@ -2517,307 +3940,27 @@
       renderModalEntries(anime);
     }
 
-    function moveEntryOrder(idx, delta) {
+    function updateEntryStatus(entryIdx, newStatus) {
       const anime = animeList.find(a => a.id === activeAnimeId);
-      if (!anime || !Array.isArray(anime.entries)) return;
-      const targetIdx = idx + delta;
-      if (targetIdx < 0 || targetIdx >= anime.entries.length) return;
-      const temp = anime.entries[idx];
-      anime.entries[idx] = anime.entries[targetIdx];
-      anime.entries[targetIdx] = temp;
-      clearEntryArtCacheForAnime(anime.id);
-      saveData();
-      renderGrid();
-      refreshDetailModalView(anime.id, true);
-    }
+      if (!anime || !anime.entries[entryIdx]) return;
+      const entry = anime.entries[entryIdx];
+      entry.status = newStatus;
 
-    function adjustEntryWatched(idx, delta) {
-      const anime = animeList.find(a => a.id === activeAnimeId);
-      if (!anime || !anime.entries[idx]) return;
-      const entry = anime.entries[idx];
       const total = getEntryTotalUnits(entry);
-      const currentWatched = typeof entry.watchedEpisodes === 'number' ? entry.watchedEpisodes : (total > 0 ? total : 0);
-      const nextWatched = total > 0
-        ? Math.min(total, Math.max(0, currentWatched + delta))
-        : Math.max(0, currentWatched + delta);
-
-      entry.watchedEpisodes = nextWatched;
-      if (total > 0 && nextWatched < total && (entry.status || 'Completed') === 'Completed') {
-        entry.status = 'Watching';
-      } else if (total > 0 && nextWatched === total && entry.status === 'Watching') {
-        entry.status = 'Completed';
-      }
-
-      saveData();
-      updateStats();
-      renderGrid();
-      refreshDetailModalView(anime.id, false);
-    }
-
-    function setEntryWatchedExact(idx, rawValue) {
-      const anime = animeList.find(a => a.id === activeAnimeId);
-      if (!anime || !anime.entries[idx]) return;
-      const parsed = parseInt(rawValue, 10);
-      if (isNaN(parsed)) return;
-      const entry = anime.entries[idx];
-      const total = getEntryTotalUnits(entry);
-      const clamped = total > 0 ? Math.min(total, Math.max(0, parsed)) : Math.max(0, parsed);
-      entry.watchedEpisodes = clamped;
-      saveData();
-      updateStats();
-      renderGrid();
-      refreshDetailModalView(anime.id, false);
-    }
-
-    function renderModalEntries(anime) {
-      const container = document.getElementById('entriesStack');
-      const countBadge = document.getElementById('modalEntriesCountBadge');
-      const allEntries = anime.entries || [];
-      countBadge.textContent = allEntries.length;
-
-      const filteredWithIdx = allEntries
-        .map((entry, idx) => ({ entry, idx }))
-        .filter(({ entry }) => {
-          const isMovie = (entry.type || '').toLowerCase().includes('movie');
-          if (currentModalEntryTab === 'seasons') return !isMovie;
-          if (currentModalEntryTab === 'movies') return isMovie;
-          return true;
-        });
-
-      if (filteredWithIdx.length === 0) {
-        container.innerHTML = `
-          <div class="rounded-2xl glass-chip bg-pearl-100/60 dark:bg-white/[0.03] border border-dashed border-black/15 dark:border-pearl-100/15 p-8 text-center text-xs text-black/60 dark:text-pearl-100/60">
-            No ${currentModalEntryTab === 'all' ? 'entries' : currentModalEntryTab} listed yet. Click <strong>+ Add Entry</strong> above to add one.
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filteredWithIdx.map(({ entry, idx }) => {
-        const isEditing = editingEntryIndex === idx;
-        const isMovie = (entry.type || '').toLowerCase().includes('movie');
-        const artUrl = entry.customPoster || entryArtCache[`${anime.id}_entry_${idx}`] || anime.customPoster || posterCache[anime.id] || '';
-        const arcs = Array.isArray(entry.arcs) ? entry.arcs : [];
-        const arcExpandKey = `${anime.id}:${idx}`;
-        const isArcsExpanded = expandedArcKeys.has(arcExpandKey);
-        const visibleArcs = isArcsExpanded ? arcs : arcs.slice(0, 5);
-        const hiddenArcCount = arcs.length - visibleArcs.length;
-
-        const totalUnits = getEntryTotalUnits(entry);
-        const watchedUnits = typeof entry.watchedEpisodes === 'number' ? entry.watchedEpisodes : (totalUnits > 0 ? totalUnits : 0);
-        const statusLabel = entry.status || 'Completed';
-        const unitLabel = isMovie ? (totalUnits > 1 ? 'movies' : 'movie') : 'eps';
-        const entryPct = totalUnits > 0 ? Math.min(100, Math.round((watchedUnits / totalUnits) * 100)) : 100;
-        const completedArcsSet = new Set(Array.isArray(entry.completedArcs) ? entry.completedArcs : []);
-        if (isEditing) {
-          return `
-            <div class="rounded-2xl glass-panel bg-pearl-100/85 dark:bg-white/[0.06] border border-coral-500/60 p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-coral-500">Editing Entry #${idx + 1}</span>
-                <button onclick="cancelEntryEdit()" class="text-xs text-black/60 dark:text-pearl-100/60 hover:text-coral-500">✕</button>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <div class="sm:col-span-3">
-                  <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Type</label>
-                  <select id="editEntryType-${idx}" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100">
-                    <option value="Season" ${entry.type === 'Season' ? 'selected' : ''} class="bg-pearl-100 dark:bg-black">Season</option>
-                    <option value="Movie" ${entry.type === 'Movie' ? 'selected' : ''} class="bg-pearl-100 dark:bg-black">Movie</option>
-                    <option value="OVA / Special" ${entry.type === 'OVA / Special' ? 'selected' : ''} class="bg-pearl-100 dark:bg-black">OVA / Special</option>
-                  </select>
-                </div>
-                <div class="sm:col-span-5">
-                  <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Title</label>
-                  <input id="editEntryTitle-${idx}" type="text" value="${escapeHtml(entry.title)}" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Episodes</label>
-                  <input id="editEntryEpisodes-${idx}" type="text" value="${escapeHtml(entry.episodes || '')}" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">IMDb</label>
-                  <input id="editEntryImdb-${idx}" type="text" value="${escapeHtml(entry.imdb || '')}" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100" />
-                </div>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-                <div class="sm:col-span-8">
-                  <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Custom Poster URL</label>
-                  <input id="editEntryPoster-${idx}" type="url" value="${escapeHtml(entry.customPoster || '')}" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100" />
-                </div>
-                <div class="sm:col-span-4">
-                  <label class="w-full cursor-pointer inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-pearl-200/80 dark:bg-white/[0.08] hover:bg-coral-500/20 border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100 transition">
-                    <span>🖼️ Upload Art</span>
-                    <input type="file" accept="image/*" onchange="handleEntryImageUpload(event, 'editEntryPoster-${idx}')" class="hidden" />
-                  </label>
-                </div>
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Story Arcs Covered (Comma-separated)</label>
-                <input id="editEntryArcs-${idx}" type="text" value="${escapeHtml(arcs.join(', '))}" placeholder="e.g. Land of Waves (Ep 1–19), Chunin Exams (Ep 20–67)" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-black/65 dark:text-pearl-100/65 mb-1">Plot Summary</label>
-                <textarea id="editEntrySummary-${idx}" rows="2" class="w-full px-3 py-2 rounded-xl bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-xs sm:text-sm text-black dark:text-pearl-100">${escapeHtml(entry.summary || '')}</textarea>
-              </div>
-              <div class="flex justify-end gap-2">
-                <button onclick="cancelEntryEdit()" class="px-3.5 py-1.5 rounded-xl bg-pearl-200/80 dark:bg-white/[0.08] hover:opacity-90 border border-black/15 dark:border-pearl-100/15 text-xs font-semibold text-black dark:text-pearl-100">Cancel</button>
-                <button onclick="saveEntryEdit(${idx})" class="px-4 py-1.5 rounded-xl bg-coral-500 hover:bg-coral-600 border border-pearl-100/20 text-pearl-100 text-xs font-bold">Save Changes</button>
-              </div>
-            </div>
-          `;
+      if (total > 0) {
+        if (newStatus === 'Completed') {
+          syncEntryEpisodeListFromCount(entry, total, total);
+        } else if (newStatus === 'Plan to Watch') {
+          syncEntryEpisodeListFromCount(entry, 0, total);
         }
+      }
 
-        return `
-          <div class="rounded-2xl glass-panel bg-pearl-100/75 dark:bg-white/[0.04] hover:bg-pearl-100/90 dark:hover:bg-white/[0.06] border border-black/10 dark:border-pearl-100/14 p-3.5 sm:p-4 flex gap-3.5 sm:gap-4 transition">
-            <!-- Entry Poster Thumbnail with Quick Cover Picker -->
-            <div class="w-16 sm:w-20 shrink-0 space-y-1.5">
-              <div onclick="openCoverPickerModal(${idx})" title="Click to choose official season/movie cover" class="cursor-pointer group/art relative aspect-[2/3] rounded-xl overflow-hidden bg-black border border-black/15 dark:border-pearl-100/15 hover:border-coral-500 shadow-md">
-                ${artUrl ? `<img src="${escapeHtml(artUrl)}" alt="${escapeHtml(entry.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />` : ''}
-                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover/art:opacity-100 flex items-center justify-center text-[10px] font-bold text-pearl-100 transition">
-                  🖼️ Cover
-                </div>
-              </div>
-            </div>
-
-            <!-- Entry Details -->
-            <div class="flex-1 min-w-0 space-y-2">
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div class="space-y-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider ${
-                      isMovie
-                        ? 'bg-pearl-200/90 dark:bg-white/[0.1] text-black dark:text-pearl-100 border border-black/15 dark:border-pearl-100/20'
-                        : 'bg-coral-500/20 text-coral-600 dark:text-coral-400 border border-coral-500/40'
-                    }">
-                      ${escapeHtml(entry.type || 'Season')}
-                    </span>
-                    <button
-                      type="button"
-                      onclick="cycleEntryStatus(${idx})"
-                      title="Click to cycle status (Completed / Rewatching / Watching / Plan to Watch)"
-                      class="px-2 py-0.5 rounded-md text-[10px] font-bold border transition ${
-                        statusLabel === 'Rewatching'
-                          ? 'bg-coral-500 text-pearl-100 border-coral-400'
-                          : statusLabel === 'Watching'
-                            ? 'bg-imdb-500/20 text-imdb-600 dark:text-imdb-400 border-imdb-500/40'
-                            : statusLabel === 'Plan to Watch'
-                              ? 'bg-sky-500/20 text-sky-400 border-sky-500/40'
-                              : 'bg-pearl-200/75 dark:bg-white/[0.06] text-black/75 dark:text-pearl-100/75 border-black/10 dark:border-pearl-100/15'
-                      }"
-                    >
-                      ${escapeHtml(statusLabel)}
-                    </button>
-                    ${entry.episodes ? `<span class="text-[11px] font-semibold text-black/60 dark:text-pearl-100/60">• ${escapeHtml(entry.episodes)}</span>` : ''}
-                    ${entry.imdb && entry.imdb !== 'N/A' ? `<span class="px-1.5 py-0.5 rounded-md bg-imdb-500/15 border border-imdb-500/40 text-[11px] font-extrabold text-imdb-600 dark:text-imdb-500">★ ${escapeHtml(entry.imdb)}</span>` : ''}
-                  </div>
-                  <h4 class="text-sm sm:text-base font-extrabold text-black dark:text-pearl-100 leading-snug">
-                    ${escapeHtml(entry.title)}
-                  </h4>
-                </div>
-
-                <!-- Reorder / Cover / Edit / Delete Controls -->
-                <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="moveEntryOrder(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Move up" class="px-2 py-1 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500/20 disabled:opacity-30 border border-black/10 dark:border-pearl-100/15 text-[11px] font-bold text-black dark:text-pearl-100 transition">↑</button>
-                  <button onclick="moveEntryOrder(${idx}, 1)" ${idx === allEntries.length - 1 ? 'disabled' : ''} title="Move down" class="px-2 py-1 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500/20 disabled:opacity-30 border border-black/10 dark:border-pearl-100/15 text-[11px] font-bold text-black dark:text-pearl-100 transition">↓</button>
-                  <button onclick="openCoverPickerModal(${idx})" title="Change cover art" class="px-2 py-1 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500/20 border border-black/10 dark:border-pearl-100/15 text-[11px] font-semibold text-black dark:text-pearl-100 transition">Art</button>
-                  <button onclick="startEntryEdit(${idx})" title="Edit entry" class="px-2.5 py-1 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500/20 border border-black/10 dark:border-pearl-100/15 text-[11px] font-semibold text-black dark:text-pearl-100 transition">
-                    Edit
-                  </button>
-                  <button onclick="confirmDeleteEntry(${idx})" title="Remove entry" class="px-2 py-1 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] hover:bg-coral-500 hover:text-pearl-100 border border-black/10 dark:border-pearl-100/15 text-[11px] font-bold text-black/70 dark:text-pearl-100/70 transition">
-                    ✕
-                  </button>
-                </div>
-              </div>
-
-              <!-- Episode / Movie Progress Control -->
-              ${totalUnits > 0 ? `
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-black/75 dark:text-pearl-100/75">
-                    <span>Watched:</span>
-                    <button type="button" onclick="adjustEntryWatched(${idx}, -1)" class="w-5 h-5 rounded-md bg-pearl-200/80 dark:bg-white/[0.08] hover:bg-coral-500/20 border border-black/10 dark:border-pearl-100/15 text-xs font-bold leading-none">−</button>
-                    <input
-                      type="number"
-                      min="0"
-                      max="${totalUnits}"
-                      value="${watchedUnits}"
-                      onchange="setEntryWatchedExact(${idx}, this.value)"
-                      aria-label="Watched ${unitLabel}"
-                      class="w-14 px-1.5 py-0.5 rounded-md bg-pearl-50/90 dark:bg-black/60 border border-black/15 dark:border-pearl-100/15 text-center text-[11px] font-bold text-black dark:text-pearl-100"
-                    />
-                    <span class="text-black/55 dark:text-pearl-100/55">/ ${totalUnits} ${unitLabel}</span>
-                    <button type="button" onclick="adjustEntryWatched(${idx}, 1)" class="w-5 h-5 rounded-md bg-pearl-200/80 dark:bg-white/[0.08] hover:bg-coral-500/20 border border-black/10 dark:border-pearl-100/15 text-xs font-bold leading-none">+</button>
-                    ${watchedUnits < totalUnits ? `
-                      <button type="button" onclick="markEntryAllWatched(${idx})" class="ml-1 px-2 py-0.5 rounded-md bg-coral-500/20 hover:bg-coral-500 text-coral-400 hover:text-pearl-100 border border-coral-500/40 text-[10px] font-bold transition">✓ Complete All</button>
-                    ` : ''}
-                  </div>
-                  <div class="flex items-center gap-2 flex-1 max-w-[180px]">
-                    <div class="flex-1 h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
-                      <div class="h-full bg-coral-500 transition-all duration-200" style="width: ${entryPct}%"></div>
-                    </div>
-                    <span class="text-[10px] font-bold text-black/60 dark:text-pearl-100/60 w-8 text-right">${entryPct}%</span>
-                  </div>
-                </div>
-              ` : ''}
-
-              <!-- Story Arcs Covered Interactive Checklist Pills -->
-              ${arcs.length > 0 ? `
-                <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-coral-500 mr-0.5" title="Click an arc to check/uncheck it">Arcs:</span>
-                  ${visibleArcs.map(arc => {
-                    const isChecked = completedArcsSet.has(arc);
-                    return `
-                    <span class="inline-flex items-center rounded-lg glass-chip border transition ${
-                      isChecked
-                        ? 'bg-coral-500/20 border-coral-500/50 text-pearl-100'
-                        : 'bg-pearl-200/75 dark:bg-white/[0.06] border-black/10 dark:border-pearl-100/15 text-black/85 dark:text-pearl-100/85'
-                    }">
-                      <button
-                        type="button"
-                        onclick="toggleArcCompleted(${idx}, '${encodeURIComponent(arc)}')"
-                        title="Click to toggle arc watched checkmark"
-                        class="px-2 py-0.5 text-[11px] font-medium hover:text-coral-400 transition text-left flex items-center gap-1"
-                      >
-                        <span class="text-[10px] font-black ${isChecked ? 'text-coral-400' : 'opacity-40'}">${isChecked ? '✓' : '○'}</span>
-                        <span>${escapeHtml(arc)}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onclick="searchByArcEncoded('${encodeURIComponent(arc)}')"
-                        title="Search vault for this arc"
-                        class="pr-1.5 pl-0.5 py-0.5 text-[10px] opacity-50 hover:opacity-100 hover:text-coral-400 transition"
-                      >⌕</button>
-                    </span>
-                  `;
-                  }).join('')}
-                  ${hiddenArcCount > 0 ? `
-                    <button
-                      type="button"
-                      onclick="toggleArcExpansion('${arcExpandKey}')"
-                      class="px-2 py-0.5 rounded-lg glass-chip bg-coral-500/15 hover:bg-coral-500/25 border border-coral-500/40 text-[11px] font-bold text-coral-600 dark:text-coral-400 transition"
-                    >
-                      +${hiddenArcCount} more arcs
-                    </button>
-                  ` : (isArcsExpanded && arcs.length > 5 ? `
-                    <button
-                      type="button"
-                      onclick="toggleArcExpansion('${arcExpandKey}')"
-                      class="px-2 py-0.5 rounded-lg glass-chip bg-pearl-200/75 dark:bg-white/[0.06] border border-black/10 dark:border-pearl-100/15 text-[11px] font-semibold text-black/70 dark:text-pearl-100/70 transition"
-                    >
-                      Show less
-                    </button>
-                  ` : '')}
-                </div>
-              ` : ''}
-
-              <!-- Plot Summary -->
-              ${entry.summary ? `
-                <p class="text-xs sm:text-[13px] text-black/75 dark:text-pearl-100/75 leading-relaxed">
-                  ${escapeHtml(entry.summary)}
-                </p>
-              ` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
+      saveData();
+      updateStats();
+      renderGrid();
+      refreshModalBadges(anime);
+      renderModalEntries(anime);
+      showToast(`Status: ${newStatus}`);
     }
 
     function saveGeneralNotes() {
@@ -2825,33 +3968,159 @@
       if (!anime) return;
       anime.generalNotes = document.getElementById('modalGeneralNotes').value;
       saveData();
+      renderGrid();
+    }
+
+    // =========================================================================
+    // EDITING MAIN ANIME & ENTRIES + IMAGE UPLOAD & COVER PICKER
+    // =========================================================================
+    function handleEntryImageUpload(event, targetInputId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxWidth = 360;
+          const scale = Math.min(1, maxWidth / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const inputEl = document.getElementById(targetInputId);
+          if (inputEl) {
+            inputEl.value = compressedDataUrl;
+            showToast('Custom artwork loaded — click Save to apply');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function openCoverPickerModal(entryIdx) {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || !anime.entries[entryIdx]) return;
+      coverPickerTargetIdx = entryIdx;
+      const entry = anime.entries[entryIdx];
+
+      const cleanSub = (entry.title || '')
+        .replace(/^Season\s*\d+\s*[—:-]?\s*/i, '')
+        .replace(/^Movie\s*\d+\s*:\s*/i, '')
+        .replace(/\(\d{4}.*?\)/g, '')
+        .trim();
+      const defaultQuery = cleanSub && !/^season\s*\d+$/i.test(cleanSub)
+        ? `${anime.searchTitle || anime.title} ${cleanSub.split('&')[0].trim()}`
+        : `${anime.searchTitle || anime.title} ${entry.title}`;
+
+      document.getElementById('coverPickerSubtitle').textContent = `${anime.title} — ${entry.title}`;
+      document.getElementById('coverPickerQuery').value = defaultQuery;
+      document.getElementById('coverPickerCustomUrl').value = entry.customPoster || '';
+      document.getElementById('coverPickerModal').classList.remove('hidden');
+      syncBodyScrollLock();
+      searchCoverPickerCandidates();
+    }
+
+    function closeCoverPickerModal() {
+      document.getElementById('coverPickerModal').classList.add('hidden');
+      coverPickerTargetIdx = null;
+      syncBodyScrollLock();
+    }
+
+    async function searchCoverPickerCandidates() {
+      const query = (document.getElementById('coverPickerQuery')?.value || '').trim();
+      const resultsBox = document.getElementById('coverPickerResults');
+      if (!query || !resultsBox) return;
+
+      resultsBox.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-pearl-100/60">Searching official covers...</div>`;
+
+      const escaped = query.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      const data = await postAniListGraphQL(`query {
+        Page(page: 1, perPage: 12) {
+          media(search: "${escaped}", type: ANIME, sort: POPULARITY_DESC) {
+            id
+            seasonYear
+            format
+            title { english romaji }
+            coverImage { extraLarge large }
+          }
+        }
+      }`);
+
+      const items = (data?.Page?.media || []).filter(m => m?.coverImage?.extraLarge || m?.coverImage?.large);
+      if (items.length === 0) {
+        resultsBox.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-pearl-100/60">No matches found — try a shorter title or paste a direct image URL above.</div>`;
+        return;
+      }
+
+      resultsBox.innerHTML = items.map(m => {
+        const imgUrl = m.coverImage.extraLarge || m.coverImage.large;
+        const label = m.title?.english || m.title?.romaji || 'Cover';
+        return `
+          <button
+            type="button"
+            onclick="selectCoverPickerUrl('${escapeHtml(imgUrl)}')"
+            class="group text-left rounded-xl overflow-hidden bg-black border border-pearl-100/15 hover:border-coral-500 transition flex flex-col"
+          >
+            <div class="aspect-[2/3] w-full overflow-hidden bg-neutral-900">
+              <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(label)}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+            </div>
+            <div class="p-2">
+              <div class="text-[11px] font-bold text-pearl-100 line-clamp-2 leading-tight">${escapeHtml(label)}</div>
+              <div class="text-[10px] text-coral-400 font-semibold mt-0.5">${escapeHtml(m.format || '')} ${m.seasonYear ? `• ${m.seasonYear}` : ''}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCoverPickerUrl(url) {
+      if (coverPickerTargetIdx === null) return;
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime || !anime.entries[coverPickerTargetIdx]) return;
+
+      anime.entries[coverPickerTargetIdx].customPoster = url;
+      saveData();
+      renderModalEntries(anime);
+      closeCoverPickerModal();
+      showToast('Season / Movie cover updated');
+    }
+
+    function applyCoverPickerCustomUrl() {
+      const url = (document.getElementById('coverPickerCustomUrl')?.value || '').trim();
+      if (!url) {
+        showToast('Please paste an image URL first');
+        return;
+      }
+      selectCoverPickerUrl(url);
     }
 
     function toggleEditMainAnime(forceState) {
-      const view = document.getElementById('mainInfoView');
-      const edit = document.getElementById('mainInfoEdit');
-      const btn = document.getElementById('editMainBtn');
-      const shouldShowEdit = typeof forceState === 'boolean' ? forceState : edit.classList.contains('hidden');
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime) return;
+      const viewBox = document.getElementById('mainInfoView');
+      const editBox = document.getElementById('mainInfoEdit');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : editBox.classList.contains('hidden');
 
-      if (shouldShowEdit) {
-        const anime = animeList.find(a => a.id === activeAnimeId);
-        if (!anime) return;
+      if (shouldShow) {
         document.getElementById('editAnimeNumber').value = anime.number;
         document.getElementById('editAnimeTitle').value = anime.title;
         document.getElementById('editAnimePoster').value = anime.customPoster || '';
-        view.classList.add('hidden');
-        edit.classList.remove('hidden');
-        btn.textContent = 'Editing...';
+        viewBox.classList.add('hidden');
+        editBox.classList.remove('hidden');
       } else {
-        view.classList.remove('hidden');
-        edit.classList.add('hidden');
-        btn.textContent = 'Edit Info';
+        editBox.classList.add('hidden');
+        viewBox.classList.remove('hidden');
       }
     }
 
     function saveMainAnimeEdit() {
       const anime = animeList.find(a => a.id === activeAnimeId);
       if (!anime) return;
+
       const newNum = parseInt(document.getElementById('editAnimeNumber').value, 10);
       const newTitle = document.getElementById('editAnimeTitle').value.trim();
       const newPoster = document.getElementById('editAnimePoster').value.trim();
@@ -2863,260 +4132,24 @@
 
       if (!isNaN(newNum) && newNum > 0) anime.number = newNum;
       anime.title = newTitle;
-      anime.customPoster = newPoster || '';
+      anime.searchTitle = newTitle;
+      anime.customPoster = newPoster;
 
       saveData();
       updateStats();
       renderGrid();
-      toggleEditMainAnime(false);
-      refreshDetailModalView(anime.id, false);
-      showToast('Anime info updated');
-    }
-
-    function deleteCurrentAnime() {
-      const anime = animeList.find(a => a.id === activeAnimeId);
-      if (!anime) return;
-      openConfirmDialog(
-        'Delete Anime?',
-        `Remove "#${anime.number} ${anime.title}" and all its seasons/movies from your vault?`,
-        () => {
-          const removedId = anime.id;
-          animeList = animeList.filter(a => a.id !== removedId);
-          delete posterCache[removedId];
-          clearEntryArtCacheForAnime(removedId);
-          saveData();
-          updateStats();
-          renderGrid();
-          closeDetailModal();
-          showToast('Anime removed');
-        }
-      );
-    }
-
-    // =========================================================================
-    // COVER PICKER MODAL (OFFICIAL SEASON / MOVIE KEY VISUAL SELECTOR)
-    // =========================================================================
-    function openCoverPickerModal(entryIdx) {
-      const anime = animeList.find(a => a.id === activeAnimeId);
-      if (!anime || !anime.entries[entryIdx]) return;
-      coverPickerTargetIdx = entryIdx;
-      const entry = anime.entries[entryIdx];
-      const cleaned = (entry.title || '').replace(/^Season\s*\d+\s*[—:-]?\s*/i, '').trim();
-      const defaultQuery = cleaned && !/^season\s*\d+$/i.test(cleaned)
-        ? `${anime.title} ${cleaned}`
-        : `${anime.title} ${entry.title}`;
-
-      document.getElementById('coverPickerSubtitle').textContent = `Picking cover for: ${anime.title} — ${entry.title}`;
-      document.getElementById('coverPickerQuery').value = defaultQuery;
-      document.getElementById('coverPickerCustomUrl').value = entry.customPoster || '';
-      document.getElementById('coverPickerModal').classList.remove('hidden');
-      syncBodyScrollLock();
-      searchCoverPickerCandidates();
-    }
-
-    function closeCoverPickerModal() {
-      document.getElementById('coverPickerModal')?.classList.add('hidden');
-      coverPickerTargetIdx = null;
-      syncBodyScrollLock();
-    }
-
-    async function searchCoverPickerCandidates() {
-      const q = document.getElementById('coverPickerQuery')?.value.trim();
-      const container = document.getElementById('coverPickerResults');
-      if (!q || !container) return;
-      container.innerHTML = '<div class="col-span-full text-center text-xs text-pearl-100/60 py-6">Searching official posters...</div>';
-
-      const escaped = q.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
-      const data = await postAniListGraphQL(`query {
-        Page(page: 1, perPage: 12) {
-          media(search: "${escaped}", type: ANIME) {
-            format
-            seasonYear
-            title { english romaji }
-            coverImage { extraLarge large }
-          }
-        }
-      }`);
-
-      const items = (data?.Page?.media || []).filter(m => m?.coverImage?.extraLarge || m?.coverImage?.large);
-      if (items.length === 0) {
-        container.innerHTML = '<div class="col-span-full text-center text-xs text-pearl-100/60 py-6">No results found. Try a shorter search term or paste an image URL above.</div>';
-        return;
-      }
-
-      container.innerHTML = items.map(m => {
-        const url = m.coverImage.extraLarge || m.coverImage.large;
-        const label = m.title?.english || m.title?.romaji || 'Cover';
-        const meta = [m.format, m.seasonYear].filter(Boolean).join(' • ');
-        return `
-          <button type="button" onclick="selectCoverPickerUrl('${escapeHtml(url)}')" class="group text-left rounded-xl overflow-hidden bg-black border border-pearl-100/15 hover:border-coral-500 transition flex flex-col">
-            <div class="aspect-[2/3] w-full overflow-hidden">
-              <img src="${escapeHtml(url)}" alt="${escapeHtml(label)}" class="w-full h-full object-cover group-hover:scale-105 transition" />
-            </div>
-            <div class="p-2 space-y-0.5">
-              <div class="text-[11px] font-bold text-pearl-100 line-clamp-1">${escapeHtml(label)}</div>
-              <div class="text-[10px] text-coral-400 font-semibold">${escapeHtml(meta)}</div>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectCoverPickerUrl(url) {
-      const anime = animeList.find(a => a.id === activeAnimeId);
-      if (!anime || coverPickerTargetIdx === null || !anime.entries[coverPickerTargetIdx]) return;
-      anime.entries[coverPickerTargetIdx].customPoster = url;
-      delete entryArtCache[`${anime.id}_entry_${coverPickerTargetIdx}`];
-      savePosterCaches();
-      saveData();
-      renderModalEntries(anime);
-      closeCoverPickerModal();
-      showToast('Updated season/movie poster');
-    }
-
-    function applyCoverPickerCustomUrl() {
-      const url = document.getElementById('coverPickerCustomUrl')?.value.trim();
-      if (!url) {
-        showToast('Please paste a valid image URL');
-        return;
-      }
-      selectCoverPickerUrl(url);
-    }
-
-    // =========================================================================
-    // GITHUB GIST CROSS-DEVICE CLOUD SYNC
-    // =========================================================================
-    function openCloudSyncModal() {
-      document.getElementById('backupMenu')?.classList.add('hidden');
-      try {
-        const cfg = JSON.parse(localStorage.getItem(CLOUD_SYNC_KEY) || '{}');
-        document.getElementById('gistTokenInput').value = cfg.token || '';
-        document.getElementById('gistIdInput').value = cfg.gistId || '';
-        document.getElementById('cloudSyncStatusText').textContent = cfg.lastSynced
-          ? `Last synced: ${cfg.lastSynced}`
-          : '';
-      } catch (_) {}
-      document.getElementById('cloudSyncModal').classList.remove('hidden');
-      syncBodyScrollLock();
-    }
-
-    function closeCloudSyncModal() {
-      document.getElementById('cloudSyncModal')?.classList.add('hidden');
-      syncBodyScrollLock();
-    }
-
-    function saveCloudSyncSettings() {
-      const token = document.getElementById('gistTokenInput').value.trim();
-      const gistId = document.getElementById('gistIdInput').value.trim();
-      writeStorageSafe(CLOUD_SYNC_KEY, JSON.stringify({ token, gistId }), false);
-      showToast('Cloud sync settings saved');
-    }
-
-    async function pushToGitHubGist() {
-      const token = document.getElementById('gistTokenInput').value.trim();
-      let gistId = document.getElementById('gistIdInput').value.trim();
-      const statusEl = document.getElementById('cloudSyncStatusText');
-      if (!token) {
-        showToast('Enter your GitHub Personal Access Token first');
-        return;
-      }
-      statusEl.textContent = 'Pushing watchlist to GitHub Gist...';
-      try {
-        const payload = {
-          description: 'AniHaki Watchlist & Story Arc Vault Backup',
-          public: false,
-          files: {
-            'anihaki-vault.json': {
-              content: JSON.stringify(animeList, null, 2)
-            }
-          }
-        };
-        const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
-        const method = gistId ? 'PATCH' : 'POST';
-        const res = await fetchWithTimeout(url, {
-          method,
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Accept': 'application/vnd.github+json',
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        }, 10000);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        gistId = json.id || gistId;
-        document.getElementById('gistIdInput').value = gistId;
-        const lastSynced = new Date().toLocaleString();
-        writeStorageSafe(CLOUD_SYNC_KEY, JSON.stringify({ token, gistId, lastSynced }), false);
-        statusEl.textContent = `✓ Pushed successfully (${lastSynced})`;
-        showToast('Watchlist pushed to GitHub Gist');
-      } catch (err) {
-        statusEl.textContent = `Sync failed: ${err.message}`;
-        showToast('GitHub Gist push failed');
-      }
-    }
-
-    async function pullFromGitHubGist() {
-      const token = document.getElementById('gistTokenInput').value.trim();
-      const gistId = document.getElementById('gistIdInput').value.trim();
-      const statusEl = document.getElementById('cloudSyncStatusText');
-      if (!gistId) {
-        showToast('Enter your Gist ID to pull from cloud');
-        return;
-      }
-      statusEl.textContent = 'Pulling watchlist from GitHub Gist...';
-      try {
-        const headers = { 'Accept': 'application/vnd.github+json' };
-        if (token) headers['Authorization'] = `Bearer ${token}`;
-        const res = await fetchWithTimeout(`https://api.github.com/gists/${gistId}`, { headers }, 10000);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const json = await res.json();
-        const fileObj = json?.files?.['anihaki-vault.json'] || Object.values(json?.files || {})[0];
-        if (!fileObj?.content) throw new Error('Backup file not found in Gist');
-        const parsed = JSON.parse(fileObj.content);
-        if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('Invalid watchlist format');
-        animeList = parsed;
-        normalizeWatchedDefaults();
-        entryArtCache = {};
-        savePosterCaches();
-        saveData();
-        updateStats();
-        renderGrid();
-        syncAllMainPostersFast();
-        const lastSynced = new Date().toLocaleString();
-        writeStorageSafe(CLOUD_SYNC_KEY, JSON.stringify({ token, gistId, lastSynced }), false);
-        statusEl.textContent = `✓ Pulled ${animeList.length} anime (${lastSynced})`;
-        showToast(`Pulled ${animeList.length} anime from GitHub Gist`);
-      } catch (err) {
-        statusEl.textContent = `Pull failed: ${err.message}`;
-        showToast('GitHub Gist pull failed');
-      }
+      openDetailModal(anime.id);
+      showToast('Anime updated');
     }
 
     function toggleAddEntryForm(forceState) {
       const form = document.getElementById('addEntryForm');
-      if (!form) return;
       const shouldShow = typeof forceState === 'boolean' ? forceState : form.classList.contains('hidden');
       if (shouldShow) {
-        document.getElementById('newEntryType').value = 'Season';
-        document.getElementById('newEntryTitle').value = '';
-        document.getElementById('newEntryEpisodes').value = '';
-        document.getElementById('newEntryImdb').value = '';
-        document.getElementById('newEntryPoster').value = '';
-        document.getElementById('newEntryArcs').value = '';
-        document.getElementById('newEntrySummary').value = '';
         form.classList.remove('hidden');
       } else {
         form.classList.add('hidden');
       }
-    }
-
-    function parseArcsInput(raw) {
-      if (!raw) return [];
-      return raw
-        .split(',')
-        .map(s => s.trim())
-        .filter(Boolean);
     }
 
     function saveNewEntry() {
@@ -3125,43 +4158,64 @@
 
       const type = document.getElementById('newEntryType').value;
       const title = document.getElementById('newEntryTitle').value.trim();
-      const episodes = document.getElementById('newEntryEpisodes').value.trim();
-      const imdb = document.getElementById('newEntryImdb').value.trim();
+      const episodes = document.getElementById('newEntryEpisodes').value.trim() || (type === 'Movie' ? '1 movie' : '12 episodes');
+      const imdb = document.getElementById('newEntryImdb').value.trim() || 'N/A';
       const customPoster = document.getElementById('newEntryPoster').value.trim();
-      const arcs = parseArcsInput(document.getElementById('newEntryArcs').value);
       const summary = document.getElementById('newEntrySummary').value.trim();
+      const arcsRaw = document.getElementById('newEntryArcs').value.trim();
+      const arcs = arcsRaw ? arcsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
 
       if (!title) {
         showToast('Please enter a season or movie title');
         return;
       }
 
-      const newEntry = { type, title, episodes, imdb, customPoster, arcs, summary, status: 'Completed' };
-      newEntry.watchedEpisodes = getEntryTotalUnits(newEntry);
+      const newEntryObj = {
+        type,
+        title,
+        episodes,
+        imdb,
+        status: 'Completed',
+        customPoster,
+        summary,
+        arcs,
+        completedArcs: []
+      };
+      const total = getEntryTotalUnits(newEntryObj);
+      if (total > 0) syncEntryEpisodeListFromCount(newEntryObj, total, total);
 
-      anime.entries.push(newEntry);
-      clearEntryArtCacheForAnime(anime.id);
+      anime.entries.push(newEntryObj);
+
+      document.getElementById('newEntryTitle').value = '';
+      document.getElementById('newEntryEpisodes').value = '';
+      document.getElementById('newEntryImdb').value = '';
+      document.getElementById('newEntryPoster').value = '';
+      document.getElementById('newEntrySummary').value = '';
+      document.getElementById('newEntryArcs').value = '';
+
+      toggleAddEntryForm(false);
       saveData();
       updateStats();
       renderGrid();
-      toggleAddEntryForm(false);
-      refreshDetailModalView(anime.id, true);
-      showToast('Added watched entry');
+      refreshModalBadges(anime);
+      renderModalEntries(anime);
+      fetchSeasonEntryArtwork(anime, false);
+      showToast(`Added "${title}"`);
     }
 
-    function startEntryEdit(idx) {
+    function startEditEntry(idx) {
       editingEntryIndex = idx;
       const anime = animeList.find(a => a.id === activeAnimeId);
       if (anime) renderModalEntries(anime);
     }
 
-    function cancelEntryEdit() {
+    function cancelEditEntry() {
       editingEntryIndex = null;
       const anime = animeList.find(a => a.id === activeAnimeId);
       if (anime) renderModalEntries(anime);
     }
 
-    function saveEntryEdit(idx) {
+    function saveEditedEntry(idx) {
       const anime = animeList.find(a => a.id === activeAnimeId);
       if (!anime || !anime.entries[idx]) return;
 
@@ -3170,77 +4224,94 @@
       const episodes = document.getElementById(`editEntryEpisodes-${idx}`).value.trim();
       const imdb = document.getElementById(`editEntryImdb-${idx}`).value.trim();
       const customPoster = document.getElementById(`editEntryPoster-${idx}`).value.trim();
-      const arcs = parseArcsInput(document.getElementById(`editEntryArcs-${idx}`).value);
       const summary = document.getElementById(`editEntrySummary-${idx}`).value.trim();
+      const arcsRaw = document.getElementById(`editEntryArcs-${idx}`).value.trim();
+      const arcs = arcsRaw ? arcsRaw.split(',').map(s => s.trim()).filter(Boolean) : [];
 
       if (!title) {
         showToast('Entry title cannot be empty');
         return;
       }
 
-      const prevEntry = anime.entries[idx];
-      const updatedEntry = {
-        ...prevEntry,
+      const existing = anime.entries[idx];
+      const existingCompleted = Array.isArray(existing.completedArcs) ? existing.completedArcs : [];
+
+      anime.entries[idx] = {
+        ...existing,
         type,
         title,
-        episodes,
-        imdb,
+        episodes: episodes || (type === 'Movie' ? '1 movie' : '12 episodes'),
+        imdb: imdb || 'N/A',
         customPoster,
+        summary,
         arcs,
-        summary
+        completedArcs: existingCompleted.filter(a => arcs.includes(a))
       };
-      const newTotal = getEntryTotalUnits(updatedEntry);
-      if (newTotal > 0 && typeof updatedEntry.watchedEpisodes === 'number' && updatedEntry.watchedEpisodes > newTotal) {
-        updatedEntry.watchedEpisodes = newTotal;
+
+      const updatedTotal = getEntryTotalUnits(anime.entries[idx]);
+      if (updatedTotal > 0) {
+        if (Array.isArray(anime.entries[idx].watchedEpisodeList)) {
+          anime.entries[idx].watchedEpisodeList = anime.entries[idx].watchedEpisodeList
+            .filter(n => n >= 1 && n <= updatedTotal)
+            .sort((a, b) => a - b);
+          anime.entries[idx].watchedEpisodes = anime.entries[idx].watchedEpisodeList.length;
+        } else {
+          syncEntryEpisodeListFromCount(anime.entries[idx], updatedTotal, updatedTotal);
+        }
       }
 
-      anime.entries[idx] = updatedEntry;
-      editingEntryIndex = null;
       delete entryArtCache[`${anime.id}_entry_${idx}`];
       savePosterCaches();
+
+      editingEntryIndex = null;
       saveData();
       updateStats();
       renderGrid();
-      refreshDetailModalView(anime.id, !customPoster);
-      showToast('Entry updated');
+      refreshModalBadges(anime);
+      renderModalEntries(anime);
+      fetchSeasonEntryArtwork(anime, false);
+      showToast('Entry saved');
     }
 
-    function confirmDeleteEntry(idx) {
+    function deleteEntry(idx) {
       const anime = animeList.find(a => a.id === activeAnimeId);
       if (!anime || !anime.entries[idx]) return;
-      const entry = anime.entries[idx];
+      const targetTitle = anime.entries[idx].title;
+
       openConfirmDialog(
-        'Remove Entry?',
-        `Delete "${entry.title}" from ${anime.title}?`,
+        'Delete Season / Movie?',
+        `Remove "${targetTitle}" from ${anime.title}?`,
         () => {
           anime.entries.splice(idx, 1);
-          editingEntryIndex = null;
-          expandedArcKeys.clear();
           clearEntryArtCacheForAnime(anime.id);
+          editingEntryIndex = null;
           saveData();
           updateStats();
           renderGrid();
-          refreshDetailModalView(anime.id, true);
+          refreshModalBadges(anime);
+          renderModalEntries(anime);
+          fetchSeasonEntryArtwork(anime, false);
           showToast('Entry removed');
         }
       );
     }
 
-    function handleEntryImageUpload(event, targetInputId) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      if (file.size > 1.5 * 1024 * 1024) {
-        showToast('Tip: Large images may exceed browser storage limits.');
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const input = document.getElementById(targetInputId);
-        if (input && typeof reader.result === 'string') {
-          input.value = reader.result;
-          showToast('Image attached');
+    function deleteCurrentAnime() {
+      const anime = animeList.find(a => a.id === activeAnimeId);
+      if (!anime) return;
+
+      openConfirmDialog(
+        'Remove Anime?',
+        `Delete #${anime.number} "${anime.title}" from your watchlist?`,
+        () => {
+          animeList = animeList.filter(a => a.id !== anime.id);
+          saveData();
+          updateStats();
+          renderGrid();
+          closeDetailModal();
+          showToast(`Removed "${anime.title}"`);
         }
-      };
-      reader.readAsDataURL(file);
+      );
     }
 
     // =========================================================================
@@ -3251,141 +4322,275 @@
       document.getElementById('addAnimeNum').value = maxNum + 1;
       document.getElementById('addAnimeName').value = '';
       document.getElementById('addAnimeFirstType').value = 'Season';
-      document.getElementById('addAnimeFirstEps').value = '';
-      document.getElementById('addAnimeFirstImdb').value = '';
       document.getElementById('addAnimeFirstTitle').value = 'Season 1';
-      document.getElementById('addAnimeFirstSummary').value = '';
+      document.getElementById('addAnimeFirstEps').value = '12 episodes';
+      document.getElementById('addAnimeFirstImdb').value = '';
       document.getElementById('addAnimePoster').value = '';
+      document.getElementById('addAnimeFirstSummary').value = '';
       document.getElementById('addAnimeModal').classList.remove('hidden');
       syncBodyScrollLock();
     }
 
     function closeAddAnimeModal() {
-      document.getElementById('addAnimeModal')?.classList.add('hidden');
+      document.getElementById('addAnimeModal').classList.add('hidden');
       syncBodyScrollLock();
     }
 
     function createNewAnime() {
-      const number = parseInt(document.getElementById('addAnimeNum').value, 10) || (animeList.length + 1);
-      const title = document.getElementById('addAnimeName').value.trim();
+      const num = parseInt(document.getElementById('addAnimeNum').value, 10) || (animeList.length + 1);
+      const name = document.getElementById('addAnimeName').value.trim();
       const firstType = document.getElementById('addAnimeFirstType').value;
-      const firstEps = document.getElementById('addAnimeFirstEps').value.trim();
-      const firstImdb = document.getElementById('addAnimeFirstImdb').value.trim();
       const firstTitle = document.getElementById('addAnimeFirstTitle').value.trim() || 'Season 1';
-      const firstSummary = document.getElementById('addAnimeFirstSummary').value.trim();
+      const firstEps = document.getElementById('addAnimeFirstEps').value.trim() || (firstType === 'Movie' ? '1 movie' : '12 episodes');
+      const firstImdb = document.getElementById('addAnimeFirstImdb').value.trim() || 'N/A';
       const customPoster = document.getElementById('addAnimePoster').value.trim();
+      const summary = document.getElementById('addAnimeFirstSummary').value.trim();
 
-      if (!title) {
-        showToast('Please enter the anime name');
+      if (!name) {
+        showToast('Please enter an anime name');
         return;
       }
 
-      const firstEntry = {
-        type: firstType,
-        title: firstTitle,
-        episodes: firstEps,
-        imdb: firstImdb,
-        arcs: [],
-        summary: firstSummary,
-        status: 'Completed'
-      };
-      firstEntry.watchedEpisodes = getEntryTotalUnits(firstEntry);
-
       const newAnime = {
-        id: `anime-custom-${Date.now()}`,
-        number,
-        title,
-        searchTitle: title,
+        id: 'custom-' + Date.now(),
+        number: num,
+        title: name,
+        searchTitle: name,
         isCustom: true,
         customPoster,
         generalNotes: '',
-        entries: [firstEntry]
+        entries: [{
+          type: firstType,
+          title: firstTitle,
+          episodes: firstEps,
+          imdb: firstImdb,
+          status: 'Completed',
+          summary,
+          arcs: [],
+          completedArcs: []
+        }]
       };
+
+      const total = getEntryTotalUnits(newAnime.entries[0]);
+      if (total > 0) syncEntryEpisodeListFromCount(newAnime.entries[0], total, total);
 
       animeList.push(newAnime);
       saveData();
       updateStats();
       renderGrid();
       closeAddAnimeModal();
-      showToast(`Added #${number} ${title}`);
+      showToast(`Added #${num} ${name}`);
+
       if (!customPoster) {
         syncAllMainPostersFast();
       }
     }
 
     // =========================================================================
-    // BACKUP (CSV / JSON) & CONFIRMATION / TOAST HELPERS
+    // GITHUB GIST CLOUD SYNC, EXPORT, IMPORT & RESET
     // =========================================================================
+    function openCloudSyncModal() {
+      document.getElementById('backupMenu')?.classList.add('hidden');
+      try {
+        const cfg = JSON.parse(localStorage.getItem(CLOUD_SYNC_KEY) || '{}');
+        document.getElementById('gistTokenInput').value = cfg.token || '';
+        document.getElementById('gistIdInput').value = cfg.gistId || '';
+        document.getElementById('cloudSyncStatusText').textContent = cfg.lastSynced
+          ? `Last synced: ${cfg.lastSynced}`
+          : 'Ready to sync across devices.';
+      } catch (_) {}
+      document.getElementById('cloudSyncModal').classList.remove('hidden');
+      syncBodyScrollLock();
+    }
+
+    function closeCloudSyncModal() {
+      document.getElementById('cloudSyncModal').classList.add('hidden');
+      syncBodyScrollLock();
+    }
+
+    function saveCloudSyncSettings() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      const gistId = document.getElementById('gistIdInput').value.trim();
+      const existing = JSON.parse(localStorage.getItem(CLOUD_SYNC_KEY) || '{}');
+      writeStorageSafe(CLOUD_SYNC_KEY, JSON.stringify({ ...existing, token, gistId }), false);
+      showToast('Cloud sync credentials saved');
+    }
+
+    async function pushToGitHubGist() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      let gistId = document.getElementById('gistIdInput').value.trim();
+      const statusEl = document.getElementById('cloudSyncStatusText');
+
+      if (!token) {
+        showToast('Enter a GitHub Personal Access Token first');
+        return;
+      }
+
+      statusEl.textContent = 'Pushing watchlist to GitHub Gist...';
+      try {
+        const payload = {
+          description: 'AniHaki Watchlist Vault Sync Backup',
+          public: false,
+          files: {
+            'anihaki_watchlist.json': {
+              content: JSON.stringify(animeList, null, 2)
+            }
+          }
+        };
+
+        const url = gistId ? `https://api.github.com/gists/${gistId}` : 'https://api.github.com/gists';
+        const method = gistId ? 'PATCH' : 'POST';
+
+        const res = await fetchWithTimeout(url, {
+          method,
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        }, 12000);
+
+        if (!res.ok) {
+          throw new Error(`GitHub API ${res.status}`);
+        }
+
+        const data = await res.json();
+        gistId = data.id;
+        document.getElementById('gistIdInput').value = gistId;
+        const nowStr = new Date().toLocaleString();
+        writeStorageSafe(CLOUD_SYNC_KEY, JSON.stringify({ token, gistId, lastSynced: nowStr }), false);
+        statusEl.textContent = `✓ Pushed successfully at ${nowStr}`;
+        showToast('Watchlist pushed to cloud Gist!');
+      } catch (err) {
+        statusEl.textContent = `✕ Push failed: ${err.message}`;
+        showToast('Cloud push failed — check token & Gist ID');
+      }
+    }
+
+    async function pullFromGitHubGist() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      const gistId = document.getElementById('gistIdInput').value.trim();
+      const statusEl = document.getElementById('cloudSyncStatusText');
+
+      if (!token || !gistId) {
+        showToast('Enter both GitHub Token and Gist ID to pull');
+        return;
+      }
+
+      statusEl.textContent = 'Pulling watchlist from GitHub Gist...';
+      try {
+        const res = await fetchWithTimeout(`https://api.github.com/gists/${gistId}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Accept': 'application/vnd.github+json'
+          }
+        }, 12000);
+
+        if (!res.ok) {
+          throw new Error(`GitHub API ${res.status}`);
+        }
+
+        const data = await res.json();
+        const fileObj = data?.files?.['anihaki_watchlist.json'] || Object.values(data?.files || {})[0];
+        if (!fileObj || !fileObj.content) {
+          throw new Error('No watchlist file in Gist');
+        }
+
+        const parsed = JSON.parse(fileObj.content);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          throw new Error('Invalid watchlist format');
+        }
+
+        animeList = parsed;
+        normalizeWatchedDefaults();
+        saveData();
+        updateStats();
+        renderGrid();
+        const nowStr = new Date().toLocaleString();
+        writeStorageSafe(CLOUD_SYNC_KEY, JSON.stringify({ token, gistId, lastSynced: nowStr }), false);
+        statusEl.textContent = `✓ Pulled ${animeList.length} anime at ${nowStr}`;
+        showToast(`Synced ${animeList.length} anime from cloud!`);
+      } catch (err) {
+        statusEl.textContent = `✕ Pull failed: ${err.message}`;
+        showToast('Cloud pull failed — check token & Gist ID');
+      }
+    }
+
     function toggleBackupMenu() {
-      document.getElementById('backupMenu')?.classList.toggle('hidden');
+      document.getElementById('backupMenu').classList.toggle('hidden');
     }
 
     function exportJSON() {
-      document.getElementById('backupMenu')?.classList.add('hidden');
-      const blob = new Blob([JSON.stringify(animeList, null, 2)], { type: 'application/json' });
+      document.getElementById('backupMenu').classList.add('hidden');
+      const dataStr = JSON.stringify(animeList, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `anihaki-watchlist-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('JSON backup exported');
+      showToast('JSON backup downloaded');
     }
 
     function exportCSV() {
-      document.getElementById('backupMenu')?.classList.add('hidden');
-      const rows = [['Rank', 'Anime Title', 'Entry Type', 'Season / Movie Title', 'Status', 'Watched', 'Episodes', 'IMDb', 'Story Arcs', 'Summary']];
-      animeList.forEach(anime => {
-        (anime.entries || []).forEach(entry => {
+      document.getElementById('backupMenu').classList.add('hidden');
+      const rows = [['Rank', 'Anime Title', 'Entry Type', 'Season / Movie Title', 'Episodes', 'Watched Episodes', 'IMDb Rating', 'Status', 'Story Arcs', 'Plot Summary']];
+      animeList.forEach(a => {
+        (a.entries || []).forEach(e => {
+          const total = getEntryTotalUnits(e);
+          const watched = Array.isArray(e.watchedEpisodeList)
+            ? e.watchedEpisodeList.length
+            : (typeof e.watchedEpisodes === 'number' ? e.watchedEpisodes : total);
           rows.push([
-            anime.number,
-            anime.title,
-            entry.type || '',
-            entry.title || '',
-            entry.status || 'Completed',
-            entry.watchedEpisodes ?? '',
-            entry.episodes || '',
-            entry.imdb || '',
-            (entry.arcs || []).join(' | '),
-            entry.summary || ''
+            a.number,
+            a.title,
+            e.type,
+            e.title,
+            e.episodes,
+            watched,
+            e.imdb,
+            e.status || 'Completed',
+            Array.isArray(e.arcs) ? e.arcs.join('; ') : '',
+            e.summary || ''
           ]);
         });
       });
 
-      const csv = rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const csvContent = rows.map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = `anihaki-watchlist-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('CSV spreadsheet exported');
+      showToast('CSV spreadsheet downloaded');
     }
 
     function importJSON(event) {
-      document.getElementById('backupMenu')?.classList.add('hidden');
+      document.getElementById('backupMenu').classList.add('hidden');
       const file = event.target.files?.[0];
       if (!file) return;
+
       const reader = new FileReader();
-      reader.onload = () => {
+      reader.onload = (e) => {
         try {
-          const parsed = JSON.parse(String(reader.result));
-          if (!Array.isArray(parsed) || parsed.length === 0) {
+          const imported = JSON.parse(e.target.result);
+          if (!Array.isArray(imported) || imported.length === 0) {
             showToast('Invalid JSON backup file');
             return;
           }
-          animeList = parsed;
+          animeList = imported;
           normalizeWatchedDefaults();
-          entryArtCache = {};
-          savePosterCaches();
           saveData();
           updateStats();
           renderGrid();
           syncAllMainPostersFast();
-          showToast(`Restored ${animeList.length} anime`);
-        } catch (e) {
-          showToast('Could not parse JSON file');
+          showToast(`Restored ${animeList.length} anime!`);
+        } catch (err) {
+          showToast('Error reading JSON file');
         }
       };
       reader.readAsText(file);
@@ -3393,59 +4598,50 @@
     }
 
     function promptResetDefault() {
-      document.getElementById('backupMenu')?.classList.add('hidden');
+      document.getElementById('backupMenu').classList.add('hidden');
       openConfirmDialog(
-        'Reset Default 90?',
-        'This will restore the original 1–90 anime list with proper season names and story arcs. Custom edits will be replaced.',
+        'Reset to Default 1–90?',
+        'This restores the original 90 anime, seasons, movies, and summaries. Your cached posters will stay intact.',
         () => {
           localStorage.removeItem(SEASON_NAME_SYNC_KEY);
-          entryArtCache = {};
-          savePosterCaches();
           animeList = cloneData(DEFAULT_ANIME_DATA);
-          applyStandardSeasonNames();
           attachPreloadedArcs();
           normalizeWatchedDefaults();
           saveData();
           updateStats();
-          renderGrid();
-          syncAllMainPostersFast();
-          showToast('Restored default 1–90 vault');
+          resetFilters();
+          showToast('Watchlist reset to default 1–90');
         }
       );
     }
 
-    function handleBackdropClick(event, modalId) {
-      if (event.target && event.target.id === modalId) {
-        if (modalId === 'detailModal') closeDetailModal();
-        if (modalId === 'addAnimeModal') closeAddAnimeModal();
-        if (modalId === 'coverPickerModal') closeCoverPickerModal();
-        if (modalId === 'cloudSyncModal') closeCloudSyncModal();
-      }
-    }
+    // =========================================================================
+    // CONFIRMATION DIALOG & TOAST
+    // =========================================================================
+    let pendingConfirmCallback = null;
 
     function openConfirmDialog(title, message, onConfirm) {
       document.getElementById('confirmTitle').textContent = title;
       document.getElementById('confirmMessage').textContent = message;
-      const btn = document.getElementById('confirmActionBtn');
-      btn.onclick = () => {
+      pendingConfirmCallback = onConfirm;
+      document.getElementById('confirmActionBtn').onclick = () => {
+        if (pendingConfirmCallback) pendingConfirmCallback();
         closeConfirmDialog();
-        if (typeof onConfirm === 'function') onConfirm();
       };
       document.getElementById('confirmDialog').classList.remove('hidden');
       syncBodyScrollLock();
     }
 
     function closeConfirmDialog() {
-      document.getElementById('confirmDialog')?.classList.add('hidden');
+      document.getElementById('confirmDialog').classList.add('hidden');
+      pendingConfirmCallback = null;
       syncBodyScrollLock();
     }
 
     let toastTimer = null;
     function showToast(msg) {
       const toast = document.getElementById('toast');
-      const msgEl = document.getElementById('toastMsg');
-      if (!toast || !msgEl) return;
-      msgEl.textContent = msg;
+      document.getElementById('toastMsg').textContent = msg;
       toast.classList.remove('opacity-0', 'translate-y-3');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
@@ -3453,7 +4649,7 @@
       }, 2400);
     }
 
-    window.onload = init;
+    window.addEventListener('DOMContentLoaded', init);
   </script>
 </body>
 </html>
